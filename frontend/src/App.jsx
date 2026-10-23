@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from 'react';
-import { jsPDF } from 'jspdf';
+import { useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 
 function App() {
@@ -10,14 +9,14 @@ function App() {
   const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
   const [feedback, setFeedback] = useState('');
-  const [recentRepos, setRecentRepos] = useState([]);
-
-  useEffect(() => {
-    const saved = localStorage.getItem('repoDoc_recent');
-    if (saved) {
-      try { setRecentRepos(JSON.parse(saved)); } catch (e) { console.error(e); }
+  const [recentRepos, setRecentRepos] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('repoDoc_recent') || '[]');
+      return Array.isArray(saved) ? saved.slice(0, 5) : [];
+    } catch {
+      return [];
     }
-  }, []);
+  });
 
   const saveToHistory = (url, repoName) => {
     if (!url) return;
@@ -34,7 +33,8 @@ function App() {
     setError('');
 
     try {
-      const response = await fetch('https://repodoc-backend.onrender.com/api/generate-docs', {
+      const apiBase = import.meta.env.VITE_API_BASE_URL || 'https://repodoc-backend.onrender.com';
+      const response = await fetch(`${apiBase}/api/generate-docs`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ repo_url: targetUrl, mode: selectedMode, user_feedback: customFeedback }),
@@ -69,7 +69,7 @@ function App() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     if (!data?.generated_content) return;
 
     if (mode === 'readme') {
@@ -83,6 +83,7 @@ function App() {
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
     } else {
+      const { jsPDF } = await import('jspdf');
       const doc = new jsPDF();
       const title = mode === 'user_manual' ? 'User Manual & Setup Guide' : 'Production Audit Roadmap';
       
@@ -97,7 +98,7 @@ function App() {
         .replace(/#{1,6}\s?/g, "")
         .replace(/\*\*/g, "")
         .replace(/```/g, "")
-        .replace(/[^\x00-\x7F]/g, "");
+        .split('').filter(character => character.charCodeAt(0) < 128).join('');
 
       const splitText = doc.splitTextToSize(cleanText, 180);
       let cursorY = 30;
@@ -286,6 +287,24 @@ function App() {
                 </button>
               </div>
             </div>
+
+            {data.metrics && (
+              <div className="border border-slate-800 bg-slate-900/60 rounded-2xl p-4 text-xs text-slate-300" aria-label="Generation performance">
+                <div className="font-bold text-cyan-300 mb-3">Measured generation performance</div>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3 font-mono">
+                  <span>Total: {(data.metrics.total_ms / 1000).toFixed(2)}s</span>
+                  <span>Model: {(data.metrics.generation_ms / 1000).toFixed(2)}s</span>
+                  <span>Input tokens: {data.metrics.input_tokens ?? 'Unavailable'}</span>
+                  <span>Output tokens: {data.metrics.output_tokens ?? 'Unavailable'}</span>
+                  <span>Evidence: {data.metrics.selected_units}/{data.metrics.available_units}</span>
+                  <span>Context: {data.metrics.context_bytes} bytes</span>
+                  <span>Analysis cache: {data.metrics.analysis_cache_hit ? 'Hit' : 'Miss'}</span>
+                  <span>Commit: {data.commit?.slice(0, 8)}</span>
+                </div>
+                <p className="mt-3 text-slate-500">Quality scores require a separate benchmark. Source references have not been independently verified.</p>
+                {data.warnings?.length > 0 && <p className="mt-2 text-amber-300">Analysis limits: {data.warnings.join('; ')}</p>}
+              </div>
+            )}
 
             {/* Wide Screen Markdown Viewer Window */}
             <div className="bg-slate-900/70 border border-slate-800 rounded-2xl p-8 max-h-[65vh] overflow-y-auto shadow-inner">

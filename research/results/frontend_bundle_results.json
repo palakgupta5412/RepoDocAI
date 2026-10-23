@@ -1,0 +1,10 @@
+{
+  "date": "2026-10-21",
+  "tool": "Vite 8.2.2 production build output",
+  "baseline_entry_minified_kb": 720.77,
+  "revised_entry_minified_kb": 321.35,
+  "baseline_entry_gzip_kb": 228.76,
+  "revised_entry_gzip_kb": 99.29,
+  "deferred_jspdf_minified_kb": 399.16,
+  "limits": "Entry artifact comparison, not total application code elimination or measured page load time. Baseline build includes the metrics panel but retains the original eager PDF import."
+}

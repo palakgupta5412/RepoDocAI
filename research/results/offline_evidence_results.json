@@ -1,0 +1,182 @@
+{
+  "scope": "Synthetic source-evidence recovery, NOT generated-document factual accuracy.",
+  "context_budget_bytes": 2000,
+  "cases": [
+    {
+      "padding_lines": 0,
+      "mode": "readme",
+      "gold_facts": [
+        "\"/inventory\"",
+        "list_inventory",
+        "node server.js"
+      ],
+      "baseline_recovered": 2,
+      "improved_recovered": 3,
+      "baseline_context_bytes": 125,
+      "improved_context_bytes": 265
+    },
+    {
+      "padding_lines": 0,
+      "mode": "user_manual",
+      "gold_facts": [
+        "\"/inventory\"",
+        "list_inventory",
+        "node server.js"
+      ],
+      "baseline_recovered": 0,
+      "improved_recovered": 3,
+      "baseline_context_bytes": 0,
+      "improved_context_bytes": 265
+    },
+    {
+      "padding_lines": 0,
+      "mode": "recommendations",
+      "gold_facts": [
+        "\"/inventory\"",
+        "list_inventory",
+        "node server.js"
+      ],
+      "baseline_recovered": 0,
+      "improved_recovered": 3,
+      "baseline_context_bytes": 0,
+      "improved_context_bytes": 265
+    },
+    {
+      "padding_lines": 200,
+      "mode": "readme",
+      "gold_facts": [
+        "\"/inventory\"",
+        "list_inventory",
+        "node server.js"
+      ],
+      "baseline_recovered": 0,
+      "improved_recovered": 3,
+      "baseline_context_bytes": 1522,
+      "improved_context_bytes": 269
+    },
+    {
+      "padding_lines": 200,
+      "mode": "user_manual",
+      "gold_facts": [
+        "\"/inventory\"",
+        "list_inventory",
+        "node server.js"
+      ],
+      "baseline_recovered": 0,
+      "improved_recovered": 3,
+      "baseline_context_bytes": 0,
+      "improved_context_bytes": 269
+    },
+    {
+      "padding_lines": 200,
+      "mode": "recommendations",
+      "gold_facts": [
+        "\"/inventory\"",
+        "list_inventory",
+        "node server.js"
+      ],
+      "baseline_recovered": 0,
+      "improved_recovered": 3,
+      "baseline_context_bytes": 0,
+      "improved_context_bytes": 269
+    },
+    {
+      "padding_lines": 500,
+      "mode": "readme",
+      "gold_facts": [
+        "\"/inventory\"",
+        "list_inventory",
+        "node server.js"
+      ],
+      "baseline_recovered": 0,
+      "improved_recovered": 3,
+      "baseline_context_bytes": 1522,
+      "improved_context_bytes": 269
+    },
+    {
+      "padding_lines": 500,
+      "mode": "user_manual",
+      "gold_facts": [
+        "\"/inventory\"",
+        "list_inventory",
+        "node server.js"
+      ],
+      "baseline_recovered": 0,
+      "improved_recovered": 3,
+      "baseline_context_bytes": 0,
+      "improved_context_bytes": 269
+    },
+    {
+      "padding_lines": 500,
+      "mode": "recommendations",
+      "gold_facts": [
+        "\"/inventory\"",
+        "list_inventory",
+        "node server.js"
+      ],
+      "baseline_recovered": 0,
+      "improved_recovered": 3,
+      "baseline_context_bytes": 0,
+      "improved_context_bytes": 269
+    }
+  ],
+  "baseline_recovered": 2,
+  "improved_recovered": 27,
+  "gold_fact_occurrences": 27,
+  "cache_microbenchmark": {
+    "fixture_files": 100,
+    "repeats": 20,
+    "cold_median_ms": 27.914750011404976,
+    "warm_median_ms": 0.15375000657513738,
+    "cold_samples_ms": [
+      27.200500015169382,
+      24.42000003065914,
+      27.745199971832335,
+      29.712899995502084,
+      27.996800024993718,
+      27.78310002759099,
+      32.67719998257235,
+      26.325999991968274,
+      29.097900027409196,
+      28.462400019634515,
+      28.561200015246868,
+      31.142599997110665,
+      30.394000001251698,
+      27.832699997816235,
+      26.329000014811754,
+      28.65419996669516,
+      28.60359998885542,
+      27.67939999466762,
+      26.575200026854873,
+      27.41829998558387
+    ],
+    "warm_samples_ms": [
+      0.132500019390136,
+      0.13810000382363796,
+      0.14940003165975213,
+      0.1466000103391707,
+      0.15539996093139052,
+      0.15619996702298522,
+      0.1610000035725534,
+      0.14640000881627202,
+      0.16769999638199806,
+      0.145800004247576,
+      0.1642999704927206,
+      0.1941000227816403,
+      0.1623999560251832,
+      0.16589998267591,
+      0.15629996778443456,
+      0.15490001533180475,
+      0.15259999781847,
+      0.14980003470554948,
+      0.14940003165975213,
+      0.1515000476501882
+    ]
+  },
+  "limitations": [
+    "Three synthetic repositories; modes reuse the same facts.",
+    "Byte budgets do not establish matched provider token budgets.",
+    "No model outputs, human judgments, setup execution, or network timing.",
+    "Cache test excludes cloning, LLM generation, and network latency."
+  ]
+}

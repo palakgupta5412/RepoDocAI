@@ -1,68 +1,63 @@
+import logging
+import re
+from time import perf_counter
+from uuid import uuid4
+from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from dotenv import load_dotenv
-import os
-
 from app.schemas import RepoRequest, RepoAnalysisResponse
-from app.services.git_service import clone_repo, analyze_repo_structure, cleanup_repo
-from app.services.ai_service import generate_multi_mode_docs
+from app.services.git_service import clone_repo, cached_analysis, cleanup_repo, repository_commit
+from app.services.ai_service import generate_docs_with_metrics
 
 load_dotenv()
+logger = logging.getLogger('repodoc.performance')
+app = FastAPI(title='RepoDoc AI Backend', version='1.1.0')
+app.add_middleware(CORSMiddleware, allow_origins=['*'], allow_credentials=False,
+                   allow_methods=['*'], allow_headers=['*'])
 
-app = FastAPI(title="RepoDoc AI Backend", version="1.0.0")
 
-# Enable CORS for React frontend
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-@app.get("/")
+@app.get('/')
 def read_root():
-    return {"message": "RepoDoc AI Backend is running smoothly!"}
+    return {'message': 'RepoDoc AI Backend is running smoothly!'}
 
-@app.post("/api/generate-docs", response_model=RepoAnalysisResponse)
-async def generate_docs(payload: RepoRequest):
-    repo_url = payload.repo_url.strip()
-    mode = payload.mode or "readme"
-    feedback = payload.user_feedback or ""
 
-    if not repo_url.startswith("https://github.com/"):
-        raise HTTPException(status_code=400, detail="Please provide a valid GitHub repository URL.")
-
-    repo_name = repo_url.rstrip("/").split("/")[-1].replace(".git", "")
-    temp_dir = None
-
+@app.post('/api/generate-docs', response_model=RepoAnalysisResponse)
+def generate_docs(payload: RepoRequest):
+    # FastAPI runs sync endpoints in its worker pool, away from the event loop.
+    match = re.fullmatch(r'https://github\.com/([A-Za-z0-9_-]+)/([A-Za-z0-9_.-]+)/?', payload.repo_url.strip())
+    if not match or match[2] in {'.', '..'}:
+        raise HTTPException(status_code=400, detail='Provide a GitHub repository URL without query, fragment, or subpath.')
+    repo_name = match[2].removesuffix('.git')
+    if not repo_name:
+        raise HTTPException(status_code=400, detail='Repository name is required.')
+    repo_url = f'https://github.com/{match[1]}/{repo_name}'
+    started, temp_dir = perf_counter(), None
+    run_id = str(uuid4())
     try:
-        # 1. Clone repository
+        stage = perf_counter()
         temp_dir = clone_repo(repo_url)
-
-        # 2. Analyze files and dependencies with JSON persistence
-        analysis = analyze_repo_structure(temp_dir)
-
-        # 3. Generate documentation via LLM based on selected mode & feedback
-        doc_content = generate_multi_mode_docs(
-            repo_name=repo_name,
-            analysis=analysis,
-            mode=mode,
-            user_feedback=feedback
-        )
-
-        return RepoAnalysisResponse(
-            repo_name=repo_name,
-            file_tree=analysis["file_tree"],
-            tech_stack=analysis["tech_stack"],
-            env_vars=analysis["env_vars"],
-            generated_content=doc_content,
-            mode=mode
-        )
-
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        commit = repository_commit(temp_dir)
+        clone_ms = (perf_counter() - stage) * 1000
+        stage = perf_counter()
+        analysis, cache_hit = cached_analysis(temp_dir, repo_url, commit)
+        analysis_ms = (perf_counter() - stage) * 1000
+        content, metrics = generate_docs_with_metrics(repo_name, analysis, payload.mode,
+                                                      payload.user_feedback, payload.context_budget_bytes)
+        cleanup_repo(temp_dir)
+        temp_dir = None
+        metrics.update({'run_id': run_id, 'clone_ms': round(clone_ms, 3),
+                        'analysis_ms': round(analysis_ms, 3), 'analysis_cache_hit': cache_hit,
+                        'total_ms': round((perf_counter() - started) * 1000, 3),
+                        'quality_evaluation': 'not_evaluated'})
+        logger.info('generation_success run_id=%s metrics=%s', run_id, metrics)
+        return RepoAnalysisResponse(repo_name=repo_name, file_tree=analysis['file_tree'][:200],
+                                    tech_stack=analysis['tech_stack'], env_vars=analysis['env_vars'],
+                                    ast_symbols=analysis['ast_symbols'], generated_content=content,
+                                    mode=payload.mode, commit=commit, metrics=metrics,
+                                    warnings=analysis['warnings'])
+    except Exception:
+        logger.exception('generation_failure run_id=%s elapsed_ms=%.3f', run_id, (perf_counter() - started) * 1000)
+        raise HTTPException(status_code=500, detail=f'Generation failed. Check backend configuration/logs. Run ID: {run_id}')
     finally:
-        # Cleanup temporary cloned files
         if temp_dir:
             cleanup_repo(temp_dir)
