@@ -1,0 +1,79 @@
+{
+ "repo": "pallets/itsdangerous",
+ "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+ "method": "v1",
+ "mode": "readme",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 5665.474,
+ "selection_ms": 1.245,
+ "input_tokens": 3506,
+ "output_tokens": 2408,
+ "total_tokens": 5914,
+ "context_bytes": 11971,
+ "index_bytes": 0,
+ "selected_units": 25,
+ "available_units": 273,
+ "prompt_version": "grounded-v2",
+ "doc": "# ItsDangerous \u2013 Safely Pass Data to Untrusted Environments  \n\n*ItsDangerous* provides a collection of helpers for signing, timestamping, compressing, and serialising data so that it can be sent to an untrusted environment (e.g., a client or another service) and later verified that it has not been tampered with. The library is part of the Pallets ecosystem and is written in pure Python\u202f3.10+.\n\n---\n\n## Overview  \n\n- **Cryptographic signing** \u2013 data is signed with a secret key to guarantee integrity.  \n- **Timestamp support** \u2013 a timestamp can be added automatically and verified on load, enabling token expiration.  \n- **Custom serialisation** \u2013 callers can plug in their own serializer; the default is a compact JSON implementation.  \n- **Optional compression** \u2013 payloads are zlib\u2011compressed when it reduces size.  \n- **URL\u2011safe encoding** \u2013 signed payloads can be base64\u2011encoded for safe inclusion in URLs.  \n\nAll of the above is described in the project README\u202f[README.md:1-40].\n\n---\n\n## Supported Features  \n\n| Feature | Description | Evidence |\n|---------|-------------|----------|\n| **Signing** | Generates an HMAC\u2011based signature for arbitrary payloads. | `SigningAlgorithm` class defines `get_signature` and `verify_signature`\u202f[itsdangerous/signer.py:15-28] |\n| **Timestamped signatures** | `TimestampSigner` records the signing time and can raise `SignatureExpired` on verification. | `TimestampSigner` class\u202f[itsdangerous/timed.py:22-42] |\n| **URL\u2011safe serialization** | `URLSafeSerializerMixin` compresses (when beneficial) and base64\u2011encodes payloads for URL usage. | `URLSafeSerializerMixin`\u202f[itsdangerous/url_safe.py:15-35] |\n| **Compact JSON** | `_CompactJSON` removes whitespace and disables ASCII\u2011only output for smaller tokens. | `_CompactJSON.dumps`/`loads`\u202f[itsdangerous/_json.py:7-18] |\n| **Base64 helpers** | `base64_encode`/`base64_decode` work with bytes or text and are URL\u2011safe. | `base64_encode`\u202f[itsdangerous/encoding.py:20-25]; `base64_decode`\u202f[itsdangerous/encoding.py:28-38] |\n| **Byte\u2011integer conversion** | `int_to_bytes` and `bytes_to_int` convert between Python integers and big\u2011endian byte strings. | `int_to_bytes`\u202f[itsdangerous/encoding.py:49-50]; `bytes_to_int`\u202f[itsdangerous/encoding.py:53-54] |\n| **Error handling** | `BadData` is the base exception for all validation errors. | `BadData` class\u202f[itsdangerous/exc.py:7-19] |\n\n---\n\n## Technology Stack  \n\n- **Language**: Python\u202f3.10+ (type\u2011annotated, fully typed) \u2013 indicated by the `requires-python = \">=3.10\"` and `Typing :: Typed` classifier in `pyproject.toml`\u202f[pyproject.toml:1-205].  \n- **Standard library**: `hmac`, `hashlib`, `zlib`, `json`, `base64`, `datetime`, etc. (no external runtime dependencies).  \n\n---\n\n## Project Structure  \n\n```\nitsdangerous/\n\u251c\u2500 __init__.py                # public package interface\n\u251c\u2500 encoding.py                # byte/str helpers, base64, int\u2194bytes\n\u251c\u2500 exc.py                     # exception hierarchy (BadData, etc.)\n\u251c\u2500 signer.py                  # core signing algorithm & Signer base class\n\u251c\u2500 timed.py                   # TimestampSigner (adds expiration support)\n\u251c\u2500 serializer.py              # generic serializer protocol\n\u251c\u2500 url_safe.py                # URLSafeSerializerMixin (compression + base64)\n\u251c\u2500 _json.py                   # compact JSON implementation\n\u2514\u2500 tests/ \u2026                  # test suite (not part of runtime)\n```\n\n* Each module focuses on a single concern (e.g., `encoding.py` for low\u2011level conversions).  \n* The public API is re\u2011exported from `itsdangerous/__init__.py` (which imports symbols such as `base64_decode`)\u202f[itsdangerous/__init__.py:1-1].\n\n---\n\n## Installation & Quick\u2011Start  \n\n> **Note** \u2013 The exact installation command is not shown in the inspected source. The package is defined as a standard Python distribution (`pyproject.toml`), so it can be installed with typical Python packaging tools (e.g., `pip install itsdangerous`).  \n\n### Minimal example (from the README)\n\n```python\nfrom itsdangerous import URLSafeSerializer\n\n# Create a serializer with a secret key and a namespace\nauth_s = URLSafeSerializer(\"secret key\", \"auth\")\n\n# Serialize a Python dict into a signed token\ntoken = auth_s.dumps({\"id\": 5, \"name\": \"itsdangerous\"})\nprint(token)\n# \u2192 eyJpZCI6NSwibmFtZSI6Iml0c2Rhbmdlcm91cyJ9.6YP6T0BaO67XP--9UzTrmurXSmg\n\n# Verify and deserialize the token\ndata = auth_s.loads(token)\nprint(data[\"name\"])\n# \u2192 itsdangerous\n```\n\nThe example is taken directly from the project README\u202f[README.md:1-40].\n\n---\n\n## Public API & Core Logic  \n\n| Symbol | Purpose | Location |\n|--------|---------|----------|\n| `want_bytes` | Coerce `str` or `bytes` to `bytes` using a configurable encoding. | `encoding.py`\u202f[itsdangerous/encoding.py:11-17] |\n| `base64_encode` / `base64_decode` | URL\u2011safe base64 conversion with padding handling and error checking. | `encoding.py`\u202f[itsdangerous/encoding.py:20-38] |\n| `int_to_bytes` / `bytes_to_int` | Convert between integers and big\u2011endian byte strings (used by timestamp handling). | `encoding.py`\u202f[itsdangerous/encoding.py:49-54] |\n| `BadData` | Base exception for malformed or tampered payloads. | `exc.py`\u202f[itsdangerous/exc.py:7-19] |\n| `SigningAlgorithm` | Abstract base class for signature generation; default implementation uses HMAC. | `signer.py`\u202f[itsdangerous/signer.py:15-28] |\n| `Signer` (not shown but implied) | Handles signing/unsigning of raw payloads using a `SigningAlgorithm`. |\n| `TimestampSigner` | Extends `Signer` to embed a Unix timestamp and enforce expiration. | `timed.py`\u202f[itsdangerous/timed.py:22-42] |\n| `_PDataSerializer` (protocol) | Typed protocol for serializer objects (`loads`/`dumps`). | `serializer.py`\u202f[itsdangerous/serializer.py:24-29] |\n| `_CompactJSON` | Minimal JSON serializer that removes whitespace and disables ASCII\u2011only output. | `_json.py`\u202f[itsdangerous/_json.py:7-18] |\n| `URLSafeSerializerMixin` | Mixin that adds optional zlib compression and URL\u2011safe base64 encoding to any serializer. | `url_safe.py`\u202f[itsdangerous/url_safe.py:15-35] |\n| `URLSafeSerializer` (public class) | Concrete serializer combining `URLSafeSerializerMixin` with a chosen data serializer (default: `_CompactJSON`). | Exported from package `__init__`. |\n\n### Core workflow  \n\n1. **Serialize** \u2013 The user\u2011provided object is passed to a serializer (`dumps`). By default this uses `_CompactJSON`.  \n2. **Compress (optional)** \u2013 If the serialized string starts with a dot (`.`) after compression, the payload is marked for decompression on load.  \n3. **Base64\u2011encode** \u2013 The (possibly compressed) byte payload is encoded with `base64_encode` to produce a URL\u2011safe token.  \n4. **Sign** \u2013 `Signer` (or `TimestampSigner`) computes an HMAC signature using the secret key and appends it to the token.  \n5. **Deserialize** \u2013 On `loads`, the token is base64\u2011decoded, the signature is verified (`verify_signature`), optional decompression is applied, and the original object is reconstructed via the serializer\u2019s `loads`.  \n\nAll of these steps are implemented across the modules listed above and are exercised by the test suite (e.g., `tests/test_url_safe.py`, `tests/test_signer.py`).\n\n---\n\n### Extending / Customising  \n\n- **Custom serializer** \u2013 Provide any object that implements the `_PDataSerializer` protocol (`loads`/`dumps`).  \n- **Alternative signing algorithm** \u2013 Subclass `SigningAlgorithm` and implement `get_signature`; the test suite includes a simple reverse\u2011algorithm example (`_ReverseAlgorithm`).  \n\nBoth extension points are documented in the source code and are type\u2011checked via the protocol definitions.\n\n---  \n\n*This documentation is generated solely from the inspected repository contents and does not include any unverified claims.*",
+ "scores": {
+  "api_total": 22,
+  "api_covered": 12,
+  "api_coverage": 0.5455,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 0,
+  "env_recall": null,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 22,
+   "citations_valid": 3,
+   "citation_validity": 0.1364,
+   "path_mentions": 11,
+   "paths_valid": 8,
+   "path_validity": 0.7273,
+   "unverified_paths": [
+    "itsdangerous/__init__.py",
+    "tests/test_signer.py",
+    "tests/test_url_safe.py"
+   ],
+   "invalid_citations": [
+    "itsdangerous/signer.py:15-28",
+    "itsdangerous/timed.py:22-42",
+    "itsdangerous/url_safe.py:15-35",
+    "itsdangerous/_json.py:7-18",
+    "itsdangerous/encoding.py:20-25",
+    "itsdangerous/encoding.py:28-38",
+    "itsdangerous/encoding.py:49-50",
+    "itsdangerous/encoding.py:53-54",
+    "itsdangerous/exc.py:7-19",
+    "itsdangerous/__init__.py:1-1",
+    "itsdangerous/encoding.py:11-17",
+    "itsdangerous/encoding.py:20-38",
+    "itsdangerous/encoding.py:49-54",
+    "itsdangerous/exc.py:7-19",
+    "itsdangerous/signer.py:15-28",
+    "itsdangerous/timed.py:22-42",
+    "itsdangerous/serializer.py:24-29",
+    "itsdangerous/_json.py:7-18",
+    "itsdangerous/url_safe.py:15-35"
+   ]
+  },
+  "info": {
+   "words": 957,
+   "headings": 15,
+   "code_blocks": 2,
+   "tables": 2,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

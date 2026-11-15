@@ -1,0 +1,55 @@
+{
+ "repo": "miguelgrinberg/microblog",
+ "commit": "a975ef64864354867c88e0ed3a17ba7d17dca752",
+ "method": "v2",
+ "mode": "readme",
+ "budget": 2000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 57920.257,
+ "selection_ms": 2.39,
+ "input_tokens": 846,
+ "output_tokens": 2359,
+ "total_tokens": 3205,
+ "context_bytes": 1999,
+ "index_bytes": 555,
+ "selected_units": 5,
+ "available_units": 301,
+ "prompt_version": "grounded-v2",
+ "doc": "# Microblog \u2013 Overview  \n\n**Microblog** is a reference Flask application that demonstrates a full\u2011stack web app built with Python and Flask. It is the codebase used in Miguel Grinberg\u2019s *Flask Mega\u2011Tutorial* (2024 edition)\u202f\u2014\u202fsee the tutorial for a step\u2011by\u2011step walk\u2011through.  \n\n> \u201cThis is an example application featured in my Flask Mega\u2011Tutorial \u2026 The version of the application featured in this repository corresponds to the 2024 edition of the Flask Mega\u2011Tutorial.\u201d\u202f\u2014\u202f[README.md:1\u20115]  \n\n---\n\n## Supported Features  \n\n| Feature | Description | Evidence |\n|---------|-------------|----------|\n| **User management** | Retrieve a single user (`GET /users/<id>`), list users, follow/unfollow, create and update users. | `get_user`, `get_users`, `create_user`, `update_user`, `get_followers`, `get_following`\u202f\u2014\u202f[Public API inventory] |\n| **Token\u2011based authentication** | Issue a JWT\u2011style token via HTTP Basic auth and revoke it. | `get_token` route\u202f\u2014\u202f[app/api/tokens.py:6\u201111]; `revoke_token`\u202f\u2014\u202f[Public API inventory] |\n| **Password verification** | Verify a password hash for login. | `verify_password`\u202f\u2014\u202f[Public API inventory] |\n| **Email support** | Send password\u2011reset emails. | `send_password_reset_email`\u202f\u2014\u202f[Public API inventory] |\n| **Error handling** | Consistent JSON error responses for bad requests and uncaught exceptions. | `error_response`, `bad_request`, `handle_exception`\u202f\u2014\u202f[Public API inventory] |\n| **Logout** | End a user session and redirect to the home page. | `logout` route\u202f\u2014\u202f[app/auth/routes.py:33\u201136] |\n| **User popup UI** | Render a small popup with a user\u2019s profile information. | `user_popup` route\u202f\u2014\u202f[app/main/routes.py:89\u201194] |\n| **Locale handling** | Determine the request locale. | `get_locale`\u202f\u2014\u202f[Public API inventory] |\n| **Application factory** | Create the Flask app with configuration and extensions. | `create_app`\u202f\u2014\u202f[Public API inventory] |\n\n*Only the features that appear in the inspected source are listed; the repository may contain additional code that is not covered by the current evidence.*\n\n---\n\n## Technology Stack  \n\n| Layer | Technology |\n|-------|------------|\n| **Web framework** | Flask (Python) |\n| **Database** | Configured via `DATABASE_URL` (SQLAlchemy used in code) |\n| **Cache / Message broker** | Redis (`REDIS_URL`) |\n| **Search** | Elasticsearch (`ELASTICSEARCH_URL`) |\n| **Email** | SMTP settings (`MAIL_SERVER`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_USE_TLS`) |\n| **Internationalisation** | Microsoft Translator (`MS_TRANSLATOR_KEY`) |\n| **Other env vars** | `SECRET_KEY`, `LOG_TO_STDOUT`, `SERVER_NAME` |\n\nAll environment variable names are defined in the repository\u2019s configuration files.  \n\n---\n\n## Repository Structure  \n\n```\nroot/\n\u2502   README.md\n\u2502   (other top\u2011level files)\n\u2502\n\u251c\u2500 app/                # Core application package (43 files)\n\u2502   \u251c\u2500 __init__.py          # create_app, get_locale\n\u2502   \u251c\u2500 api/\n\u2502   \u2502   \u251c\u2500 auth.py          # verify_password, verify_token, etc.\n\u2502   \u2502   \u251c\u2500 errors.py        # error_response, bad_request, handle_exception\n\u2502   \u2502   \u251c\u2500 tokens.py        # get_token, revoke_token\n\u2502   \u2502   \u2514\u2500 users.py         # get_user, get_users, create_user, \u2026\n\u2502   \u251c\u2500 auth/\n\u2502   \u2502   \u2514\u2500 email.py         # send_password_reset_email\n\u2502   \u251c\u2500 auth/\n\u2502   \u2502   \u2514\u2500 routes.py        # logout route\n\u2502   \u251c\u2500 main/\n\u2502   \u2502   \u2514\u2500 routes.py        # user_popup route\n\u2502   \u2514\u2500 \u2026                    # models, forms, templates, etc.\n\u2502\n\u251c\u2500 deployment/          # Deployment\u2011related scripts (3 files)\n\u2502\n\u2514\u2500 migrations/          # Alembic migration scripts (13 files)\n```\n\nThe layout follows the typical Flask \u201capplication factory\u201d pattern: the `app` package contains blueprints for API endpoints, authentication, and main UI routes.\n\n---\n\n## Installation & Quick\u2011Start  \n\n> **Note:** The repository does not include explicit installation scripts in the inspected evidence. The steps below are the conventional approach for a Flask project of this structure and rely only on the documented configuration variables.\n\n1. **Clone the repository**  \n   ```bash\n   git clone <repo\u2011url>\n   cd microblog\n   ```\n\n2. **Create a virtual environment and install dependencies**  \n   ```bash\n   python -m venv venv\n   source venv/bin/activate\n   pip install -r requirements.txt   # requirements.txt is typical for Flask projects\n   ```\n\n3. **Configure required environment variables**  \n   Set at least the following before running the app (values are project\u2011specific):  \n\n   - `DATABASE_URL`  \n   - `ELASTICSEARCH_URL`  \n   - `REDIS_URL`  \n   - `SECRET_KEY`  \n   - `MAIL_SERVER`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_USE_TLS`  \n   - `MS_TRANSLATOR_KEY` (optional for translation)  \n   - `LOG_TO_STDOUT`, `SERVER_NAME` (optional)  \n\n4. **Initialize the database**  \n   ```bash\n   flask db upgrade   # runs Alembic migrations located in migrations/\n   ```\n\n5. **Run the development server**  \n   ```bash\n   flask run\n   ```\n\n   The application will be reachable at `http://localhost:5000/`.  \n\n   *These commands follow the standard Flask CLI conventions and are consistent with the `create_app` factory pattern referenced in the source.*  \n\n---\n\n## Public APIs & Core Logic  \n\n### Core API Endpoints  \n\n| Blueprint | Route | Method | Function | Key Logic |\n|-----------|-------|--------|----------|-----------|\n| `tokens` | `/tokens` | `POST` | `get_token` | Authenticates via HTTP Basic, generates a token with `current_user().get_token()`, commits the DB session, and returns `{'token': token}`\u202f\u2014\u202f[app/api/tokens.py:6\u201111] |\n| `users` | `/users/<int:id>` | `GET` | `get_user` | Retrieves a `User` model by primary key, aborts with 404 if missing, and returns its dictionary representation\u202f\u2014\u202f[app/api/users.py:10\u201113] |\n| `auth` | `/logout` | `GET` | `logout` | Calls `logout_user()` (Flask\u2011Login) and redirects to the main index\u202f\u2014\u202f[app/auth/routes.py:33\u201136] |\n| `main` | `/user/<username>/popup` | `GET` | `user_popup` | Looks up a `User` by username, builds an empty form, and renders `user_popup.html`\u202f\u2014\u202f[app/main/routes.py:89\u201194] |\n\n### Supporting Functions  \n\n- **Authentication helpers** (`verify_password`, `verify_token`) \u2013 validate credentials and tokens.  \n- **Error helpers** (`error_response`, `bad_request`, `handle_exception`) \u2013 produce JSON error payloads.  \n- **User management** (`get_users`, `create_user`, `update_user`, `get_followers`, `get_following`) \u2013 CRUD and relationship operations.  \n- **Email** (`send_password_reset_email`) \u2013 constructs and sends a password\u2011reset message.  \n\nAll of the above symbols appear in the public API inventory:  \n\n```\napp/__init__.py: get_locale, create_app\napp/api/auth.py: verify_password, basic_auth_error, verify_token, token_auth_error\napp/api/errors.py: error_response, bad_request, handle_exception\napp/api/tokens.py: get_token, revoke_token\napp/api/users.py: get_user, get_users, get_followers, get_following, create_user, update_user\napp/auth/email.py: send_password_reset_email\n```\n\u2014\u202f[Public API inventory]\n\nThese functions constitute the core business logic of the Microblog application, handling authentication, user data, error reporting, and email notifications.  \n\n---  \n\n*This documentation reflects only the information directly observable in the provided source excerpts and inventory. No additional commands, performance metrics, or licensing details are asserted beyond the inspected evidence.*",
+ "scores": {
+  "api_total": 74,
+  "api_covered": 30,
+  "api_coverage": 0.4054,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 12,
+  "env_recall": 1.0,
+  "command": {
+   "checked": 1,
+   "valid": 1,
+   "rate": 1.0,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 0,
+   "citations_valid": 0,
+   "citation_validity": null,
+   "path_mentions": 1,
+   "paths_valid": 1,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 949,
+   "headings": 8,
+   "code_blocks": 6,
+   "tables": 3,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

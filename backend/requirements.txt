@@ -6,4 +6,4 @@ langchain-google-genai
 pydantic
 python-dotenv
 requests
-tree-sitter
+tree-sitterlangchain-groq

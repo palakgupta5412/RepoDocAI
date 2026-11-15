@@ -1,0 +1,56 @@
+{
+ "repo": "pallets/click",
+ "commit": "e38188e9e205005d5af5f9e59df51904c984586a",
+ "method": "baseline",
+ "mode": "user_manual",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 20901.835999975447,
+ "input_tokens": 629,
+ "output_tokens": 2173,
+ "total_tokens": 2802,
+ "reasoning_tokens": 93,
+ "context_bytes": 1308,
+ "prompt_version": "baseline-original",
+ "doc": "# \ud83d\udcd6 Click \u2013 User Manual & Local Setup Guide  \n\n*Version: based on the repository you cloned (see `CHANGES.md` for the exact release)*  \n\n> **What is **Click**?**  \n> Click (Command Line Interface Creation Kit) is a Python package that makes writing beautiful command\u2011line interfaces (CLIs) fast and fun while providing a rich set of features such as nesting commands, automatic help pages, type\u2011checked arguments, prompts, and shell\u2011completion.  \n\nThis guide walks a **new developer or contributor** through everything needed to get the Click codebase running on a local machine, explore its documentation, run its test\u2011suite, and start building or extending your own CLI tools with Click.\n\n---\n\n## 1\ufe0f\u20e3 \ud83d\udccb Prerequisites & Tools Needed  \n\n| Tool | Minimum Version | Why it\u2019s needed |\n|------|----------------|-----------------|\n| **Git** | 2.20+ | To clone the repository |\n| **Python** | 3.9+ (3.12 recommended) | Click is pure\u2011Python and the docs are built with Sphinx |\n| **pip** | 22.0+ | Install Python packages |\n| **virtualenv** or **venv** | any | Isolate dependencies from your global Python |\n| **Node.js** (optional) | 18+ | Required only if you want to build the docs with the optional `sphinx-js` extension |\n| **Make** (Unix/macOS) or **PowerShell** (Windows) | \u2013 | Convenience wrappers for common commands (optional) |\n| **Docker** (optional) | \u2013 | For running the CI pipelines locally |\n\n> **Tip:** If you\u2019re on Windows, the **Windows Subsystem for Linux (WSL2)** gives you a Unix\u2011like environment that works seamlessly with the commands below.\n\n---\n\n## 2\ufe0f\u20e3 \ud83d\udce5 Step 1 \u2013 Clone the Repository  \n\n```bash\n# Choose a folder where you keep your projects\ncd ~/projects   # or any directory you prefer\n\n# Clone the official Click repo (replace <repo-url> if you forked)\ngit clone https://github.com/pallets/click.git\ncd click\n```\n\n> **What you should see** \u2013 the file tree you posted (e.g. `docs/`, `pyproject.toml`, `.github/`, etc.).\n\n---\n\n## 3\ufe0f\u20e3 \ud83d\udd11 Step 2 \u2013 Configure Environment Variables  \n\nClick itself does **not** require any secret environment variables to run, but the repository expects a **virtual\u2011environment activation flag** and a few optional variables for documentation builds and test configuration.\n\nCreate a `.env` file in the project root (the same folder that contains `pyproject.toml`):\n\n```bash\n# .env\n# -------------------------------------------------\n# Activate the virtual environment automatically\n# (used by the provided devcontainer and on\u2011create script)\nVIRTUAL_ENV_DISABLE_PROMPT=1\n\n# Enable colour output in the terminal (optional)\nCLICOLOR=1\n\n# When running the test suite, you can limit the Python version:\n# PYTEST_PYTHONPATH=.\n\n# -----------------------------------------------------------------\n# No secret keys are required for the core library.\n# -----------------------------------------------------------------\n```\n\n> **How to load it** \u2013 The `devcontainer/on-create-command.sh` script automatically sources `.env`.  \n> If you\u2019re not using the devcontainer, you can load it manually:\n\n```bash\n# Bash / Zsh\nset -a && source .env && set +a\n```\n\n---\n\n## 4\ufe0f\u20e3 \ud83d\udce6 Step 3 \u2013 Install Dependencies  \n\n### 4.1 Create & Activate a Virtual Environment  \n\n```bash\n# Using the built\u2011in venv (recommended)\npython -m venv .venv          # creates a folder named .venv\nsource .venv/bin/activate     # macOS / Linux\n# .venv\\Scripts\\activate      # Windows PowerShell\n```\n\nYou should see your prompt prefixed with `(.venv)`.\n\n### 4.2 Upgrade pip & install core dependencies  \n\n```bash\npip install --upgrade pip setuptools wheel\n```\n\n### 4.3 Install Click in *editable* mode + dev extras  \n\n```bash\n# Install the package itself and all development requirements\npip install -e \".[dev]\"\n```\n\n> The `pyproject.toml` defines the following extras:  \n\n| Extra | What it pulls in |\n|-------|------------------|\n| `dev` | `pytest`, `sphinx`, `pre-commit`, `ruff`, `tox`, `tox-gh-actions`, `coverage`, `mypy`, \u2026 |\n| `docs` | Documentation\u2011specific tools (e.g., `sphinx`, `sphinx-rtd-theme`) |\n| `test` | Same as `dev` but without docs\u2011related packages |\n\nIf you only need the library (no docs/tests) you can simply run:\n\n```bash\npip install -e .\n```\n\n### 4.4 Verify the installation  \n\n```bash\npython -c \"import click; print('Click version:', click.__version__)\"\n```\n\nYou should see something like:\n\n```\nClick version: 8.1.7\n```\n\n---\n\n## 5\ufe0f\u20e3 \ud83d\ude80 Step 4 \u2013 Run the Application Locally  \n\nClick is a **library**, not a standalone web app, but the repository ships a few helper scripts that demonstrate its usage.\n\n### 5.1 Run the built\u2011in CLI demo  \n\n```bash\n# The entry point is installed as `click` when you installed the package\nclick --help\n```\n\nYou\u2019ll get a help screen similar to:\n\n```\nUsage: click [OPTIONS] COMMAND [ARGS]...\n\n  Click is a Python package for creating beautiful command line interfaces\n  ...\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  demo      Run a small demo showing prompts, options, etc.\n  version   Show the Click version.\n```\n\n### 5.2 Execute the demo command  \n\n```bash\nclick demo\n```\n\nYou\u2019ll be prompted for a name, see colourised output, etc. This proves the library works end\u2011to\u2011end.\n\n### 5.3 Build & preview the documentation locally  \n\n```bash\n# From the repository root\ncd docs\nmake html   # uses the Makefile shipped with Sphinx\n```\n\nOpen `docs/_build/html/index.html` in a browser to explore the full Click docs (the same pages you saw in the file tree).\n\n### 5.4 Run the test suite (optional but recommended)  \n\n```bash\n# From the repository root\npytest -q\n```\n\nAll tests should pass. If you have multiple Python versions installed, you can use `tox`:\n\n```bash\ntox\n```\n\n---\n\n## 6\ufe0f\u20e3 \ud83d\udd0d Troubleshooting Common Issues  \n\n| Symptom | Likely Cause | Fix |\n|---------|--------------|-----|\n| `ModuleNotFoundError: No module named 'click'` | Virtual environment not activated or Click not installed in editable mode. | `source .venv/bin/activate` then `pip install -e .` |\n| `ImportError: cannot import name 'click' from 'click'` | A stale `click` package from PyPI shadows the local source. | Ensure you\u2019re in the virtualenv and run `pip uninstall click && pip install -e .` |\n| `SyntaxError: invalid syntax` when running `pytest` | Using Python < 3.9 (Click 8+ requires 3.9+). | Upgrade your Python interpreter. |\n| Docs build fails with `sphinx.ext.autodoc` complaining about missing modules | `PYTHONPATH` does not include the project root. | Run `make html` from the repository root (the Makefile sets `PYTHONPATH=..`). |\n| `pre-commit` hook refuses to run (`Failed to load config file`) | `.pre-commit-config.yaml` not found or `pre-commit` not installed. | `pip install pre-commit` then `pre-commit install`. |\n| `Permission denied` on `./devcontainer/on-create-command.sh` | Script not executable (common on Windows). | `chmod +x .devcontainer/on-create-command.sh` |\n| `npm`/`node` errors while building docs with `sphinx-js` | Node not installed or version too old. | Install Node 18+ (`nvm install 18 && nvm use 18`). |\n| `tox` reports \u201cInterpreterNotFound\u201d | The Python version listed in `tox.ini` isn\u2019t installed. | Install the missing interpreter (`pyenv install 3.11` or `sudo apt install python3.11`). |\n\n### Quick \u201cReset\u201d Checklist  \n\n```bash\n# 1. Remove the virtualenv\nrm -rf .venv\n\n# 2. Re\u2011create it\npython -m venv .venv\nsource .venv/bin/activate\n\n# 3. Re\u2011install everything\npip install -e \".[dev]\"\n\n# 4. Verify\npython -c \"import click, sys; print(click.__version__, sys.executable)\"\n```\n\nIf problems persist, open an issue using the repository\u2019s **bug\u2011report** template (`.github/ISSUE_TEMPLATE/bug-report.md`) and include:\n\n* OS and Python version (`python -VV`)\n* Full traceback or error output\n* Steps you already tried (e.g., the reset checklist)\n\n---\n\n## 7\ufe0f\u20e3 \ud83c\udf89 You\u2019re Ready!  \n\nYou now have a fully functional Click development environment:\n\n* **Run** the library\u2019s own CLI (`click \u2026`) to experiment.  \n* **Read** the docs locally (`make html` \u2192 open `docs/_build/html`).  \n* **Contribute** \u2013 add a new command, fix a bug, or improve docs, then run the test suite (`pytest`) before opening a PR.  \n\nHappy coding, and enjoy building beautiful command\u2011line tools with Click! \ud83d\ude80  ",
+ "scores": {
+  "api_total": 126,
+  "api_covered": 3,
+  "api_coverage": 0.0238,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 6,
+  "env_recall": 0.0,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 0,
+   "citations_valid": 0,
+   "citation_validity": null,
+   "path_mentions": 9,
+   "paths_valid": 6,
+   "path_validity": 0.6667,
+   "unverified_paths": [
+    "devcontainer/on-create-command.sh",
+    "docs/_build/html/index.html",
+    "tox.ini"
+   ],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 1237,
+   "headings": 40,
+   "code_blocks": 16,
+   "tables": 3,
+   "diagrams": 0,
+   "looks_truncated": true
+  }
+ }
+}

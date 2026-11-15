@@ -1,0 +1,10 @@
+{
+ "repo": "pallets/click",
+ "commit": "e38188e9e205005d5af5f9e59df51904c984586a",
+ "files": 179,
+ "gold_apis": 126,
+ "gold_scripts": 0,
+ "gold_env": 6,
+ "analysis_ms_baseline": 112.78199998196214,
+ "analysis_ms_new": 1803.9309000014327
+}

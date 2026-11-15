@@ -1,0 +1,45 @@
+{
+ "repo": "axios/axios",
+ "mode": "user_manual",
+ "x": "v2",
+ "y": "baseline",
+ "judge_model": "qwen/qwen3.8-27b",
+ "orders": [
+  {
+   "first": "x",
+   "x": {
+    "clarity": 8,
+    "readability": 7,
+    "conciseness": 8,
+    "richness": 6,
+    "structure": 8
+   },
+   "y": {
+    "clarity": 4,
+    "readability": 7,
+    "conciseness": 5,
+    "richness": 8,
+    "structure": 6
+   },
+   "winner": "x"
+  },
+  {
+   "first": "y",
+   "x": {
+    "clarity": 6,
+    "readability": 6,
+    "conciseness": 8,
+    "richness": 5,
+    "structure": 7
+   },
+   "y": {
+    "clarity": 9,
+    "readability": 9,
+    "conciseness": 7,
+    "richness": 9,
+    "structure": 9
+   },
+   "winner": "y"
+  }
+ ]
+}

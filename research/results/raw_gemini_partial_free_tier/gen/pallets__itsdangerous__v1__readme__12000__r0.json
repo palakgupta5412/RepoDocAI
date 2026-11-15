@@ -1,0 +1,54 @@
+{
+ "repo": "pallets/itsdangerous",
+ "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+ "method": "v1",
+ "mode": "readme",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "gemini-2.5-flash",
+ "generation_ms": 18997.273,
+ "selection_ms": 1.024,
+ "input_tokens": 4060,
+ "output_tokens": 4325,
+ "total_tokens": 8385,
+ "context_bytes": 11971,
+ "index_bytes": 0,
+ "selected_units": 25,
+ "available_units": 273,
+ "prompt_version": "grounded-v2",
+ "doc": "# ItsDangerous\n\n## Title and Overview\n\nItsDangerous is a Python library designed to help pass data to untrusted environments and retrieve it safely. It achieves this by cryptographically signing data, ensuring that tokens have not been tampered with [README.md:1-40]. The library provides various helpers for this purpose [README.md:1-40].\n\nKey features include:\n*   Cryptographic signing of data [README.md:1-40].\n*   Customizable data serialization [README.md:1-40].\n*   Data compression when needed [README.md:1-40].\n*   Automatic addition and verification of timestamps for tokens [README.md:1-40].\n\nThe current version is `2.3.0.dev` [pyproject.toml:1-205].\n\n## Supported Features\n\n*   **Cryptographic Signing**: Ensures data integrity by signing tokens [README.md:1-40].\n*   **Custom Serialization**: Allows customization of how data is serialized [README.md:1-40].\n*   **Data Compression**: Compresses data as needed to reduce size [README.md:1-40].\n*   **Timestamp Verification**: Supports adding a timestamp to tokens and automatically verifying it upon loading, including expiration checks [README.md:1-40], [src/itsdangerous/timed.py:22-42].\n*   **URL-Safe Encoding**: Provides mechanisms to make serialized data safe for use in URLs, including Base64 encoding [src/itsdangerous/url_safe.py:15-35], [src/itsdangerous/encoding.py:20-25].\n*   **Base64 Utilities**: Functions for URL-safe Base64 encoding and decoding of bytes or text [src/itsdangerous/encoding.py:20-25], [src/itsdangerous/encoding.py:28-38].\n*   **Integer-Bytes Conversion**: Utilities to convert integers to bytes and vice-versa [src/itsdangerous/encoding.py:49-50], [src/itsdangerous/encoding.py:53-54].\n*   **Error Handling**: Defines a base exception `BadData` for issues encountered with data integrity or format [src/itsdangerous/exc.py:7-19].\n\n## Stack\n\n*   **Language**: Python [pyproject.toml:1-205]\n*   **Python Version**: Requires Python `>=3.10` [pyproject.toml:1-205].\n*   **Build System**: Uses `flit_core` as the build backend [pyproject.toml:1-205].\n\n## Structure\n\nThe `itsdangerous` library is structured into several modules, each handling specific aspects of data signing and serialization:\n\n*   `_json.py`: Contains `_CompactJSON`, a wrapper for the standard `json` module that strips whitespace during serialization [src/itsdangerous/_json.py:7-18].\n*   `encoding.py`: Provides utility functions for converting between strings and bytes, Base64 encoding/decoding, and integer-to-bytes conversions [src/itsdangerous/encoding.py:11-17], [src/itsdangerous/encoding.py:20-25], [src/itsdangerous/encoding.py:28-38], [src/itsdangerous/encoding.py:49-50], [src/itsdangerous/encoding.py:53-54].\n*   `exc.py`: Defines custom exception classes, such as `BadData`, for error handling specific to the library [src/itsdangerous/exc.py:7-19].\n*   `serializer.py`: Defines protocols and base classes for data serialization [src/itsdangerous/serializer.py:24-29].\n*   `signer.py`: Contains the `SigningAlgorithm` base class, which outlines the interface for signature generation and verification [src/itsdangerous/signer.py:15-28].\n*   `timed.py`: Implements `TimestampSigner`, extending the basic signer functionality to include timestamping and expiration capabilities [src/itsdangerous/timed.py:22-42].\n*   `url_safe.py`: Provides `URLSafeSerializerMixin`, which adds zlib compression and Base64 encoding to make serialized data URL-safe [src/itsdangerous/url_safe.py:15-35].\n\n## Installation and Quick Start\n\n### Installation\n\nItsDangerous requires Python 3.10 or newer [pyproject.toml:1-205].\nSpecific installation instructions are not established from inspected source, but it is a Python package.\n\n### Quick Start\n\nThe following example demonstrates how to use `URLSafeSerializer` to generate and load a signed token for user data [README.md:1-40]:\n\n```python\nfrom itsdangerous import URLSafeSerializer\nauth_s = URLSafeSerializer(\"secret key\", \"auth\")\ntoken = auth_s.dumps({\"id\": 5, \"name\": \"itsdangerous\"})\n\nprint(token)\n# eyJpZCI6NSwibmFtZSI6Iml0c2Rhbmdlcm91cyJ9.6YP6T0BaO67XP--9UzTrmurXSmg\n\ndata = auth_s.loads(token)\nprint(data[\"name\"])\n# itsdangerous\n```\n\n## Public APIs and Core Logic\n\n### `URLSafeSerializer`\n\nAs demonstrated in the quick start example, `URLSafeSerializer` is used to serialize and deserialize data into URL-safe, signed tokens. It leverages `URLSafeSerializerMixin` [src/itsdangerous/url_safe.py:15-35].\n\n*   `dumps(obj)`: Serializes an object `obj` into a signed, URL-safe string [README.md:1-40].\n*   `loads(token)`: Deserializes a `token` string back into the original object, verifying its signature and integrity [README.md:1-40].\n\n### `SigningAlgorithm`\n\nThis is an abstract base class for implementing signature generation and verification [src/itsdangerous/signer.py:15-28].\n\n*   `get_signature(key: bytes, value: bytes) -> bytes`: Subclasses must implement this method to return the cryptographic signature for the given key and value [src/itsdangerous/signer.py:15-28].\n*   `verify_signature(key: bytes, value: bytes, sig: bytes) -> bool`: Verifies if the provided `sig` matches the expected signature for the given key and value, using `hmac.compare_digest` for security [src/itsdangerous/signer.py:15-28].\n\n### `TimestampSigner`\n\nA specialized signer that extends the functionality of a regular signer by recording the time of signing and enabling signature expiration [src/itsdangerous/timed.py:22-42].\n\n*   `get_timestamp() -> int`: Returns the current timestamp as an integer [src/itsdangerous/timed.py:22-42].\n*   `timestamp_to_datetime(ts: int) -> datetime`: Converts a timestamp from `get_timestamp` into a timezone-aware `datetime.datetime` object in UTC [src/itsdangerous/timed.py:22-42].\n\n### `_CompactJSON`\n\nAn internal utility class that wraps the standard `json` module, specifically configured to strip whitespace during JSON serialization [src/itsdangerous/_json.py:7-18].\n\n*   `loads(payload: str | bytes) -> t.Any`: Deserializes a JSON `payload` [src/itsdangerous/_json.py:10-12].\n*   `dumps(obj: t.Any, **kwargs: t.Any) -> str`: Serializes an object `obj` to a JSON string. By default, it ensures `ensure_ascii=False` and uses `separators=(\",\", \":\")` for compact output [src/itsdangerous/_json.py:14-18].\n\n### Exceptions\n\n*   `BadData(Exception)`: The base exception for all errors defined by ItsDangerous, raised when bad data of any sort is encountered [src/itsdangerous/exc.py:7-19]. It stores and returns a `message` [src/itsdangerous/exc.py:14-16], [src/itsdangerous/exc.py:18-19].\n\n### Encoding Utilities\n\nThe `itsdangerous.encoding` module provides several helper functions:\n\n*   `want_bytes(s: str | bytes, encoding: str = \"utf-8\", errors: str = \"strict\") -> bytes`: Ensures that the input `s` is converted to bytes using the specified encoding and error handling [src/itsdangerous/encoding.py:11-17].\n*   `base64_encode(string: str | bytes) -> bytes`: Base64 encodes a string of bytes or text, producing URL-safe bytes [src/itsdangerous/encoding.py:20-25].\n*   `base64_decode(string: str | bytes) -> bytes`: Base64 decodes a URL-safe string of bytes or text, returning bytes. Can raise `BadData` if the input is invalid [src/itsdangerous/encoding.py:28-38].\n*   `int_to_bytes(num: int) -> bytes`: Converts an integer to bytes [src/itsdangerous/encoding.py:49-50].\n*   `bytes_to_int(bytestr: bytes) -> int`: Converts a byte string to an integer [src/itsdangerous/encoding.py:53-54].",
+ "scores": {
+  "api_total": 22,
+  "api_covered": 10,
+  "api_coverage": 0.4545,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 0,
+  "env_recall": null,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 55,
+   "citations_valid": 55,
+   "citation_validity": 1.0,
+   "path_mentions": 7,
+   "paths_valid": 7,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 825,
+   "headings": 17,
+   "code_blocks": 1,
+   "tables": 0,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

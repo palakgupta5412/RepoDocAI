@@ -1,0 +1,54 @@
+{
+ "repo": "pallets/markupsafe",
+ "commit": "4e111271b1494995708a9e878a10829b5e10c7ba",
+ "method": "v1",
+ "mode": "user_manual",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "gemini-2.5-flash",
+ "generation_ms": 25565.173,
+ "selection_ms": 1.307,
+ "input_tokens": 4134,
+ "output_tokens": 5469,
+ "total_tokens": 9603,
+ "context_bytes": 11985,
+ "index_bytes": 0,
+ "selected_units": 46,
+ "available_units": 171,
+ "prompt_version": "grounded-v2",
+ "doc": "This document provides a user manual for MarkupSafe, based on the provided repository evidence.\n\n## Introduction\n\nMarkupSafe is a Python library that implements a text object designed to safely add untrusted strings to HTML/XML markup [pyproject.toml:5-5]. It achieves this by escaping characters that have special meanings in HTML and XML, replacing them with HTML-safe sequences. This process mitigates injection attacks, allowing untrusted user input to be displayed safely on a page [README.md:5-10].\n\nThe library provides core functionalities such as `Markup` for marking text as safe and `escape` for converting and escaping strings [README.md:14-14].\n\n*   **Project Name**: MarkupSafe [pyproject.toml:3-3]\n*   **Version**: 3.1.0.dev [pyproject.toml:4-4]\n*   **Description**: Safely add untrusted strings to HTML/XML markup [pyproject.toml:5-5].\n*   **License**: BSD-3-Clause [pyproject.toml:6-6]\n*   **Maintainers**: Pallets (contact@palletsprojects.com) [pyproject.toml:8-8]\n*   **Documentation**: https://markupsafe.palletsprojects.com/ [pyproject.toml:20-20]\n*   **Source**: https://github.com/pallets/markupsafe/ [pyproject.toml:22-22]\n\n## Prerequisites\n\nTo use and develop MarkupSafe, the following prerequisites are established:\n\n*   **Python Version**: Python 3.11 or newer is required [pyproject.toml:17-17].\n*   **Build System**: Setuptools version 77 or newer is required for the build system [pyproject.toml:79-79].\n\n## Clone\n\nTo obtain the MarkupSafe repository, use Git:\n\n```bash\ngit clone https://github.com/pallets/markupsafe/\n```\n\n**Working Directory**: The `markupsafe` directory will be created in the current directory where the `git clone` command is executed.\n\n## Environment Variable Names\n\nBased on the inspected source, no environment variable names are explicitly established as being used by the repository's build or runtime processes.\n\n## Dependency Installation\n\nMarkupSafe uses `uv` for managing dependencies, as indicated by the `[tool.uv]` section in `pyproject.toml` [pyproject.toml:81-82] and `tox.env_run_base.runner = \"uv-venv-lock-runner\"` [pyproject.toml:150-150].\n\n**Working Directory**: All dependency installation commands should be run from the root directory of the cloned `markupsafe` repository.\n\n1.  **Install `uv`**: If `uv` is not already installed, it can be installed using `pip`:\n    ```bash\n    pip install uv\n    ```\n\n2.  **Install Default Development Dependencies**: The `[tool.uv]` configuration specifies `dev`, `pre-commit`, `tests`, and `typing` as default dependency groups [pyproject.toml:82-82]. To install these:\n    ```bash\n    uv sync\n    ```\n    Alternatively, you can specify the groups explicitly:\n    ```bash\n    uv pip install -e \".[dev,pre-commit,tests,typing]\"\n    ```\n    This will install dependencies such as `ruff`, `tox`, `tox-uv` (dev group) [pyproject.toml:29-32], `pre-commit`, `pre-commit-uv` (pre-commit group) [pyproject.toml:43-46], `pytest`, `pytest-run-parallel` (conditional) (tests group) [pyproject.toml:47-50], `mypy`, `pyright`, `pytest` (typing group) [pyproject.toml:51-54].\n\n3.  **Install Documentation Dependencies**: To install dependencies required for building documentation:\n    ```bash\n    uv pip install -e \".[docs]\"\n    ```\n    This installs `pallets-sphinx-themes`, `sphinx`, and `sphinxcontrib-log-cabinet` [pyproject.toml:33-36].\n\n4.  **Install Documentation Auto-rebuild Dependencies**: For continuous documentation rebuilding:\n    ```bash\n    uv pip install -e \".[docs-auto]\"\n    ```\n    This installs `sphinx-autobuild` [pyproject.toml:37-39].\n\n## Startup Commands\n\nThe project defines various commands through `tox` environments for development and testing purposes.\n\n**Working Directory**: All `tox` commands should be run from the root directory of the cloned `markupsafe` repository.\n\n1.  **Run Tests**:\n    *   To run tests for a specific Python version (e.g., Python 3.11):\n        ```bash\n        tox -e py3.11\n        ```\n        This executes `pytest -v --tb=short --basetemp={env_tmp_dir}` [pyproject.toml:155-157].\n    *   To run tests in parallel (requires Python 3.13 or newer for `pytest-run-parallel`):\n        ```bash\n        tox -e parallel\n        ```\n        This executes `pytest -v --tb=short --basetemp=env_tmp_dir --parallel-threads=8` [pyproject.toml:166-168].\n\n2.  **Run Style Checks**:\n    ```bash\n    tox -e style\n    ```\n    This executes `pre-commit run --all-files` [pyproject.toml:173-173].\n\n3.  **Run Typing Checks**:\n    ```bash\n    tox -e typing\n    ```\n    This executes `mypy` [pyproject.toml:175-175].\n\n4.  **Build Documentation**:\n    ```bash\n    tox -e docs\n    ```\n    This executes `sphinx-build -E -W -b dirhtml docs docs/_build/dirhtml` [pyproject.toml:177-177]. The source documentation is located in the `docs` subdirectory, and the output will be in `docs/_build/dirhtml`.\n\n5.  **Install the MarkupSafe Library**:\n    To install the library for use in another Python project or directly:\n    ```bash\n    uv pip install .\n    ```\n    or using `pip`:\n    ```bash\n    python -m pip install .\n    ```\n\n## Troubleshooting\n\n*   **C Extension Build Failures**: The project's `setup.py` includes a custom `ve_build_ext` class that allows C extension building to fail without halting the entire installation process [setup.py:19-37]. If a C compiler error, execution error, or platform error occurs during the build of the C extension, the installation is designed to fall back to a pure Python implementation of MarkupSafe [setup.py:20-20, setup.py:32-32]. This can occur in specific environments, such as Windows 64-bit systems [setup.py:34-35].\n*   **Python Version Incompatibility**: Ensure your Python environment meets the `requires-python = \">=3.11\"` requirement [pyproject.toml:17-17].\n*   **Strict Type Checking**: The `mypy` configuration is set to `strict = true` [pyproject.toml:101-101], meaning type checks will be thorough.\n*   **Test Parallelism**: Tests are marked with `thread_unsafe` to indicate they are not safe to run in multiple threads [pyproject.toml:92-92]. This marker is relevant when `pytest-run-parallel` is not installed or when running tests in a parallel environment.",
+ "scores": {
+  "api_total": 9,
+  "api_covered": 3,
+  "api_coverage": 0.3333,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 1,
+  "env_recall": 0.0,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 31,
+   "citations_valid": 31,
+   "citation_validity": 1.0,
+   "path_mentions": 2,
+   "paths_valid": 2,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 728,
+   "headings": 7,
+   "code_blocks": 13,
+   "tables": 0,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

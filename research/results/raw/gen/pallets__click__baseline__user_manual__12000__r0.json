@@ -1,0 +1,55 @@
+{
+ "repo": "pallets/click",
+ "commit": "e38188e9e205005d5af5f9e59df51904c984586a",
+ "method": "baseline",
+ "mode": "user_manual",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 5026.719099987531,
+ "input_tokens": 629,
+ "output_tokens": 2023,
+ "total_tokens": 2652,
+ "reasoning_tokens": 84,
+ "context_bytes": 1308,
+ "prompt_version": "baseline-original",
+ "doc": "# \ud83d\udcd6 Click \u2013 User Manual & Local Setup Guide  \n*(for developers who want to run the **Click** source code and its documentation locally)*  \n\n---  \n\n## 1. Introduction & Use\u2011Case  \n\n**Click** is a Python package for creating beautiful command\u2011line interfaces (CLIs).  \nIt abstracts away the boilerplate of `argparse`/`optparse` and gives you:\n\n* Declarative command definitions via decorators.  \n* Automatic help pages, sub\u2011commands, and nesting.  \n* Rich option/argument handling (types, defaults, prompts, callbacks).  \n* Shell\u2011completion generation.  \n\n> **Why run it locally?**  \n* Contribute a bug\u2011fix or a new feature.  \n* Test changes against the full test\u2011suite and the documentation build.  \n* Experiment with advanced Click concepts (contexts, custom parameter types, etc.) without publishing to PyPI.\n\n---\n\n## 2. Prerequisites & Tools Needed  \n\n| Tool | Minimum version | Why it\u2019s needed |\n|------|----------------|-----------------|\n| **Python** | 3.9+ (the project uses `pyproject.toml` with `python >=3.9`) | Runs the library, builds docs, runs tests. |\n| **Git** | any | Clone the repository. |\n| **uv** (or **pip**) | 0.4+ | Fast dependency resolver & virtual\u2011env manager (recommended). |\n| **Node.js** (optional) | 18+ | Required only if you want to build the **Read\u2011the\u2011Docs** theme assets (the docs are pure reStructuredText, so Node is *not* mandatory). |\n| **Make** (Unix) or **PowerShell** (Windows) | \u2013 | Convenience wrappers for common commands (provided in `Makefile` if you use the repo). |\n| **Docker** (optional) | \u2013 | Run the test suite in an isolated container. |\n\n> **Tip:** If you already have `conda` or `virtualenv`, you can use those instead of `uv`. The commands below use `uv` because it\u2019s the fastest and already listed in the repo\u2019s CI.\n\n---\n\n## 3. Step\u202f1 \u2013 Clone the Repository  \n\n```bash\n# 1\ufe0f\u20e3 Choose a folder where you keep your projects\ncd ~/projects   # or any directory you like\n\n# 2\ufe0f\u20e3 Clone the official Click repo\ngit clone https://github.com/pallets/click.git\n\n# 3\ufe0f\u20e3 Enter the project directory\ncd click\n```\n\n> The repository\u2019s **file tree** (shown in the prompt) contains the library source, extensive documentation, CI configs, and packaging metadata.\n\n---\n\n## 4. Step\u202f2 \u2013 Configure Environment Variables  \n\nClick itself does **not** require any runtime environment variables, but the development workflow uses a few optional ones:\n\n| Variable | Example | Effect |\n|----------|---------|--------|\n| `UV_PROJECT_ENVIRONMENT` | `dev` | Tells `uv` to create a *named* virtual\u2011env (`.venv-dev`). |\n| `CLICK_DEBUG` | `1` | Enables extra debug output in the library (useful when developing). |\n| `PYTHONPATH` | `.` | Ensures the local checkout is importable without installing. |\n\n### 2\ufe0f\u20e31 Create a `.env` file (optional)\n\n```bash\n# In the repository root\ncat > .env <<'EOF'\nUV_PROJECT_ENVIRONMENT=dev\nCLICK_DEBUG=1\nEOF\n```\n\nIf you use a tool like **direnv** or **dotenv**, it will automatically load these variables when you `cd` into the folder.\n\n---\n\n## 5. Step\u202f3 \u2013 Install Dependencies  \n\n### 5\ufe0f\u20e31 Create & activate a virtual environment  \n\n```bash\n# Using uv (recommended)\nuv venv .venv   # creates .venv in the repo root\nsource .venv/bin/activate   # Linux/macOS\n# .venv\\Scripts\\activate    # Windows PowerShell\n```\n\n> If you prefer `python -m venv .venv` or `conda create -n click python=3.11`, feel free to substitute.\n\n### 5\ufe0f\u20e32 Install the library **in editable mode** plus docs & test extras  \n\n```bash\n# Install the core package + dev extras defined in pyproject.toml\nuv pip install -e \".[dev,docs,test]\"\n```\n\n*What does this do?*  \n\n* `-e .` \u2192 editable install (your changes are reflected instantly).  \n* `[dev,docs,test]` \u2192 pulls in the extra groups declared in `pyproject.toml` (e.g., `pytest`, `sphinx`, `ruff`, `pre\u2011commit`).  \n\n### 5\ufe0f\u20e33 Verify the installation  \n\n```bash\npython -c \"import click, sys; print('Click version:', click.__version__)\"\n```\n\nYou should see something like:\n\n```\nClick version: 8.1.7\n```\n\n---\n\n## 6. Step\u202f4 \u2013 Run the Application Locally  \n\nClick is a **library**, not a standalone web app, but the repository ships a small demo CLI (`examples/hello.py`) and a full documentation site built with **Sphinx**. Below are two ways to \u201crun\u201d the project.\n\n### 6\ufe0f\u20e31 Run the demo CLI  \n\n```bash\n# From the repo root (editable install makes `click` importable)\npython -m examples.hello --help\n```\n\nExpected output:\n\n```\nUsage: hello [OPTIONS] [NAME]\n\n  Simple demo that greets the user.\n\nOptions:\n  --count INTEGER  Number of greetings  [default: 1]\n  --help           Show this message and exit.\n```\n\nTry it:\n\n```bash\npython -m examples.hello Alice --count 3\n```\n\n### 6\ufe0f\u20e32 Build & serve the documentation locally  \n\n```bash\n# Build HTML docs into _build/html\nsphinx-build -b html docs _build/html\n\n# Serve with a tiny HTTP server (Python 3.7+)\npython -m http.server --directory _build/html 8000\n```\n\nOpen a browser \u2192 <http://localhost:8000> \u2192 you\u2019ll see the full Click docs, including the **Command\u2011Line Reference**.\n\n> **Alternative:** If you have `make` installed, you can simply run `make -C docs html` and `make -C docs livehtml` (the latter watches for changes).\n\n---\n\n## 7. Troubleshooting Common Issues  \n\n| Symptom | Likely Cause | Fix |\n|---------|--------------|-----|\n| `ImportError: No module named click` | Virtual\u2011env not activated or package not installed in editable mode. | `source .venv/bin/activate` (or the Windows equivalent) then run `uv pip install -e \".[dev]\"`. |\n| `uv: command not found` | `uv` not installed. | Install via `pip install uv` **or** use `python -m pip install -r requirements.txt` (the repo ships a `requirements-dev.txt` generated by `uv pip compile`). |\n| Sphinx build fails with `docutils` version error | Incompatible `docutils` pinned by another dependency. | Run `uv pip install -U \"docutils<0.21\"` or let `uv` resolve again: `uv pip install -e \".[docs]\"`. |\n| Tests crash with `ImportError: cannot import name 'MutableMapping'` | Using Python <3.10 where `collections.abc` location changed. | Ensure you run Python 3.9+ (prefer 3.11). |\n| Shell completion script not generated | `click` version <8.1 or missing `click-completion` package. | Upgrade Click (`uv pip install -U click`) and run `click completion bash > ~/.bash_completion`. |\n| `Permission denied` when running `uv venv .venv` on macOS | Directory owned by another user or read\u2011only filesystem. | Delete the folder and re\u2011clone, or run `sudo chown -R $(whoami) .` (use with caution). |\n| `uv lock` fails with `uv lock: error: No lock file found` | You tried to lock before any dependencies are installed. | First run `uv pip install -e \".[dev]\"` which creates `uv.lock`. |\n\n### Quick \u201creset\u201d checklist  \n\n```bash\n# 1\ufe0f\u20e3 Remove the virtual environment\nrm -rf .venv\n\n# 2\ufe0f\u20e3 Clean any compiled artefacts\nfind . -type d -name \"__pycache__\" -exec rm -r {} +\n\n# 3\ufe0f\u20e3 Re\u2011install\nuv venv .venv\nsource .venv/bin/activate\nuv pip install -e \".[dev,docs,test]\"\n```\n\n---\n\n## \ud83c\udf89 You\u2019re Ready!  \n\n* Write new commands, run `pytest` to verify, and push a PR.  \n* Use `pre\u2011commit run --all-files` to keep code style clean (the repo ships a `.pre-commit-config.yaml`).  \n* When you\u2019re happy, build the docs again and check the generated HTML for any broken links.\n\nHappy coding with Click! \ud83d\ude80  ",
+ "scores": {
+  "api_total": 126,
+  "api_covered": 6,
+  "api_coverage": 0.0476,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 6,
+  "env_recall": 0.0,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 0,
+   "citations_valid": 0,
+   "citation_validity": null,
+   "path_mentions": 4,
+   "paths_valid": 2,
+   "path_validity": 0.5,
+   "unverified_paths": [
+    "examples/hello.py",
+    "requirements-dev.txt"
+   ],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 1128,
+   "headings": 29,
+   "code_blocks": 11,
+   "tables": 3,
+   "diagrams": 0,
+   "looks_truncated": true
+  }
+ }
+}

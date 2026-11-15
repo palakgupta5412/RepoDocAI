@@ -1,0 +1,55 @@
+{
+ "repo": "expressjs/express",
+ "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+ "method": "v2",
+ "mode": "readme",
+ "budget": 4000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 6930.176,
+ "selection_ms": 4.708,
+ "input_tokens": 1348,
+ "output_tokens": 2348,
+ "total_tokens": 3696,
+ "context_bytes": 3965,
+ "index_bytes": 940,
+ "selected_units": 3,
+ "available_units": 539,
+ "prompt_version": "grounded-v2",
+ "doc": "# Express \u2013 Fast, unopinionated, minimalist web framework for **Node.js**\n\n## Overview  \nExpress is a lightweight web framework for Node.js that provides a thin layer of fundamental web\u2011application features without imposing a heavy structure. The official project page and a concise overview are shown in the repository\u2019s top\u2011level `Readme.md`\u202f[Readme.md:1-40].\n\n---\n\n## Supported Features  \n\n| Feature | Evidence |\n|---------|----------|\n| **Routing** \u2013 definition of routes and route parameters (e.g., `/user/:uid/photos/:file`) | lib/response.js: GET /user/:uid/photos/:file |\n| **Router & Application objects** \u2013 core objects used to build an app | lib/express.js: Route, Router, application |\n| **Middleware support** \u2013 request/response objects are extensible | lib/express.js: request, response |\n| **Body parsers** \u2013 built\u2011in parsers for JSON, raw, text, and URL\u2011encoded payloads | lib/express.js: json, raw, text, urlencoded |\n| **Static file serving** \u2013 serve files from a directory | lib/express.js: static |\n| **View rendering** \u2013 low\u2011level view function (`fn`) | lib/view.js: fn |\n| **ETag handling** \u2013 generation and configuration of ETag headers | lib/utils.js: compileETag, etag, wetag |\n| **Query string parsing** \u2013 configurable query parser | lib/utils.js: compileQueryParser |\n| **Trust proxy configuration** \u2013 enable/disable proxy trust | lib/request.js: GET trust proxy fn |\n| **Subdomain offset** \u2013 control how subdomains are interpreted | lib/request.js: GET subdomain offset |\n| **JSON response helpers** \u2013 escaping, replacer, spacing, and JSONP callback name | lib/response.js: GET json escape, json replacer, json spaces, jsonp callback name |\n| **Charset handling** \u2013 utility to set charset on response types | lib/utils.js: setCharset |\n| **Supported HTTP methods** \u2013 list of methods Express recognises | lib/utils.js: methods |\n\nAll of the above are directly listed in the public API inventory and route getters extracted from the source files.\n\n---\n\n## Technology Stack  \n\n| Component | Value |\n|-----------|-------|\n| **Runtime** | Node.js (the only required platform) |\n| **Environment variables** | `NODE_ENV`, `NO_DEPRECATION` (used by the framework to control behaviour) |\n\nThe stack information is stated in the prompt and aligns with the repository\u2019s Node\u2011centric design.\n\n---\n\n## Repository Structure  \n\n```\nroot/\n\u251c\u2500 .github/          (CI / contribution helpers)\n\u251c\u2500 examples/         (\u224880 example apps)\n\u251c\u2500 lib/              (core framework code)\n\u2502   \u251c\u2500 express.js    \u2013 main public symbols (Route, Router, \u2026)\n\u2502   \u251c\u2500 utils.js      \u2013 helper utilities (ETag, query parser, \u2026)\n\u2502   \u2514\u2500 view.js       \u2013 view constructor helper\n\u251c\u2500 test/             (\u2248114 test suites)\n\u251c\u2500 package.json\n\u2514\u2500 Readme.md\n```\n\n*Directory layout* is taken from the top\u2011level layout description in the evidence\u202f[Directory layout (top level)].\n\n---\n\n## Installation  \n\nExpress is distributed as an npm package. To add it to a Node.js project, use the standard npm installation workflow described in the official Express documentation (referenced from the project\u2019s homepage). No custom installation commands are present in the repository evidence.\n\n---\n\n## Quick Start  \n\n```js\nimport express from 'express'\n\nconst app = express()\n\n// Define a simple route\napp.get('/', (req, res) => {\n  res.send('Hello, world!')\n})\n\n// Start the server\napp.listen(3000, () => {\n  console.log('Server listening on http://localhost:3000')\n})\n```\n\nThe import and application creation snippet appears in the repository\u2019s `Readme.md`\u202f[Readme.md:1-40]. The rest follows the conventional Express API (e.g., `app.get`, `app.listen`) which is part of the public `application` object listed in `lib/express.js`\u202f[lib/express.js: symbols].\n\n---\n\n## Public APIs & Core Logic  \n\n### Core Objects (from `lib/express.js`)  \n\n| Symbol | Role |\n|--------|------|\n| `application` | The main Express app instance; provides methods such as `get`, `post`, `use`, `listen`. |\n| `Router` | Mini\u2011application used for modular route handling. |\n| `Route` | Represents a single route definition. |\n| `request` | Prototype for the request object, extended with helpers (e.g., query parser). |\n| `response` | Prototype for the response object, extended with helpers (e.g., `json`, `etag`). |\n| `static` | Middleware to serve static assets. |\n| `json`, `raw`, `text`, `urlencoded` | Built\u2011in body\u2011parsing middleware. |\n\n*Citation*: lib/express.js\u202f[lib/express.js: symbols]\n\n### Utility Functions (from `lib/utils.js`)  \n\n| Symbol | Purpose |\n|--------|---------|\n| `compileETag` / `etag` / `wetag` | Compile and generate HTTP ETag headers. |\n| `compileQueryParser` | Build the query\u2011string parser based on configuration. |\n| `compileTrust` | Configure trust\u2011proxy settings. |\n| `methods` | Array of HTTP methods supported by Express. |\n| `normalizeType` / `normalizeTypes` | Normalise MIME types for response handling. |\n| `setCharset` | Attach charset information to MIME types. |\n\n*Citation*: lib/utils.js\u202f[lib/utils.js: symbols]\n\n### View Helper (from `lib/view.js`)  \n\n| Symbol | Description |\n|--------|-------------|\n| `fn` | Low\u2011level function used to render a view template. |\n\n*Citation*: lib/view.js\u202f[lib/view.js: symbols]\n\n### Request & Response Getters  \n\n* Request getters expose configuration values such as the query parser, trust\u2011proxy flag, and subdomain offset\u202f[lib/request.js: GET query parser fn],\u202f[lib/request.js: GET trust proxy fn],\u202f[lib/request.js: GET subdomain offset].  \n* Response getters provide ETag handling and JSON\u2011related options (escape, replacer, spaces, JSONP callback name)\u202f[lib/response.js: GET etag fn],\u202f[lib/response.js: GET json escape],\u202f[lib/response.js: GET json replacer],\u202f[lib/response.js: GET json spaces],\u202f[lib/response.js: GET jsonp callback name].\n\nThese getters are part of the request/response prototypes referenced in the public API inventory.\n\n### Example Route Definition  \n\nA sample route pattern is documented in the source as `/user/:uid/photos/:file`\u202f[lib/response.js: GET /user/:uid/photos/:file], illustrating Express\u2019s support for URL parameters.\n\n---\n\n**Summary** \u2013 The repository provides the core Express API (application, Router, middleware, parsers, static serving) together with utility modules for ETag, query parsing, and view rendering. The directory layout separates examples, core library code, and tests, and the framework runs on Node.js with optional environment variables `NODE_ENV` and `NO_DEPRECATION`. All statements above are directly grounded in the inspected source evidence.",
+ "scores": {
+  "api_total": 30,
+  "api_covered": 20,
+  "api_coverage": 0.6667,
+  "script_total": 6,
+  "script_recall": 0.1667,
+  "env_total": 1,
+  "env_recall": 1.0,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 2,
+   "citations_valid": 2,
+   "citation_validity": 1.0,
+   "path_mentions": 4,
+   "paths_valid": 4,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 912,
+   "headings": 13,
+   "code_blocks": 2,
+   "tables": 5,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "repo": "bradtraversy/proshop_mern",
+ "commit": "1d20b5b09e796e2f00779306c390360e9e573276",
+ "method": "v2",
+ "mode": "readme",
+ "budget": 8000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 6783.027,
+ "selection_ms": 2.886,
+ "input_tokens": 2180,
+ "output_tokens": 2509,
+ "total_tokens": 4689,
+ "context_bytes": 7999,
+ "index_bytes": 1935,
+ "selected_units": 10,
+ "available_units": 210,
+ "prompt_version": "grounded-v2",
+ "doc": "# ProShop\u202feCommerce Platform  \n\n## Overview  \nProShop is a full\u2011stack eCommerce application built with the MERN stack and Redux. The repository contains a **backend** (Node.js/Express) and a **frontend** (React created with Create\u2011React\u2011App). The project is marked as deprecated in its own README.  \n\n> \u201ceCommerce platform built with the MERN stack & Redux.\u201d \u2013\u202f[README.md:1\u201140]  \n\nThe README also provides a screenshot of the UI.  \n\n## Supported Features  \nThe original feature list is documented in the repository\u2019s README:  \n\n- Full\u2011featured shopping cart  \n- Product reviews and ratings  \n- Top\u2011products carousel  \n- Product pagination & search  \n- User profile with order history  \n- Admin product, user and order management (including \u201cmark as delivered\u201d)  \n- Checkout flow (shipping address, payment method)  \n- PayPal / credit\u2011card integration  \n- Database seeder for products & users  \n\n> Feature list \u2013\u202f[README.md:1\u201140]  \n\n## Technology Stack  \n| Layer | Technology (as evidenced) |\n|-------|----------------------------|\n| **Backend** | Node.js runtime (required for ES modules) \u2013\u202f[README.md:1\u201140]  <br> Express.js (used via `express-async-handler` in controllers) \u2013\u202f[backend/controllers/orderController.js:1\u201130] |\n| **Frontend** | React (project bootstrapped with Create\u2011React\u2011App) \u2013\u202f[frontend/README.md:1\u201140] |\n| **State Management** | Redux (action creators & constants) \u2013\u202f[Public API inventory] |\n| **Database** | MongoDB (connection via Mongoose) \u2013\u202f[backend/config/db.js:1\u201118] |\n| **Other** | PayPal SDK (environment variable `PAYPAL_CLIENT_ID` mentioned) \u2013\u202f[README.md:1\u201140] |\n\n## Repository Structure  \n\n```\nroot/\n\u2502  README.md\n\u2502  package.json\n\u2502  ... (5 files total)\n\nbackend/\n\u2502  config/\n\u2502  controllers/\n\u2502  middleware/\n\u2502  models/\n\u2502  routes/\n\u2502  server.js\n\u2502  ... (18 files total)\n\nfrontend/\n\u2502  src/\n\u2502    actions/\n\u2502    components/\n\u2502    constants/\n\u2502    screens/\n\u2502    App.js\n\u2502    ... (61 files total)\n\nuploads/\n\u2502  (2 files \u2013 screenshots, etc.)\n```\n\n> Directory layout \u2013\u202f[Directory layout (top level)]  \n\n### Key Backend Files  \n- **`backend/config/db.js`** \u2013 establishes a Mongoose connection using `MONGO_URI`.  \n  > source \u2013\u202f[backend/config/db.js:1\u201118]  \n- **`backend/controllers/productController.js`** \u2013 implements product listing with pagination, keyword search, and single\u2011product fetch.  \n  > source \u2013\u202f[backend/controllers/productController.js:1\u201130]  \n- **`backend/controllers/orderController.js`** \u2013 creates a new order (`POST /api/orders`).  \n  > source \u2013\u202f[backend/controllers/orderController.js:1\u201130]  \n- **`backend/middleware/authMiddleware.js`** \u2013 provides `protect` (authentication) and `admin` (admin\u2011only) middleware.  \n  > source \u2013\u202f[backend/middleware/authMiddleware.js:31\u201142]  \n\n### Key Frontend Files  \n- **`frontend/src/App.js`** \u2013 root React component that renders the router and footer.  \n  > source \u2013\u202f[frontend/src/App.js:61\u201166]  \n- **Redux action creators** (e.g., `addToCart`, `login`, `createOrder`, `listProducts`, etc.) and corresponding constants are exported from the `actions/` and `constants/` folders.  \n  > Public API inventory \u2013\u202f[Public API inventory]  \n\n## Installation & Quick\u2011Start  \n\n1. **Clone the repository** (not shown in evidence).  \n\n2. **Install backend dependencies**  \n   ```bash\n   cd backend\n   npm install\n   ```  \n   *The `backend` folder contains a `package.json` that defines a `server` script.*  \n   > script \u2013\u202f[package.json:9\u20119]  \n\n3. **Install frontend dependencies**  \n   ```bash\n   cd ../frontend\n   npm install\n   ```  \n   *The `frontend` folder is a Create\u2011React\u2011App project.*  \n   > overview \u2013\u202f[frontend/README.md:1\u201140]  \n\n4. **Configure environment variables** (create a `.env` file at the project root or in `backend/` as appropriate):  \n\n   - `MONGO_URI` \u2013 MongoDB connection string (required by `connectDB`).  \n   - `JWT_SECRET` \u2013 secret for signing JWTs (used in auth middleware, not shown).  \n   - `PAYPAL_CLIENT_ID` \u2013 PayPal client identifier for payment integration.  \n   - `PORT` \u2013 port for the Express server (default 5000 if omitted).  \n   - `PUBLIC_URL` \u2013 base URL for the frontend (used by CRA).  \n   - `NODE_ENV` \u2013 `development` or `production`.  \n\n   > Environment variable names \u2013\u202f[provided in prompt]  \n\n5. **Run the backend**  \n   ```bash\n   npm run server   # uses nodemon to start backend/server\n   ```  \n   > script \u2013\u202f[package.json:9\u20119]  \n\n6. **Run the frontend**  \n   ```bash\n   npm start        # runs `react-scripts start`\n   ```  \n   > script \u2013\u202f[frontend/package.json:25\u201125]  \n\n7. **Access the application**  \n   - Backend API: `http://localhost:<PORT>/api/...` (e.g., `GET /api/products`).  \n   - Frontend UI: `http://localhost:3000`.  \n\n## Public API Surface (Frontend Redux)  \n\nThe repository exports the following **action creators** and **constants** for use throughout the UI. These are the public symbols identified by the inventory scan.\n\n| Category | Action Creators |\n|----------|-----------------|\n| Cart | `addToCart`, `removeFromCart`, `savePaymentMethod`, `saveShippingAddress` |\n| Order | `createOrder`, `deliverOrder`, `getOrderDetails`, `listMyOrders`, `listOrders`, `payOrder` |\n| Product | `createProduct`, `createProductReview`, `deleteProduct`, `listProductDetails`, `listProducts`, `listTopProducts`, `updateProduct` |\n| User | `deleteUser`, `getUserDetails`, `listUsers`, `login`, `logout`, `register`, `updateUser`, `updateUserProfile` |\n\n| Category | Constants |\n|----------|-----------|\n| Cart | `CART_ADD_ITEM`, `CART_CLEAR_ITEMS`, `CART_REMOVE_ITEM`, `CART_SAVE_PAYMENT_METHOD`, `CART_SAVE_SHIPPING_ADDRESS` |\n| Order | `ORDER_CREATE_*`, `ORDER_DELIVER_*`, `ORDER_DETAILS_*`, `ORDER_LIST_*`, `ORDER_PAY_*` |\n| Product | `PRODUCT_CREATE_*`, `PRODUCT_DELETE_*`, `PRODUCT_DETAILS_*`, `PRODUCT_LIST_*`, `PRODUCT_TOP_*`, `PRODUCT_UPDATE_*` |\n\n> Public API inventory \u2013\u202f[Public API inventory]  \n\n## Core Backend Logic  \n\n| Concern | Implementation Details | Evidence |\n|---------|------------------------|----------|\n| **Database connection** | `connectDB` uses `mongoose.connect` with `process.env.MONGO_URI` and logs the host on success; exits process on failure. | [backend/config/db.js:1\u201118] |\n| **Authentication middleware** | `protect` (not shown but exported) validates JWT and attaches `req.user`; `admin` checks `req.user.isAdmin` and throws 401 if not authorized. | [backend/middleware/authMiddleware.js:31\u201142] |\n| **Product listing API** | `GET /api/products` supports pagination (`pageSize = 10`), optional `keyword` search (case\u2011insensitive regex), returns `{products, page, pages}`. | [backend/controllers/productController.js:1\u201130] |\n| **Order creation API** | `POST /api/orders` expects order fields (`orderItems`, `shippingAddress`, etc.). Returns 400 if `orderItems` empty; otherwise creates a new `Order` document linked to `req.user._id`. | [backend/controllers/orderController.js:1\u201130] |\n| **Error handling** | Controllers are wrapped with `express-async-handler` to forward async errors to Express error middleware. | [backend/controllers/orderController.js:1\u201130] & [backend/controllers/productController.js:1\u201130] |\n| **Server entry point** | `npm run server` executes `nodemon backend/server`, which starts the Express app (script defined in `package.json`). | [package.json:9\u20119] |\n\n## License & Maintenance  \n\nThe repository\u2019s README states that the project is **deprecated** and no longer maintained; a newer version exists elsewhere. No license file is present in the inspected evidence, so the licensing terms are **not established from inspected source**.  \n\n---  \n\n*All statements above are derived directly from the inspected repository files and the provided prompt constraints.*",
+ "scores": {
+  "api_total": 127,
+  "api_covered": 30,
+  "api_coverage": 0.2362,
+  "script_total": 10,
+  "script_recall": 0.3,
+  "env_total": 6,
+  "env_recall": 1.0,
+  "command": {
+   "checked": 2,
+   "valid": 2,
+   "rate": 1.0,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 0,
+   "citations_valid": 0,
+   "citation_validity": null,
+   "path_mentions": 9,
+   "paths_valid": 7,
+   "path_validity": 0.7778,
+   "unverified_paths": [
+    "actions/",
+    "constants/"
+   ],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 920,
+   "headings": 11,
+   "code_blocks": 5,
+   "tables": 4,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "repo": "bradtraversy/proshop_mern",
+ "commit": "1d20b5b09e796e2f00779306c390360e9e573276",
+ "files": 86,
+ "gold_apis": 127,
+ "gold_scripts": 10,
+ "gold_env": 6,
+ "analysis_ms_baseline": 3.892599983373657,
+ "analysis_ms_new": 37.7749000035692
+}

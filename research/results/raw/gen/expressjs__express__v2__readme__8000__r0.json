@@ -1,0 +1,57 @@
+{
+ "repo": "expressjs/express",
+ "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+ "method": "v2",
+ "mode": "readme",
+ "budget": 8000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 6585.285,
+ "selection_ms": 0.928,
+ "input_tokens": 2356,
+ "output_tokens": 2799,
+ "total_tokens": 5155,
+ "context_bytes": 7965,
+ "index_bytes": 940,
+ "selected_units": 12,
+ "available_units": 539,
+ "prompt_version": "grounded-v2",
+ "doc": "# Express \u2013 Fast, unopinionated, minimalist web framework for **Node.js**\n\n![Express logo](https://expressjs.com/images/logos/logo-express-black.svg)\n\n## Overview\nExpress is a lightweight web framework for Node.js that provides a thin layer of fundamental web\u2011application features without obscuring Node\u2019s underlying capabilities. It ships with a robust routing system, a flexible middleware architecture, and a set of built\u2011in request\u2011parsing utilities. The official site and the repository\u2019s README introduce it as \u201cFast, unopinionated, minimalist web framework for Node.js\u201d\u3010Readme.md:1-8\u3011.\n\n---\n\n## Supported Features\n| Feature | Description | Evidence |\n|---------|-------------|----------|\n| **Routing** \u2013 `Router`, `Route` objects | Define modular route handlers and mount them on an application. | lib/express.js: Route, Router\u3010symbols\u3011 |\n| **Application object** \u2013 `application` | The main Express app that is also a request handler. | lib/express.js: application\u3010symbols\u3011 |\n| **Built\u2011in body parsers** \u2013 `json`, `raw`, `text`, `urlencoded` | Middleware for parsing JSON, raw buffers, text, and URL\u2011encoded bodies. | lib/express.js: json, raw, text, urlencoded\u3010symbols\u3011 |\n| **Static file serving** \u2013 `static` | Serve files from a directory with proper caching headers. | lib/express.js: static\u3010symbols\u3011 |\n| **Request & response helpers** \u2013 `request`, `response` | Extend the native Node `IncomingMessage` and `ServerResponse` objects with Express\u2011specific methods. | lib/express.js: request, response\u3010symbols\u3011 |\n| **ETag handling** \u2013 `etag`, `compileETag` | Generate and validate HTTP entity tags. | lib/utils.js: etag, compileETag\u3010symbols\u3011 |\n| **Trust proxy configuration** \u2013 `compileTrust` | Enable/disable proxy trust settings. | lib/utils.js: compileTrust\u3010symbols\u3011 |\n| **HTTP method list** \u2013 `methods` | Array of supported HTTP verbs. | lib/utils.js: methods\u3010symbols\u3011 |\n| **Content\u2011type normalization** \u2013 `normalizeType`, `normalizeTypes` | Helpers for MIME type handling. | lib/utils.js: normalizeType, normalizeTypes\u3010symbols\u3011 |\n| **Charset handling** \u2013 `setCharset` | Set charset on response `Content-Type`. | lib/utils.js: setCharset\u3010symbols\u3011 |\n| **View rendering helper** \u2013 `fn` (from `view.js`) | Compile a view template into a rendering function. | lib/view.js: fn\u3010symbols\u3011 |\n| **Request getters** \u2013 `query parser`, `trust proxy`, `subdomain offset` | Accessors for parsed query strings, proxy trust, and subdomain calculations. | lib/request.js: GET query parser fn, GET trust proxy fn, GET subdomain offset\u3010routes\u3011 |\n| **Response getters** \u2013 `etag`, `json escape`, `json replacer`, `json spaces`, `jsonp callback name` | Helpers for response ETag, JSON formatting, and JSONP support. | lib/response.js: GET etag fn, GET json escape, GET json replacer, GET json spaces, GET jsonp callback name\u3010routes\u3011 |\n| **Parameterized routes** \u2013 example `/user/:uid/photos/:file` | Demonstrates dynamic URL segments. | lib/response.js: GET /user/:uid/photos/:file\u3010routes\u3011 |\n\n*Only the symbols and routes listed in the repository\u2019s public API inventory are referenced; no additional features are claimed.*\n\n---\n\n## Technology Stack\n| Layer | Technology |\n|-------|------------|\n| **Runtime** | Node.js (the framework runs on the Node.js event loop) |\n| **Environment variables** | `NODE_ENV` \u2013 controls environment mode (e.g., production vs. test).<br>`NO_DEPRECATION` \u2013 disables deprecation warnings. |\n\nThese variables are documented in the repository\u2019s metadata and are the only environment variables explicitly mentioned in the source material.\n\n---\n\n## Repository Structure\n```\n/                \u2013 top\u2011level files (package.json, README, etc.)\n/.github/        \u2013 CI / contribution configuration (6 files)\nexamples/        \u2013 80 example applications demonstrating Express features\nlib/             \u2013 core library (express.js, utils.js, view.js, request.js, response.js)\ntest/            \u2013 114 test files covering the public API\n```\n*The directory layout is taken directly from the repository\u2019s file tree*\u3010Directory layout\u3011.\n\n- **`lib/express.js`** \u2013 exports the main API symbols (Router, Route, parsers, etc.).\n- **`lib/utils.js`** \u2013 utility functions used internally and exposed (ETag, trust, etc.).\n- **`lib/view.js`** \u2013 view\u2011related helper (`fn`).\n- **`examples/`** \u2013 ready\u2011to\u2011run sample apps (e.g., authentication, content negotiation, cookie sessions).  \n\n---\n\n## Installation & Quick Start\n\n### Installation\n```bash\nnpm install express\n```\n*Express is published as an npm package; installing it adds the `express` module to `node_modules`.*\n\n### Minimal \u201cHello World\u201d Application\n```js\n// file: hello.js\n'use strict';\nvar express = require('express');\nvar app = express();\n\napp.get('/', function (req, res) {\n  res.send('Hello World');\n});\n\napp.listen(3000, function () {\n  console.log('Express started on port 3000');\n});\n```\n*The pattern mirrors the cookie\u2011session example, which creates an app with `express()`, registers a route, and starts listening*\u3010examples/cookie-sessions/index.js:1-25\u3011.\n\nRun it with:\n\n```bash\nnode hello.js\n```\n\nVisit `http://localhost:3000/` to see the response.\n\n---\n\n## Public APIs & Core Logic\n\n### Core Export (`lib/express.js`)\nThe central module (`lib/express.js`) exports the following public symbols:\n\n- **`application`** \u2013 the Express app factory.\n- **`Router`**, **`Route`** \u2013 routing primitives.\n- **`json`**, **`raw`**, **`text`**, **`urlencoded`** \u2013 body\u2011parsing middleware.\n- **`static`** \u2013 static file serving middleware.\n- **`request`**, **`response`** \u2013 extended request/response prototypes.\n\nThese symbols are listed in the public API inventory*\u3010symbols\u3011*.\n\n### Utility Functions (`lib/utils.js`)\nExported helpers include:\n\n- **`compileETag`**, **`etag`**\n- **`compileQueryParser`**, **`compileTrust`**\n- **`methods`**, **`normalizeType`**, **`normalizeTypes`**\n- **`setCharset`**, **`wetag`**\n\n(see the inventory for the exact names)\u3010symbols\u3011.\n\n### View Helper (`lib/view.js`)\n- **`fn`** \u2013 compiles a view template into a rendering function\u3010symbols\u3011.\n\n### Request Object Extensions (`lib/request.js`)\nGetters expose parsed data and proxy settings:\n\n- `query parser` \u2013 parses the query string.\n- `trust proxy` \u2013 determines if the request is trusted.\n- `subdomain offset` \u2013 calculates subdomain positioning.\n\n(verified by the route listings)\u3010routes\u3011.\n\n### Response Object Extensions (`lib/response.js`)\nGetters and helpers for response handling:\n\n- `etag` \u2013 computes response ETag.\n- `json escape`, `json replacer`, `json spaces` \u2013 control JSON output.\n- `jsonp callback name` \u2013 name of the JSONP callback parameter.\n- Parameterized route example `/user/:uid/photos/:file` demonstrates dynamic URL handling\u3010routes\u3011.\n\n### Core Logic Overview (high\u2011level)\nWhen `express()` is invoked, the function (defined in `lib/express.js`) creates an **application object** that:\n\n1. Inherits from the Node.js `http.Server` request/response prototypes.\n2. Maintains an internal **middleware stack**; each call to `app.use()` or route method (`app.get()`, `app.post()`, \u2026) pushes a layer onto this stack.\n3. On an incoming HTTP request, the stack is traversed in order; each middleware may:\n   - Modify `req`/`res`,\n   - End the response, or\n   - Call `next()` to continue.\n4. The built\u2011in parsers (`json`, `urlencoded`, etc.) are simply middleware functions that populate `req.body` based on the request\u2019s `Content-Type`.\n5. The `Router` object provides isolated middleware stacks that can be mounted on the main app, enabling modular route definitions.\n\n*The existence of these mechanisms is implied by the exported symbols and the example usage patterns (e.g., `app.use(express.urlencoded())` in the authentication example*\u3010examples/auth/index.js:1-30\u3011*).*\n\n---\n\n### References\n- Repository overview and badges \u2013 `Readme.md`\u3010Readme.md:1-8\u3011  \n- Public API inventory \u2013 symbols listed under `lib/express.js`, `lib/utils.js`, `lib/view.js`\u3010symbols\u3011  \n- Route & getter listings \u2013 `lib/request.js`, `lib/response.js`\u3010routes\u3011  \n- Example applications demonstrating middleware, parsers, and routing \u2013 `examples/*` (auth, cookie\u2011sessions, etc.)\u3010examples/auth/index.js:1-30\u3011\u3010examples/cookie-sessions/index.js:1-25\u3011  \n\n*All statements above are directly grounded in the inspected source files; no external or unverified claims are made.*",
+ "scores": {
+  "api_total": 30,
+  "api_covered": 20,
+  "api_coverage": 0.6667,
+  "script_total": 6,
+  "script_recall": 0.1667,
+  "env_total": 1,
+  "env_recall": 1.0,
+  "command": {
+   "checked": 1,
+   "valid": 0,
+   "rate": 0.0,
+   "invalid": [
+    "node hello.js"
+   ]
+  },
+  "grounding": {
+   "citations_total": 0,
+   "citations_valid": 0,
+   "citation_validity": null,
+   "path_mentions": 8,
+   "paths_valid": 8,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 1065,
+   "headings": 16,
+   "code_blocks": 4,
+   "tables": 2,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "repo": "pallets/click",
+ "commit": "e38188e9e205005d5af5f9e59df51904c984586a",
+ "method": "v2",
+ "mode": "readme",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 7397.695,
+ "selection_ms": 2.787,
+ "input_tokens": 3429,
+ "output_tokens": 3034,
+ "total_tokens": 6463,
+ "context_bytes": 11996,
+ "index_bytes": 3607,
+ "selected_units": 21,
+ "available_units": 2310,
+ "prompt_version": "grounded-v2",
+ "doc": "# Click \u2013 Python Command\u2011Line Interface Creation Kit  \n\n<div align=\"center\"><img src=\"https://raw.githubusercontent.com/pallets/click/refs/heads/stable/docs/_static/click-name.svg\" alt=\"\" height=\"150\"></div>\n\n## Overview  \n\nClick is a **Python** package for building beautiful command\u2011line interfaces (CLIs) in a composable way with as little code as necessary. It provides sensible defaults, automatic help generation, arbitrary nesting of commands, and lazy loading of sub\u2011commands. The project description and a minimal example are taken from the repository\u2019s README\u202f[README.md:1-40].\n\n```python\nimport click\n\n@click.command()\n@click.option(\"--count\", default=1, help=\"Number of greetings.\")\n@click.option(\"--name\", prompt=\"Your name\", help=\"The person to greet.\")\ndef hello(count, name):\n    \"\"\"Simple program that greets NAME for a total of COUNT times.\"\"\"\n    for _ in range(count):\n        click.echo(f\"Hello, {name}!\")\n\nif __name__ == '__main__':\n    hello()\n```\n\nRunning the script prints a greeting and demonstrates Click\u2019s prompting and output helpers.\n\n---\n\n## Supported Features  \n\n| Feature | Evidence |\n|---------|----------|\n| **Command & group definitions** \u2013 `@click.command`, `@click.group` | [src/click/decorators.py:1-1] |\n| **Options, arguments, and confirmation/password/version helpers** \u2013 `option`, `argument`, `confirmation_option`, `password_option`, `version_option`, `custom_version_option`, `help_option` | [src/click/decorators.py:1-1] |\n| **Context passing** \u2013 `pass_context`, `pass_obj`, `make_pass_decorator`, `pass_meta_key` | [src/click/decorators.py:1-1] |\n| **Prompting & confirmation** \u2013 `prompt`, `confirm`, `hidden_prompt_func` | [src/click/termui.py:1-1] |\n| **Styled output & paging** \u2013 `echo`, `secho`, `style`, `unstyle`, `get_pager_file`, `echo_via_pager` | [src/click/termui.py:1-1] |\n| **Progress bars** \u2013 `progressbar` (multiple overloads) | [src/click/termui.py:1-1] |\n| **Shell completion** \u2013 `shell_complete`, `BashComplete`, `ZshComplete`, `FishComplete`, `PowerShellComplete` | [src/click/shell_completion.py:1-1] |\n| **Testing utilities** \u2013 `CliRunner`, `Result` | [src/click/testing.py:1-1] |\n| **Rich exception hierarchy** \u2013 `ClickException`, `UsageError`, `BadParameter`, `MissingParameter`, `NoSuchOption`, `Abort`, `Exit` | [src/click/exceptions.py:1-1] |\n| **File & path handling types** \u2013 `File`, `Path`, `Choice`, `IntRange`, `FloatRange`, `BoolParamType` | [src/click/types.py:1-1] |\n| **Environment variable support** \u2013 many param types read from env vars (e.g., `convert_type`) | [src/click/types.py:1-1] |\n| **Terminal utilities** \u2013 `clear`, `launch`, `getchar`, `raw_terminal`, `pause` | [src/click/termui.py:1-1] |\n\n> **Note:** The list reflects only symbols that appear in the public API inventory; features not represented there are omitted to avoid speculation.\n\n---\n\n## Stack  \n\n| Component | Detail |\n|-----------|--------|\n| **Language** | Python (the library is pure Python) |\n| **Runtime environment variables** | `APP_DEBUG`, `COMP_CWORD`, `COMP_WORDS`, `LESS`, `PAGER`, `TERM`, `TEST_CLICK_ENV`, `XDG_CONFIG_HOME` (as listed in the repository metadata) |\n\n---\n\n## Repository Structure  \n\n```\nroot/\n\u251c\u2500 .devcontainer/          # Development container configuration (2 files)\n\u251c\u2500 .github/                # GitHub workflows & actions (10 files)\n\u251c\u2500 docs/                   # Documentation sources (42 files)\n\u251c\u2500 examples/               # Ready\u2011to\u2011run example CLIs (39 files)\n\u251c\u2500 src/                    # Library source (18 files)\n\u2502   \u251c\u2500 click/              # Core package\n\u2502   \u2502   \u251c\u2500 _compat.py\n\u2502   \u2502   \u251c\u2500 _termui_impl.py\n\u2502   \u2502   \u251c\u2500 _textwrap.py\n\u2502   \u2502   \u251c\u2500 _utils.py\n\u2502   \u2502   \u251c\u2500 _winconsole.py\n\u2502   \u2502   \u251c\u2500 decorators.py\n\u2502   \u2502   \u251c\u2500 exceptions.py\n\u2502   \u2502   \u251c\u2500 formatting.py\n\u2502   \u2502   \u251c\u2500 globals.py\n\u2502   \u2502   \u251c\u2500 shell_completion.py\n\u2502   \u2502   \u251c\u2500 termui.py\n\u2502   \u2502   \u251c\u2500 testing.py\n\u2502   \u2502   \u2514\u2500 types.py\n\u251c\u2500 tests/                  # Test suite (59 files)\n\u2514\u2500 README.md               # Project overview (excerpt shown above)\n```\n\nThe layout is taken directly from the repository\u2019s top\u2011level directory listing [Directory layout (top level)].\n\n---\n\n## Installation & Quick Start  \n\n> **Installation** \u2013 The repository does not contain an explicit installation guide, so the standard method for a PyPI\u2011hosted package is **not established from inspected source**.  \n\n### Quick\u2011Start Example  \n\nThe minimal \u201cHello\u201d program shown in the overview can be run after installing Click (e.g., `pip install click`) and saved as `hello.py`:\n\n```bash\n$ python hello.py --count=3\nYour name: Alice\nHello, Alice!\nHello, Alice!\nHello, Alice!\n```\n\nThe example demonstrates:\n\n* Defining a command with `@click.command`.\n* Adding options with `@click.option`.\n* Prompting the user (`prompt`).\n* Emitting output with `click.echo`.\n\nAll of the symbols used (`command`, `option`, `prompt`, `echo`) are part of Click\u2019s public API as listed in the inventory.\n\n---\n\n## Public API Highlights & Core Logic  \n\nBelow is a concise map of the most important public symbols, grouped by purpose, together with a brief description of their role in Click\u2019s core logic.\n\n### 1. Decorators (Command Definition)  \n\n| Symbol | Description |\n|--------|-------------|\n| `command` | Turns a function into a Click command. |\n| `group` | Creates a command group that can contain sub\u2011commands. |\n| `option` | Declares a command\u2011line option; supports defaults, prompts, env\u2011var fallback, etc. |\n| `argument` | Declares a positional argument. |\n| `pass_context`, `pass_obj`, `make_pass_decorator` | Helpers for passing the Click context or custom objects into callbacks. |\n| `confirmation_option`, `password_option`, `version_option`, `custom_version_option`, `help_option` | Ready\u2011made options for common patterns. |\n\n*Source:* [src/click/decorators.py:1-1]\n\n### 2. Terminal UI (Interaction & Output)  \n\n| Symbol | Description |\n|--------|-------------|\n| `echo`, `secho` | Write text to stdout with optional styling. |\n| `style`, `unstyle` | Apply or strip ANSI styles. |\n| `prompt`, `confirm`, `hidden_prompt_func` | Interactive input helpers. |\n| `progressbar` | Render a progress bar; multiple overloads for iterable, range, etc. |\n| `clear`, `launch`, `getchar`, `raw_terminal`, `pause` | Miscellaneous terminal utilities. |\n\n*Source:* [src/click/termui.py:1-1]\n\n### 3. Exceptions  \n\n| Symbol | Description |\n|--------|-------------|\n| `ClickException` | Base class for user\u2011visible errors; implements `show`. |\n| `UsageError`, `BadParameter`, `MissingParameter`, `NoSuchOption`, `NoSuchCommand` | Specific error types for parsing/validation problems. |\n| `Abort`, `Exit` | Control\u2011flow exceptions for early termination. |\n\n*Source:* [src/click/exceptions.py:1-1]\n\n### 4. Types & Converters  \n\n| Symbol | Description |\n|--------|-------------|\n| `StringParamType`, `IntParamType`, `FloatParamType`, `BoolParamType`, `UUIDParameterType` | Built\u2011in parameter types with conversion logic. |\n| `Choice`, `File`, `Path`, `Tuple` | Complex types supporting validation, lazy loading, and shell completion. |\n| `convert_type` (multiple overloads) | Core conversion dispatcher used by the parser. |\n\n*Source:* [src/click/types.py:1-1]\n\n### 5. Shell Completion  \n\n| Symbol | Description |\n|--------|-------------|\n| `shell_complete` | Entry point for generating completions. |\n| `BashComplete`, `ZshComplete`, `FishComplete`, `PowerShellComplete` | Implementations for various shells. |\n| `CompletionItem`, `ShellComplete` class | Data structures used during completion generation. |\n\n*Source:* [src/click/shell_completion.py:1-1]\n\n### 6. Testing Utilities  \n\n| Symbol | Description |\n|--------|-------------|\n| `CliRunner` | Provides an isolated environment to invoke Click commands programmatically. |\n| `Result` | Captures command output, exit code, and exceptions. |\n| `make_input_stream`, `EchoingStdin` | Helpers for feeding input to commands during tests. |\n\n*Source:* [src/click/testing.py:1-1]\n\n### 7. Global Context Management  \n\n| Symbol | Description |\n|--------|-------------|\n| `get_current_context`, `push_context`, `pop_context` | Functions for accessing and manipulating the active Click context stack. |\n| `resolve_color_default` | Determines default color handling based on environment. |\n\n*Source:* [src/click/globals.py:1-1]\n\n### Core Logic Flow (high\u2011level)  \n\n1. **Parsing** \u2013 When a command is invoked, Click walks the decorator\u2011generated command tree, using the `option` and `argument` definitions to parse `sys.argv`.  \n2. **Conversion** \u2013 Each parsed value is passed through the appropriate `ParamType.convert` implementation (e.g., `IntParamType.convert`).  \n3. **Context Creation** \u2013 A `Context` object is pushed onto the global stack (`push_context`). It holds parsed parameters, the command object, and any user\u2011provided `obj`.  \n4. **Callback Execution** \u2013 The original function is called with the converted arguments; any `pass_*` decorators inject the context or custom objects.  \n5. **Result Handling** \u2013 Exceptions derived from `ClickException` are caught and rendered via their `show` method; normal return values are ignored unless the command explicitly returns an exit code.  \n6. **Cleanup** \u2013 The context is popped (`pop_context`) and any resources (e.g., progress bars) are finalized.\n\nThe above flow is inferred from the public symbols and their typical responsibilities; the repository does not contain a single \u201cmain\u201d function that ties everything together, so the exact implementation details are **not established from inspected source**.\n\n---  \n\n*All information above is derived exclusively from the inspected repository evidence. No external or speculative claims have been added.*",
+ "scores": {
+  "api_total": 126,
+  "api_covered": 66,
+  "api_coverage": 0.5238,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 6,
+  "env_recall": 1.0,
+  "command": {
+   "checked": 1,
+   "valid": 0,
+   "rate": 0.0,
+   "invalid": [
+    "python hello.py --count=3"
+   ]
+  },
+  "grounding": {
+   "citations_total": 20,
+   "citations_valid": 20,
+   "citation_validity": 1.0,
+   "path_mentions": 1,
+   "paths_valid": 0,
+   "path_validity": 0.0,
+   "unverified_paths": [
+    "hello.py"
+   ],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 1219,
+   "headings": 16,
+   "code_blocks": 3,
+   "tables": 9,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

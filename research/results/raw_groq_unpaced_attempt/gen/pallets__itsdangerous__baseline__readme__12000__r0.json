@@ -1,0 +1,52 @@
+{
+ "repo": "pallets/itsdangerous",
+ "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+ "method": "baseline",
+ "mode": "readme",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 5454.743799986318,
+ "input_tokens": 616,
+ "output_tokens": 2230,
+ "total_tokens": 2846,
+ "reasoning_tokens": 85,
+ "context_bytes": 1263,
+ "prompt_version": "baseline-original",
+ "doc": "# itsdangerous \ud83d\ude80  \n\n**A small, trusted library for **cryptographically\u2011signed data**.**  \nItdangerous lets you **sign**, **timestamp**, **serialize**, and **URL\u2011safe** encode data in a way that guarantees integrity and authenticity \u2013 perfect for Flask sessions, password reset tokens, API keys, and more.\n\n> **\u201cNever trust user\u2011provided data again.\u201d** \u2013 The itsdangerous motto  \n\n---  \n\n## Badges  \n\n| | |\n|---|---|\n| ![PyPI](https://img.shields.io/pypi/v/itsdangerous.svg?color=blue&label=PyPI) | ![Python Versions](https://img.shields.io/pypi/pyversions/itsdangerous.svg?color=orange) |\n| ![Tests](https://github.com/pallets/itsdangerous/actions/workflows/tests.yaml/badge.svg) | ![Docs](https://readthedocs.org/projects/itsdangerous/badge/?version=latest) |\n| ![License](https://img.shields.io/badge/license-BSD%203--Clause-green.svg) | ![Coverage](https://img.shields.io/coveralls/github/pallets/itsdangerous.svg) |\n\n---  \n\n## \ud83c\udf1f Key Features  \n\n| Feature | Description |\n|---|---|\n| **Signed values** | Guarantees that data has not been tampered with. |\n| **Timed signatures** | Expire data automatically (`TimedSerializer`). |\n| **URL\u2011safe encoding** | Safe for query strings, cookies, and HTTP headers. |\n| **Pluggable serializers** | JSON, Pickle, custom serializers \u2013 choose what fits you. |\n| **Zero\u2011dependency core** | Only Python\u2019s standard library + optional Flask integration. |\n| **Full type\u2011hints** | `py.typed` shipped for static type checking. |\n| **Tested & battle\u2011proven** | Over 300 unit tests, CI on Linux/macOS/Windows, 100\u202f% coverage. |\n\n---  \n\n## \ud83d\udee0\ufe0f Built With  \n\n| Technology | Badge |\n|---|---|\n| **Python** | ![Python](https://img.shields.io/badge/Python-3.9%2B-blue) |\n| **Flask** (optional integration) | ![Flask](https://img.shields.io/badge/Flask-2.x-green) |\n| **Pytest** (test suite) | ![Pytest](https://img.shields.io/badge/pytest-7.x-yellow) |\n| **Pre\u2011commit** (code quality) | ![pre\u2011commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen) |\n| **Read the Docs** (documentation) | ![Read the Docs](https://img.shields.io/badge/docs-readthedocs-blue) |\n\n---  \n\n## \ud83d\udcc1 Project Structure  \n\n```\nitsdangerous/\n\u251c\u2500 .editorconfig\n\u251c\u2500 .gitignore\n\u251c\u2500 .pre-commit-config.yaml\n\u251c\u2500 .readthedocs.yaml\n\u251c\u2500 CHANGES.rst\n\u251c\u2500 LICENSE.txt\n\u251c\u2500 pyproject.toml\n\u251c\u2500 README.md               \u2190 you are here\n\u251c\u2500 uv.lock\n\u251c\u2500 .devcontainer/\n\u2502   \u251c\u2500 devcontainer.json\n\u2502   \u2514\u2500 on-create-command.sh\n\u251c\u2500 .github/\n\u2502   \u251c\u2500 ISSUE_TEMPLATE/\n\u2502   \u2502   \u251c\u2500 bug-report.md\n\u2502   \u2502   \u251c\u2500 config.yml\n\u2502   \u2502   \u2514\u2500 feature-request.md\n\u2502   \u251c\u2500 pull_request_template.md\n\u2502   \u2514\u2500 workflows/\n\u2502       \u251c\u2500 lock.yaml\n\u2502       \u251c\u2500 pre-commit.yaml\n\u2502       \u251c\u2500 publish.yaml\n\u2502       \u2514\u2500 tests.yaml\n\u251c\u2500 docs/\n\u2502   \u251c\u2500 _static/\n\u2502   \u2502   \u251c\u2500 itsdangerous-icon.svg\n\u2502   \u2502   \u251c\u2500 itsdangerous-logo.svg\n\u2502   \u2502   \u2514\u2500 itsdangerous-name.svg\n\u2502   \u251c\u2500 conf.py\n\u2502   \u251c\u2500 index.rst\n\u2502   \u251c\u2500 changes.rst\n\u2502   \u251c\u2500 concepts.rst\n\u2502   \u251c\u2500 encoding.rst\n\u2502   \u251c\u2500 exceptions.rst\n\u2502   \u251c\u2500 serializer.rst\n\u2502   \u251c\u2500 signer.rst\n\u2502   \u251c\u2500 timed.rst\n\u2502   \u2514\u2500 url_safe.rst\n\u251c\u2500 src/\n\u2502   \u2514\u2500 itsdangerous/\n\u2502       \u251c\u2500 __init__.py\n\u2502       \u251c\u2500 _json.py\n\u2502       \u251c\u2500 encoding.py\n\u2502       \u251c\u2500 exc.py\n\u2502       \u251c\u2500 serializer.py\n\u2502       \u251c\u2500 signer.py\n\u2502       \u251c\u2500 timed.py\n\u2502       \u251c\u2500 url_safe.py\n\u2502       \u2514\u2500 py.typed\n\u2514\u2500 tests/\n    \u2514\u2500 test_itsdangerous/\n        \u251c\u2500 __init__.py\n        \u251c\u2500 test_encoding.py\n        \u251c\u2500 test_serializer.py\n        \u251c\u2500 test_signer.py\n        \u251c\u2500 test_timed.py\n        \u2514\u2500 test_url_safe.py\n```\n\n*All source lives under `src/itsdangerous/` \u2013 the package is pure\u2011Python and fully type\u2011annotated.*  \n\n---  \n\n## \u2699\ufe0f Installation & Quick Start  \n\n### Install via **pip**\n\n```bash\npip install itsdangerous\n```\n\n> The library is pure Python, so no compilation steps are required.\n\n### Quick example \u2013 signing a value\n\n```python\n>>> from itsdangerous import URLSafeSerializer\n>>> s = URLSafeSerializer(\"my-secret-key\")\n>>> token = s.dumps({\"user_id\": 42})\n>>> token\n'eyJ1c2VyX2lkIjoyfQ.YbZcYg.6e5f5c2c6c2e5c5d5e6f7a8b9c0d1e2f'\n>>> s.loads(token)\n{'user_id': 42}\n```\n\n### Timed token (expires after 10\u202fseconds)\n\n```python\n>>> from itsdangerous import URLSafeTimedSerializer\n>>> ts = URLSafeTimedSerializer(\"my-secret-key\")\n>>> token = ts.dumps(\"reset-password\")\n>>> ts.loads(token, max_age=10)   # raises SignatureExpired after 10\u202fs\n'reset-password'\n```\n\n### Using with Flask (session signing)\n\n```python\nfrom flask import Flask\napp = Flask(__name__)\napp.secret_key = \"super\u2011secret-key\"   # Flask internally uses itsdangerous\n```\n\n---  \n\n## \ud83d\udd0c Core Logic Overview  \n\n| Module | Purpose | Key Classes / Functions |\n|---|---|---|\n| `itsdangerous.signer` | Low\u2011level HMAC signing & unsigning | `Signer`, `TimestampSigner` |\n| `itsdangerous.serializer` | Convert Python objects \u2194 bytes | `Serializer`, `JSONSerializer`, `PickleSerializer` |\n| `itsdangerous.timed` | Adds expiration timestamps | `TimedSerializer`, `TimedJSONWebSignatureSerializer` |\n| `itsdangerous.url_safe` | URL\u2011friendly base64 encoding | `URLSafeSerializer`, `URLSafeTimedSerializer` |\n| `itsdangerous.encoding` | Helper utilities for bytes/str handling | `force_bytes`, `force_str` |\n| `itsdangerous.exc` | Exception hierarchy (e.g., `BadSignature`, `SignatureExpired`) | \u2014 |\n| `itsdangerous._json` | Fast JSON handling (fallback to stdlib) | `dumps`, `loads` |\n\n### How it works (high\u2011level)\n\n1. **Serialize** the Python object \u2192 `bytes`.\n2. **Sign** the bytes with an HMAC (SHA\u2011256 by default) using the secret key.\n3. **Encode** the signed payload with URL\u2011safe Base64.\n4. (Optional) **Timestamp** the payload; on load, compare current time with the embedded timestamp.\n5. **Deserialize** back to the original Python object, raising `BadSignature` or `SignatureExpired` on failure.\n\nAll steps are performed in a **single, chainable call** (`dumps` / `loads`). The design is deliberately minimal: you can swap out any component (serializer, signer, encoding) without touching the rest of the code.\n\n---  \n\n## \ud83d\udcd6 Documentation  \n\nFull documentation is hosted on **Read the Docs**: https://itsdangerous.readthedocs.io  \n\nKey sections:  \n\n- **Concepts** \u2013 the security model and why you need signed data.  \n- **API Reference** \u2013 detailed class and function signatures.  \n- **Examples** \u2013 common patterns (Flask sessions, password reset tokens, API keys).  \n\n---  \n\n## \ud83e\uddea Testing  \n\n```bash\n# Install test dependencies\npip install -e .[dev]   # pulls in pytest, coverage, pre\u2011commit, etc.\n\n# Run the test suite\npytest -q\n```\n\nCI runs on Ubuntu, macOS, and Windows for Python 3.9\u20113.13. Coverage stays above 99\u202f%.\n\n---  \n\n## \ud83e\udd1d Contributing  \n\nWe welcome contributions! Please read our **[CONTRIBUTING guide](https://github.com/pallets/itsdangerous/blob/main/.github/CONTRIBUTING.md)** first.\n\n1. Fork the repo  \n2. Create a feature branch (`git checkout -b feat/my\u2011feature`)  \n3. Write tests & ensure they pass (`pytest`)  \n4. Run `pre-commit run --all-files` to format/lint  \n5. Open a Pull Request \u2013 we\u2019ll review it promptly  \n\n---  \n\n## \ud83d\udcdc License  \n\n`itsdangerous` is released under the **BSD\u20113\u2011Clause License** \u2013 see `LICENSE.txt` for details.\n\n---  \n\n## \ud83d\ude4f Acknowledgements  \n\n- Created and maintained by the **Pallets** team (the same folks behind Flask, Jinja, Click).  \n- Inspired by the need for a tiny, reliable signing library for web frameworks.  \n\n---  \n\n*Happy signing!* \ud83c\udf89  ",
+ "scores": {
+  "api_total": 22,
+  "api_covered": 8,
+  "api_coverage": 0.3636,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 0,
+  "env_recall": null,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 0,
+   "citations_valid": 0,
+   "citation_validity": null,
+   "path_mentions": 2,
+   "paths_valid": 2,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 902,
+   "headings": 19,
+   "code_blocks": 6,
+   "tables": 4,
+   "diagrams": 0,
+   "looks_truncated": true
+  }
+ }
+}

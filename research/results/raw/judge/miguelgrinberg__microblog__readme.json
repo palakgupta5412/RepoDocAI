@@ -1,0 +1,45 @@
+{
+ "repo": "miguelgrinberg/microblog",
+ "mode": "readme",
+ "x": "v2",
+ "y": "baseline",
+ "judge_model": "qwen/qwen3.8-27b",
+ "orders": [
+  {
+   "first": "x",
+   "x": {
+    "clarity": 9,
+    "readability": 8,
+    "conciseness": 8,
+    "richness": 7,
+    "structure": 9
+   },
+   "y": {
+    "clarity": 6,
+    "readability": 7,
+    "conciseness": 5,
+    "richness": 6,
+    "structure": 7
+   },
+   "winner": "x"
+  },
+  {
+   "first": "y",
+   "x": {
+    "clarity": 6,
+    "readability": 5,
+    "conciseness": 4,
+    "richness": 7,
+    "structure": 6
+   },
+   "y": {
+    "clarity": 9,
+    "readability": 9,
+    "conciseness": 8,
+    "richness": 9,
+    "structure": 9
+   },
+   "winner": "y"
+  }
+ ]
+}

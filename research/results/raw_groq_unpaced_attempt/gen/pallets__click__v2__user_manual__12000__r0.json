@@ -1,0 +1,55 @@
+{
+ "repo": "pallets/click",
+ "commit": "e38188e9e205005d5af5f9e59df51904c984586a",
+ "method": "v2",
+ "mode": "user_manual",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 6041.039,
+ "selection_ms": 17.199,
+ "input_tokens": 3711,
+ "output_tokens": 2620,
+ "total_tokens": 6331,
+ "context_bytes": 11978,
+ "index_bytes": 3607,
+ "selected_units": 19,
+ "available_units": 2310,
+ "prompt_version": "grounded-v2",
+ "doc": "# Click \u2013 User Manual  \n\n*Version: 8.6.0.dev*  \n\n---  \n\n## Introduction  \n\n**Click** is a *Composable command line interface toolkit* for Python\u202f\u2265\u202f3.11. It provides decorators and utilities to build rich, maintainable CLI applications without boilerplate.  \n\n> \u201cComposable command line interface toolkit\u201d \u2013\u202f`description` in the package metadata\u3010pyproject.toml:4-4\u3011.  \n\n---  \n\n## Prerequisites  \n\n| Requirement | Details |\n|-------------|---------|\n| Python | 3.11 or newer (the library declares `requires\u2011python = \">=3.11\"`)\u3010pyproject.toml:5-5\u3011 |\n| Operating system | OS\u2011independent \u2013 works on any platform where Python runs. |\n| Environment variables | The library reads several variables (see the *Environment Variables* section). |\n\n---  \n\n## Clone the Repository  \n\nThe source code is hosted on GitHub. To obtain a copy:  \n\n```bash\n# Choose a directory where you want the source\nmkdir -p ~/src && cd ~/src\n\n# Clone the official repository\ngit clone https://github.com/pallets/click.git\ncd click\n```  \n\nThe repository URL is listed in the project metadata\u3010pyproject.toml:13-16\u3011.  \n\n---  \n\n## Environment Variable Names  \n\nClick inspects the following variables (their **names only** are documented; no default values are provided here):  \n\n- `APP_DEBUG`  \n- `COMP_CWORD`  \n- `COMP_WORDS`  \n- `LESS`  \n- `PAGER`  \n- `TERM`  \n- `TEST_CLICK_ENV`  \n- `XDG_CONFIG_HOME`  \n\nThese names appear in the public API and documentation of the library.  \n\n---  \n\n## Dependency Installation  \n\n### Installing Click itself  \n\nFrom the repository root (the directory containing `pyproject.toml`):  \n\n```bash\n# Recommended: use an isolated virtual environment\npython -m venv .venv\nsource .venv/bin/activate   # on Windows: .venv\\Scripts\\activate\n\n# Install the package in editable mode (so changes are reflected immediately)\npip install -e .\n```  \n\n### Installing Example Projects  \n\nEach example under `examples/` is a small, self\u2011contained package that depends on Click (\u2265\u202f8.1). For instance, the *aliases* example declares its dependency as follows:  \n\n```toml\ndependencies = [\n    \"click>=8.1\",\n]\n```  \n\n(see `examples/aliases/pyproject.toml`\u3010examples/aliases/pyproject.toml:5-9\u3011).  \n\nTo install an example:  \n\n```bash\ncd examples/aliases\npip install -e .\n```  \n\nThe example\u2019s entry point is defined in the same `pyproject.toml`:  \n\n```toml\n[project.scripts]\naliases = \"aliases:cli\"\n```  \n\n(see `examples/aliases/pyproject.toml`\u3010examples/aliases/pyproject.toml:10-12\u3011).  \n\n---  \n\n## Startup Commands  \n\nBelow are the typical commands you will run from the repository root (or from an example\u2019s directory) after the installation steps above.  \n\n| Command | Working directory | Purpose |\n|---------|-------------------|---------|\n| `source .venv/bin/activate` | repository root (or any sub\u2011project) | Activate the virtual environment. |\n| `pip install -e .` | repository root | Install Click in editable mode. |\n| `pip install -e .` | `examples/<example>` | Install a chosen example package. |\n| `<script\u2011name> --help` | any location (script is on `$PATH` after install) | Show the CLI help for the installed example (e.g., `aliases --help`). |\n| `python -m click.testing` | repository root | Run the built\u2011in test utilities (if needed). |\n\n### Running an Example  \n\n```bash\n# After installing the \"aliases\" example (see above)\naliases --help\n```  \n\nThe script name (`aliases`) comes from the `[project.scripts]` table in the example\u2019s `pyproject.toml`\u3010examples/aliases/pyproject.toml:10-12\u3011.  \n\n---  \n\n## Core Public API (selected symbols)  \n\nClick\u2019s public interface is defined across several modules. The most frequently used symbols include:\n\n| Module | Symbol | Description |\n|--------|--------|-------------|\n| `click.decorators` | `command`, `group`, `argument`, `option`, `pass_context`, `pass_obj`, `make_pass_decorator` | Decorators to declare commands, groups, and parameter handling\u3010src/click/decorators.py:1-1\u3011 |\n| `click.exceptions` | `ClickException`, `UsageError`, `BadParameter`, `Abort`, `Exit` | Exception hierarchy for user\u2011visible errors\u3010src/click/exceptions.py:1-1\u3011 |\n| `click.termui` | `echo`, `secho`, `style`, `prompt`, `confirm`, `progressbar`, `edit`, `get_pager_file` | Utilities for terminal interaction\u3010src/click/termui.py:1-1\u3011 |\n| `click.testing` | `CliRunner`, `Result` | Helpers for testing Click applications\u3010src/click/testing.py:1-1\u3011 |\n| `click.types` | `StringParamType`, `IntParamType`, `Choice`, `File`, `Path` | Built\u2011in parameter types for options/arguments\u3010src/click/types.py:1-1\u3011 |\n| `click.globals` | `get_current_context`, `push_context`, `pop_context` | Context management functions\u3010src/click/globals.py:1-1\u3011 |\n| `click.shell_completion` | `shell_complete`, `BashComplete`, `ZshComplete`, `FishComplete`, `PowerShellComplete` | Shell\u2011completion infrastructure\u3010src/click/shell_completion.py:1-1\u3011 |\n\nThese symbols are part of the library\u2019s documented public API and can be imported directly from the top\u2011level `click` package (e.g., `import click`).  \n\n---  \n\n## Troubleshooting  \n\n| Symptom | Possible Cause | Remedy |\n|---------|----------------|--------|\n| **ImportError: No module named 'click'** | Click not installed in the active environment. | Activate the correct virtual environment and run `pip install -e .` from the repository root. |\n| **CLI output is garbled or truncated** | Terminal settings (`TERM`, `LESS`, `PAGER`) may be missing or set incorrectly. | Ensure `TERM` is set to a valid value (e.g., `xterm-256color`). Adjust `PAGER` or `LESS` if you use paging. |\n| **Shell completion does not work** | Completion relies on `COMP_*` environment variables set by the shell. | Verify that the shell\u2019s completion script has been sourced (see Click\u2019s documentation). |\n| **`click.testing.CliRunner` raises unexpected errors** | Test isolation may be broken if environment variables like `TEST_CLICK_ENV` are set incorrectly. | Unset or reset `TEST_CLICK_ENV` before running tests. |\n| **Running an example script fails with \u201ccommand not found\u201d** | The script entry point was not installed on the PATH. | Re\u2011install the example with `pip install -e .` and ensure the virtual environment\u2019s `bin` directory is on `$PATH`. |\n| **Unexpected Unicode errors** | Click uses the system\u2019s preferred encoding (`_compat.get_best_encoding`). | Verify that the locale is set correctly (e.g., `LANG=en_US.UTF-8`). |\n\nWhen in doubt, consult the library\u2019s source files for the exact behavior of the relevant function or class (e.g., `click.termui.echo` in `src/click/termui.py`).  \n\n---  \n\n**End of Manual**  ",
+ "scores": {
+  "api_total": 126,
+  "api_covered": 38,
+  "api_coverage": 0.3016,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 6,
+  "env_recall": 1.0,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 0,
+   "citations_valid": 0,
+   "citation_validity": null,
+   "path_mentions": 4,
+   "paths_valid": 4,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 852,
+   "headings": 17,
+   "code_blocks": 6,
+   "tables": 4,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "repo": "bradtraversy/proshop_mern",
+ "commit": "1d20b5b09e796e2f00779306c390360e9e573276",
+ "method": "v2",
+ "mode": "user_manual",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 9985.23,
+ "selection_ms": 2.187,
+ "input_tokens": 3136,
+ "output_tokens": 2855,
+ "total_tokens": 5991,
+ "context_bytes": 11986,
+ "index_bytes": 3341,
+ "selected_units": 12,
+ "available_units": 210,
+ "prompt_version": "grounded-v2",
+ "doc": "# ProShop MERN \u2013 User Manual  \n\n---\n\n## Introduction  \n\n**ProShop** is a full\u2011featured eCommerce platform built with the MERN stack (MongoDB, Express, React, Node.js) and Redux for state management. The repository contains a **backend** (Express API) and a **frontend** (Create\u2011React\u2011App) that communicate via REST endpoints.  \n\n> **NOTE** \u2013 The project is marked as deprecated in the README, but the source code is still functional for learning and experimentation.  \n\n---\n\n## Prerequisites  \n\n| Requirement | Why it\u2019s needed | Evidence |\n|-------------|----------------|----------|\n| **Node.js \u2265\u202f14.6** (ESM support) | The backend uses ECMAScript modules; older Node versions need the `--experimental-modules` flag. | `[README.md:1-40]` |\n| **npm** (or **yarn**) | Package manager for installing dependencies. | (implicit from `package.json` scripts) |\n| **MongoDB** server (local or remote) | The API stores data in MongoDB; the connection string is read from `MONGO_URI`. | `[backend/config/db.js:1-18]` |\n| **Git** | To clone the repository. | (common tooling) |\n| **A web browser** (e.g., Chrome, Firefox) | To view the React frontend at `http://localhost:3000`. | (implicit) |\n\n---\n\n## Clone the Repository  \n\n```bash\n# From any directory where you keep your projects\ngit clone https://github.com/bradtraversy/proshop_mern.git\ncd proshop_mern\n```\n\n*All subsequent commands are run from the indicated working directory.*\n\n---\n\n## Environment Variables  \n\nThe application expects the following variables to be defined **(no default values are provided)**. Create a `.env` file in the **root** of the project (or export them in your shell) with the exact names below:\n\n| Variable | Description |\n|----------|-------------|\n| `JWT_SECRET` | Secret key used to sign JSON Web Tokens. |\n| `MONGO_URI` | MongoDB connection string (e.g., `mongodb://localhost:27017/proshop`). |\n| `NODE_ENV` | Set to `development` or `production`. |\n| `PAYPAL_CLIENT_ID` | PayPal client identifier for payment integration. |\n| `PORT` | Port on which the Express server will listen (default `5000` if not set). |\n| `PUBLIC_URL` | Base URL for the frontend assets (used by CRA). |\n\n> **Do not** place any values in this manual; supply them yourself in the `.env` file.\n\n---\n\n## Dependency Installation  \n\nThe project has **two** separate `package.json` files \u2013 one for the backend (root) and one for the frontend (`frontend/`). Install dependencies in each location:\n\n| Directory | Command | Explanation |\n|-----------|---------|-------------|\n| **Root (backend)** | `npm install` | Installs Express, Mongoose, and other server\u2011side packages. |\n| **frontend/** | `npm install` | Installs React, Redux, React\u2011Scripts, and UI libraries. |\n\n> Run the commands from the indicated directories.  \n\n---\n\n## Startup Commands  \n\n| Service | Working Directory | Command | What it does |\n|---------|-------------------|---------|--------------|\n| **Backend API** | `proshop_mern/` (project root) | `npm start` | Executes the `node backend/server` script defined in the root `package.json`\u202f\u2014\u202fstarts the Express server. | `[package.json:8-8]` |\n| **Frontend (React)** | `proshop_mern/frontend/` | `npm start` | Runs `react-scripts start` (CRA) and opens the app at `http://localhost:3000`. | `[frontend/package.json:25-25]` |\n\nTypical workflow:\n\n```bash\n# Terminal 1 \u2013 start the API\ncd proshop_mern\nnpm start\n\n# Terminal 2 \u2013 start the UI\ncd proshop_mern/frontend\nnpm start\n```\n\nThe backend listens on the port defined by `PORT` (default\u202f5000). The frontend proxies API requests to this port (CRA default proxy is set in `frontend/package.json` \u2013 not shown here but standard).\n\n---\n\n## Public API \u2013 Important Symbols & Routes  \n\n### Front\u2011end Redux Actions (selected)\n\n| File | Exported symbols |\n|------|-----------------|\n| `frontend/src/actions/cartActions.js` | `addToCart`, `removeFromCart`, `savePaymentMethod`, `saveShippingAddress` |\n| `frontend/src/actions/orderActions.js` | `createOrder`, `deliverOrder`, `getOrderDetails`, `listMyOrders`, `listOrders`, `payOrder` |\n| `frontend/src/actions/productActions.js` | `createProduct`, `createProductReview`, `deleteProduct`, `listProductDetails`, `listProducts`, `listTopProducts`, `updateProduct` |\n| `frontend/src/actions/userActions.js` | `deleteUser`, `getUserDetails`, `listUsers`, `login`, `logout`, `register`, `updateUser`, `updateUserProfile` |\n\n### Redux Constants (selected)\n\n*Cart*: `CART_ADD_ITEM`, `CART_REMOVE_ITEM`, `CART_SAVE_PAYMENT_METHOD`, `CART_SAVE_SHIPPING_ADDRESS`  \n*Order*: `ORDER_CREATE_REQUEST`, `ORDER_CREATE_SUCCESS`, `ORDER_PAY_REQUEST`, `ORDER_PAY_SUCCESS`, \u2026  \n*Product*: `PRODUCT_CREATE_REQUEST`, `PRODUCT_DELETE_SUCCESS`, `PRODUCT_TOP_REQUEST`, \u2026  \n*User*: `USER_LOGIN_REQUEST`, `USER_LOGIN_SUCCESS`, `USER_REGISTER_FAIL`, \u2026  \n\n### Backend Routes (exposed by Express)\n\n| HTTP Method | Path | Description |\n|-------------|------|-------------|\n| `GET` | `/api/config/paypal` | Returns PayPal client ID (used by frontend). |\n| `GET` | `/` | Health\u2011check / welcome route (served by `backend/server.js`). |\n| `GET` | `*` | Catch\u2011all route for undefined endpoints. |\n| `GET` | `/top` (in `productRoutes`) | Returns top\u2011rated products. |\n| `POST` | `/` (in `uploadRoutes`) | Handles file uploads (e.g., product images). |\n| `POST` | `/login` (in `userRoutes`) | Authenticates a user and returns a JWT. |\n| `POST` | `/api/orders` (in `orderController`) | Creates a new order (protected). |\n| `GET` | `/api/products` (in `productController`) | Retrieves paginated product list. |\n| `GET` | `/api/products/:id` | Retrieves a single product by ID. |\n| `POST` | `/api/users/login` | Same as `/login` above \u2013 authenticates user. |\n\n*Sources for routes*: listed under **Routes** in the repository evidence.  \n\n---\n\n## Troubleshooting  \n\n| Symptom | Likely Cause | Fix / Check |\n|---------|--------------|-------------|\n| **Server crashes with \u201cmodule not found\u201d** | Using ES modules without the `.js` extension on imports. | Ensure every local import ends with `.js` as required by Node\u202f\u2265\u202f14\u202fESM. See README note. |\n| **`Error: Cannot find module 'dotenv'` or missing env vars** | `.env` file not present or variables not exported. | Create a `.env` file in the project root with the six variables listed above. |\n| **MongoDB connection error** | `MONGO_URI` is incorrect or MongoDB server not running. | Verify the URI points to a reachable MongoDB instance; start MongoDB locally (`mongod`) if needed. |\n| **Frontend cannot reach API (CORS or 404)** | Backend not running, wrong port, or proxy mis\u2011configured. | Confirm `npm start` is running in the root; check that the frontend proxy (default `http://localhost:5000`) matches the backend `PORT`. |\n| **`SyntaxError: Unexpected token` when starting backend** | Node version <\u202f14.6 (no native ESM). | Upgrade Node to \u2265\u202f14.6 or run with `--experimental-modules`. |\n| **PayPal integration fails** | `PAYPAL_CLIENT_ID` missing or invalid. | Add a valid client ID to `.env`; the endpoint `/api/config/paypal` should return it. |\n| **Redux actions not dispatching** | Missing constants or mismatched action names. | Verify that the imported constants (e.g., `CART_ADD_ITEM`) match the ones exported in `frontend/src/constants/*.js`. |\n| **File upload errors** | `uploads/` directory missing write permissions. | Ensure the `uploads/` folder exists (it does in the repo) and is writable by the Node process. |\n\nIf you encounter other issues, consult the console logs:\n\n* Backend logs print \u201cMongoDB Connected: \u2026\u201d on successful DB connection.  \n* Errors are logged with `console.error(...).red.underline.bold` in `backend/config/db.js`.  \n\n---\n\n## Working Directory Summary  \n\n| Task | Directory |\n|------|------------|\n| Clone repository | *any* (run `git clone \u2026`) |\n| Install backend deps | `proshop_mern/` |\n| Install frontend deps | `proshop_mern/frontend/` |\n| Run backend server | `proshop_mern/` (`npm start`) |\n| Run frontend dev server | `proshop_mern/frontend/` (`npm start`) |\n\n---  \n\n*All information above is derived from the inspected source files and the repository\u2019s README. No values or unverified claims have been added.*",
+ "scores": {
+  "api_total": 127,
+  "api_covered": 39,
+  "api_coverage": 0.3071,
+  "script_total": 10,
+  "script_recall": 0.4,
+  "env_total": 6,
+  "env_recall": 1.0,
+  "command": {
+   "checked": 2,
+   "valid": 2,
+   "rate": 1.0,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 4,
+   "citations_valid": 4,
+   "citation_validity": 1.0,
+   "path_mentions": 11,
+   "paths_valid": 9,
+   "path_validity": 0.8182,
+   "unverified_paths": [
+    "proshop_mern/",
+    "proshop_mern/frontend/"
+   ],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 1135,
+   "headings": 16,
+   "code_blocks": 2,
+   "tables": 8,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

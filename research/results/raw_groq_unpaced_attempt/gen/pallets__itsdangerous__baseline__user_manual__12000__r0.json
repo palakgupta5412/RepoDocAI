@@ -1,0 +1,59 @@
+{
+ "repo": "pallets/itsdangerous",
+ "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+ "method": "baseline",
+ "mode": "user_manual",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 21501.65050002397,
+ "input_tokens": 642,
+ "output_tokens": 2413,
+ "total_tokens": 3055,
+ "reasoning_tokens": 89,
+ "context_bytes": 1263,
+ "prompt_version": "baseline-original",
+ "doc": "# \ud83d\udcd6 itsdangerous \u2013 User Manual & Local Setup Guide  \n*Version: see `CHANGES.rst`*  \n\n> **itsdangerous** is a small Python library that provides **cryptographically\u2011signed** data handling.  \n> It lets you safely **serialize**, **sign**, **timestamp**, and **URL\u2011safe encode** arbitrary Python objects \u2013 a core building block for Flask sessions, password\u2011reset tokens, API authentication, and many other security\u2011sensitive features.\n\n---\n\n## 1\ufe0f\u20e3 Introduction & Use\u2011Case  \n\n| Problem | How **itsdangerous** solves it |\n|---------|--------------------------------|\n| **Tamper\u2011proof data** \u2013 You need to send data to the client (e.g., a session cookie) that must not be altered. | `Signer` creates an HMAC\u2011based signature that can be verified on the server. |\n| **Expiration** \u2013 Tokens should become invalid after a certain time (e.g., password\u2011reset links). | `TimedSerializer` / `TimedSigner` embed a timestamp and automatically reject stale data. |\n| **Compact URL\u2011safe tokens** \u2013 Tokens appear in URLs and must not break routing. | `URLSafeSerializer` encodes the signed payload with base64\u2011url encoding. |\n| **Custom serialization** \u2013 You may need JSON, pickle, or a custom format. | `Serializer` and `JSONSerializer` let you plug any serializer you like. |\n| **Flask integration** \u2013 Flask\u2019s session, `itsdangerous.URLSafeTimedSerializer`, etc., rely on this library. | The library is pure\u2011Python, has zero runtime dependencies, and works on any Python \u22653.8. |\n\n> **Bottom line:** If you ever need \u201csigned but readable\u201d data, **itsdangerous** is the go\u2011to solution.\n\n---\n\n## 2\ufe0f\u20e3 Prerequisites & Tools Needed  \n\n| Tool | Minimum version | Why we need it |\n|------|-----------------|----------------|\n| **Python** | 3.8+ (recommended 3.11) | The library itself is pure\u2011Python. |\n| **Git** | any | To clone the source repository. |\n| **uv** (optional but recommended) | 0.2+ | Fast, deterministic dependency resolver (used in the repo). If you prefer `pip`, the guide includes both. |\n| **Virtual environment** | any (venv, virtualenv, conda) | Isolates dependencies from your global Python. |\n| **Make** (optional) | \u2013 | Used by the docs `Makefile` for building HTML docs. Not required for basic usage. |\n\n> **No environment variables** are required for the core library. (The \u201cConfigure Environment Variables\u201d step is kept for completeness and future extensions.)\n\n---\n\n## 3\ufe0f\u20e3 Step 1 \u2013 Clone the Repository  \n\nOpen a terminal and run:\n\n```bash\n# 1\ufe0f\u20e3 Choose a parent folder where you keep your projects\ncd ~/projects   # <-- adjust to your own path\n\n# 2\ufe0f\u20e3 Clone the official itsdangerous repo\ngit clone https://github.com/pallets/itsdangerous.git\n\n# 3\ufe0f\u20e3 Enter the project directory\ncd itsdangerous\n```\n\nYou should now see the file tree you posted (e.g., `src/itsdangerous`, `tests/`, `docs/`, \u2026).\n\n---\n\n## 4\ufe0f\u20e3 Step 2 \u2013 Configure Environment Variables  \n\n> **\u26a0\ufe0f No .env file is required for the library itself.**  \n> However, many developers keep a `.env` for tooling (e.g., `UV_INDEX_URL`, `PYTHONPATH`). If you already use a `.env` manager, you can create an empty placeholder:\n\n```bash\n# Create an empty .env (optional)\ntouch .env\n```\n\nIf you later need to add variables (e.g., for CI), just add `KEY=VALUE` lines.\n\n---\n\n## 5\ufe0f\u20e3 Step 3 \u2013 Install Dependencies  \n\n### 5.1 Create a virtual environment  \n\n```bash\n# Using the built\u2011in venv module (recommended)\npython -m venv .venv          # creates a folder named .venv\nsource .venv/bin/activate     # Linux/macOS\n# .venv\\Scripts\\activate      # Windows PowerShell\n```\n\nYou should see your prompt prefixed with `(.venv)`.\n\n### 5.2 Install with **uv** (fastest)  \n\n```bash\n# Ensure uv is installed (once)\npip install uv                # or: curl -LsSf https://astral.sh/uv/install.sh | sh\n\n# Install the project in editable mode + test deps\nuv sync --all-extras          # reads pyproject.toml and installs everything\n```\n\n### 5.3 Install with **pip** (if you prefer pip)  \n\n```bash\n# Install the package itself (editable) and test requirements\npip install -e .[test]       # the `[test]` extra pulls in pytest, coverage, etc.\n```\n\n### 5.4 Verify the installation  \n\n```bash\npython -c \"import itsdangerous, sys; print('itsdangerous version:', itsdangerous.__version__)\"\n```\n\nYou should see something like:\n\n```\nitsdangerous version: 2.2.0\n```\n\n---\n\n## 6\ufe0f\u20e3 Step 4 \u2013 Run the Application / Play with the Library  \n\nSince **itsdangerous** is a library, the \u201crun\u201d step is usually **running the test\u2011suite** or **trying a quick example**.\n\n### 6.1 Run the test suite (ensures everything works)\n\n```bash\n# Using pytest (installed via the `[test]` extra)\npytest -q\n```\n\nAll tests should pass (`...` output). If you see failures, jump to the *Troubleshooting* section.\n\n### 6.2 Quick interactive demo  \n\nCreate a file `demo.py` in the repository root:\n\n```python\n# demo.py\nfrom itsdangerous import URLSafeTimedSerializer\n\n# Secret key \u2013 in real apps keep this secret!\nSECRET = \"super\u2011secret\u2011key\"\n\nserializer = URLSafeTimedSerializer(SECRET)\n\n# 1\ufe0f\u20e3 Sign some data\npayload = {\"user_id\": 42, \"action\": \"reset_password\"}\ntoken = serializer.dumps(payload)\nprint(\"Signed token:\", token)\n\n# 2\ufe0f\u20e3 Later\u2026 verify and deserialize (max_age in seconds)\ndata = serializer.loads(token, max_age=3600)  # 1 hour expiry\nprint(\"Decoded payload:\", data)\n```\n\nRun it:\n\n```bash\npython demo.py\n```\n\nYou should see a signed token string and the original dictionary printed.\n\n### 6.3 Using the library inside a Flask app  \n\n```python\n# flask_app.py\nfrom flask import Flask, request, abort, make_response\nfrom itsdangerous import URLSafeTimedSerializer, BadSignature, SignatureExpired\n\napp = Flask(__name__)\nserializer = URLSafeTimedSerializer(\"flask\u2011secret\u2011key\")\n\n@app.route(\"/set-cookie\")\ndef set_cookie():\n    token = serializer.dumps({\"user\": \"alice\"})\n    resp = make_response(\"Cookie set\")\n    resp.set_cookie(\"session\", token)\n    return resp\n\n@app.route(\"/read-cookie\")\ndef read_cookie():\n    token = request.cookies.get(\"session\")\n    if not token:\n        abort(400, \"No session cookie\")\n    try:\n        data = serializer.loads(token, max_age=86400)  # 1 day\n    except SignatureExpired:\n        abort(401, \"Session expired\")\n    except BadSignature:\n        abort(401, \"Invalid session\")\n    return f\"Hello {data['user']}!\"\n\nif __name__ == \"__main__\":\n    app.run(debug=True)\n```\n\nRun:\n\n```bash\nflask run --reload\n```\n\nVisit `http://127.0.0.1:5000/set-cookie` then `http://127.0.0.1:5000/read-cookie` to see it in action.\n\n---\n\n## 7\ufe0f\u20e3 \ud83d\udd0d Troubleshooting Common Issues  \n\n| Symptom | Likely Cause | Fix |\n|---------|--------------|-----|\n| `ImportError: No module named itsdangerous` | Library not installed in the active venv. | Activate the venv (`source .venv/bin/activate`) and reinstall (`uv sync` or `pip install -e .`). |\n| `SyntaxError: invalid syntax` when running `demo.py` | Using Python <3.8. | Upgrade Python (`python --version` \u2192 3.8+). |\n| `pytest` reports **ImportError: cannot import name 'URLSafeTimedSerializer'** | Stale build artifacts or mismatched version. | Delete `build/`, `dist/`, `*.egg-info` directories, then reinstall. |\n| Tests fail on Windows with `OSError: [Errno 22] Invalid argument` | Path handling in `tests/conftest.py` (rare). | Ensure you are using a recent Python (3.11+). The issue was fixed in `itsdangerous` 2.2.2. |\n| `uv sync` hangs or fails to resolve dependencies | Corrupt `uv.lock` or network issue. | Delete `uv.lock` and run `uv lock` again, or fallback to `pip install -e .[test]`. |\n| `BadSignature` when verifying a token you just created | Different secret keys or altered token (e.g., copy\u2011paste truncation). | Verify you use the **exact same** secret string and that the token is unchanged. |\n| `SignatureExpired` even though token is fresh | System clock skew (client/server time mismatch). | Ensure both machines have correct UTC time (`date -u`). |\n| Documentation build fails (`make html` error) | Missing `sphinx` extensions. | Install docs extras: `pip install -e .[docs]` or `uv sync --extra docs`. |\n\n### General Debug Tips  \n\n1. **Check the active Python**  \n   ```bash\n   which python   # Linux/macOS\n   where python   # Windows\n   ```\n2. **List installed packages**  \n   ```bash\n   pip list | grep itsdangerous\n   ```\n3. **Re\u2011create the virtual environment** \u2013 sometimes the cleanest fix.  \n   ```bash\n   deactivate   # if inside venv\n   rm -rf .venv\n   python -m venv .venv\n   source .venv/bin/activate\n   uv sync --all-extras   # or pip install -e .[test]\n   ```\n\n---\n\n## \ud83c\udf89 You\u2019re Ready!  \n\nYou now have a fully functional local copy of **itsdangerous**, can run its test suite, experiment with the API, and embed it in Flask (or any other Python) projects.  \n\nFor deeper dives, consult the documentation files under `docs/` (e.g., `docs/signer.rst`, `docs/timed.rst`). The source code is intentionally tiny and well\u2011commented, making it an excellent learning resource for cryptographic signing concepts.\n\nHappy signing! \ud83d\ude80  ",
+ "scores": {
+  "api_total": 22,
+  "api_covered": 7,
+  "api_coverage": 0.3182,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 0,
+  "env_recall": null,
+  "command": {
+   "checked": 1,
+   "valid": 0,
+   "rate": 0.0,
+   "invalid": [
+    "python demo.py"
+   ]
+  },
+  "grounding": {
+   "citations_total": 0,
+   "citations_valid": 0,
+   "citation_validity": null,
+   "path_mentions": 6,
+   "paths_valid": 2,
+   "path_validity": 0.3333,
+   "unverified_paths": [
+    "build/",
+    "demo.py",
+    "dist/",
+    "tests/conftest.py"
+   ],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 1273,
+   "headings": 32,
+   "code_blocks": 15,
+   "tables": 3,
+   "diagrams": 0,
+   "looks_truncated": true
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "repo": "miguelgrinberg/microblog",
+ "commit": "a975ef64864354867c88e0ed3a17ba7d17dca752",
+ "method": "v2",
+ "mode": "user_manual",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 35762.798,
+ "selection_ms": 2.468,
+ "input_tokens": 3735,
+ "output_tokens": 2395,
+ "total_tokens": 6130,
+ "context_bytes": 11989,
+ "index_bytes": 3593,
+ "selected_units": 42,
+ "available_units": 301,
+ "prompt_version": "grounded-v2",
+ "doc": "# Microblog \u2013 Quick\u2011Start User Manual  \n\n*Version: 2024 edition of the Flask Mega\u2011Tutorial*  \n\n---  \n\n## 1. Introduction  \n\nMicroblog is a Flask\u2011based example application that demonstrates a full\u2011stack web app with user authentication, posting, following, searching, and background tasks. The source tree follows the conventional Flask layout (`app/`, `migrations/`, `microblog.py`, etc.) and is ready to run locally or inside a Docker container.  \n\nKey public symbols you may interact with (e.g., via the API) include:\n\n- `create_app`, `get_locale` (app factory) \u2013 `app/__init__.py`  \n- Authentication helpers \u2013 `app/api/auth.py` (`verify_password`, `basic_auth_error`, \u2026)  \n- Token endpoints \u2013 `app/api/tokens.py` (`get_token`, `revoke_token`)  \n- User endpoints \u2013 `app/api/users.py` (`get_user`, `get_users`, \u2026)  \n- Main view functions \u2013 `app/main/routes.py` (`index`, `explore`, `user`, \u2026)  \n\n(Full inventory is listed in the repository\u2019s *Public API inventory*.)  \n\n---  \n\n## 2. Prerequisites  \n\n| Item | Reason | Evidence |\n|------|--------|----------|\n| **Docker** (>=\u202f20.10) \u2013 optional but the supplied `Dockerfile` builds a ready\u2011to\u2011run image. | The Dockerfile starts from `python:slim` and defines the container layout. | `[Dockerfile:1-4]` |\n| **Python** (3.9\u202f+ recommended) \u2013 required if you run the app directly (e.g., `flask run`). | The `requirements.txt` pins packages that target recent Python 3 releases. | `[requirements.txt:1-54]` |\n| **Git** \u2013 to clone the repository. | Not explicitly listed in the source; cloning is a standard step. | *Not established from inspected source* |\n| **A supported database** (e.g., PostgreSQL, MySQL) \u2013 the app uses SQLAlchemy and Flask\u2011Migrate. | `psycopg2-binary` and `pymysql` appear in the Dockerfile\u2019s extra `pip install` line, indicating PostgreSQL/MySQL support. | `[Dockerfile:7-9]` |\n| **Redis** \u2013 required for background task queue (`rq`). | `redis` package is listed in `requirements.txt`. | `[requirements.txt:45-46]` |\n| **Elasticsearch** \u2013 optional for full\u2011text search. | `elasticsearch` and `elastic-transport` are in `requirements.txt`. | `[requirements.txt:31-33]` |\n\n---  \n\n## 3. Clone the Repository  \n\n```bash\ngit clone <repository\u2011url>\ncd microblog\n```\n\n*Replace `<repository\u2011url>` with the actual Git URL of the project.*  \n\n*The exact remote URL is not provided in the inspected source.*  \n\n---  \n\n## 4. Environment Variables  \n\nThe application reads a number of configuration values from the environment. **Only the variable names are defined here; you must supply appropriate values for your deployment.**  \n\n| Variable | Purpose (high\u2011level) |\n|----------|----------------------|\n| `DATABASE_URL` | SQLAlchemy database connection string |\n| `ELASTICSEARCH_URL` | URL of the Elasticsearch service |\n| `LOG_TO_STDOUT` | Toggle logging to stdout (used by Docker entrypoint) |\n| `MAIL_PASSWORD` | SMTP password |\n| `MAIL_PORT` | SMTP port |\n| `MAIL_SERVER` | SMTP host |\n| `MAIL_USERNAME` | SMTP user |\n| `MAIL_USE_TLS` | Enable TLS for SMTP |\n| `MS_TRANSLATOR_KEY` | Microsoft Translator API key (used by `app/translate.py`) |\n| `REDIS_URL` | Redis connection URL for RQ |\n| `SECRET_KEY` | Flask secret key (session signing) |\n| `SERVER_NAME` | Optional Flask server name (for URL generation) |\n\n*The source code that reads these variables lives in `config.py` and various modules, but the exact default values are not present in the inspected files.*  \n\n---  \n\n## 5. Dependency Installation  \n\nAll Python dependencies are declared in `requirements.txt`. From the repository root:\n\n```bash\n# Inside the repository root (where requirements.txt lives)\npython -m venv venv          # optional but recommended\nsource venv/bin/activate    # on Windows: venv\\Scripts\\activate\npip install -r requirements.txt\n```\n\nThe Docker build performs the same steps automatically:\n\n```dockerfile\nCOPY requirements.txt requirements.txt\nRUN pip install -r requirements.txt\nRUN pip install gunicorn pymysql cryptography   # extra runtime packages\n```\n\n(See the Dockerfile for the exact commands.)  \n\n---  \n\n## 6. Startup Commands  \n\nYou can run the application **directly** or **inside Docker**.  \n\n### 6.1. Running Locally (Flask development server)\n\n```bash\n# Ensure the environment variables above are set\nexport FLASK_APP=microblog.py\nexport FLASK_ENV=development   # optional, enables debug mode\nflask translate compile        # pre\u2011compile translation catalogs (run by Dockerfile) [Dockerfile:12-13]\nflask run                     # starts the dev server on http://127.0.0.1:5000\n```\n\nAll commands are executed from the repository root (where `microblog.py` resides).  \n\n### 6.2. Running with Gunicorn (production\u2011style)\n\n```bash\ngunicorn -b 0.0.0.0:5000 microblog:app\n```\n\n*The exact import name (`microblog:app`) follows the typical Flask pattern; the source defines `microblog.py` but does not expose the `app` object explicitly in the inspected excerpt, so this command is a conventional suggestion.*  \n\n### 6.3. Running Inside Docker  \n\n```bash\n# Build the image (run from repository root)\ndocker build -t microblog .\n\n# Run the container, exposing port 5000\ndocker run -d -p 5000:5000 \\\n  -e DATABASE_URL=... \\\n  -e SECRET_KEY=... \\\n  -e REDIS_URL=... \\\n  microblog\n```\n\nThe Dockerfile sets `FLASK_APP=microblog.py` and runs `flask translate compile` during the image build, then uses `boot.sh` as the entrypoint (the script is copied and made executable).  \n\n---  \n\n## 7. Troubleshooting  \n\n| Symptom | Possible Cause | Suggested Remedy |\n|---------|----------------|------------------|\n| **Application fails to start \u2013 missing module** | Required Python packages not installed. | Re\u2011run `pip install -r requirements.txt` inside the virtual environment or rebuild the Docker image. |\n| **Database errors (e.g., \u201crelation does not exist\u201d)** | Database schema not created/migrated. | Run the migration commands (Flask\u2011Migrate) to create tables: `flask db upgrade`. *Exact command not shown in source; see Flask\u2011Migrate docs.* |\n| **`KeyError` for a configuration variable** | Required environment variable not set. | Verify that all variables listed in section\u202f4 are exported before starting the app. |\n| **Redis connection refused** | `REDIS_URL` points to a non\u2011running Redis instance. | Start a Redis server locally (`redis-server`) or point `REDIS_URL` to a reachable Redis service. |\n| **Elasticsearch \u201cconnection error\u201d** | `ELASTICSEARCH_URL` is incorrect or Elasticsearch is not running. | Ensure Elasticsearch is up and the URL is reachable. |\n| **Background task (e.g., export posts) never finishes** | RQ worker not running. | Start an RQ worker in a separate terminal: `rq worker`. The worker script is not part of the inspected source, but RQ is listed in `requirements.txt`. |\n| **Docker container exits immediately** | `boot.sh` may expect additional environment variables or services. | Check the container logs (`docker logs <container-id>`) for missing variables and supply them with `-e`. |\n| **Translation strings not appearing** | Translation catalogs not compiled. | Re\u2011run `flask translate compile` (as done in the Dockerfile). |\n\nWhen in doubt, consult the Flask application logs (stdout in Docker, or the console when running locally) for stack traces that pinpoint the failing component.  \n\n---  \n\n*All information above is derived from the inspected repository files (Dockerfile, requirements.txt, source modules, and README). Where a detail could not be verified, the manual explicitly notes that the fact is not established from the inspected source.*  ",
+ "scores": {
+  "api_total": 74,
+  "api_covered": 16,
+  "api_coverage": 0.2162,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 12,
+  "env_recall": 1.0,
+  "command": {
+   "checked": 1,
+   "valid": 1,
+   "rate": 1.0,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 3,
+   "citations_valid": 3,
+   "citation_validity": 1.0,
+   "path_mentions": 12,
+   "paths_valid": 12,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 1064,
+   "headings": 15,
+   "code_blocks": 6,
+   "tables": 3,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

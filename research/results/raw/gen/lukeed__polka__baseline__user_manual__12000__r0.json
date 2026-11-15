@@ -1,0 +1,56 @@
+{
+ "repo": "lukeed/polka",
+ "commit": "c36cf8b5d1a57164e64fdd7d4e0d0f80ab262dc0",
+ "method": "baseline",
+ "mode": "user_manual",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 5709.098599996651,
+ "input_tokens": 812,
+ "output_tokens": 2206,
+ "total_tokens": 3018,
+ "reasoning_tokens": 108,
+ "context_bytes": 1969,
+ "prompt_version": "baseline-original",
+ "doc": "# \ud83d\udcd6 Polka \u2013 User Manual & Local Setup Guide  \n\n> **Polka** is a tiny, ultra\u2011fast Express\u2011compatible router for Node.js.  \n> This repository contains the core library, a handful of benchmarks, and a collection of ready\u2011to\u2011run example projects (React, Next.js, Apollo, Firebase, etc.).  \n\nThe guide below walks a **new developer** from a fresh machine to a fully\u2011functional local development environment, with clear, numbered steps and ready\u2011to\u2011copy terminal commands.\n\n---\n\n## 1\ufe0f\u20e3 Introduction & Use\u2011Case  \n\n| What Polka solves | Why you\u2019d choose it |\n|-------------------|---------------------|\n| **Minimal footprint** \u2013 <\u202f1\u202fKB gzipped, zero dependencies. | Ideal for server\u2011less functions, micro\u2011services, or any project where bundle size matters. |\n| **Express\u2011compatible API** \u2013 `app.get()`, `app.use()`, `app.listen()`, etc. | Drop\u2011in replacement for Express without rewriting your code. |\n| **Blazing performance** \u2013 Benchmarks show 2\u20113\u00d7 speed over Express for simple routes. | Perfect for high\u2011traffic APIs or latency\u2011sensitive back\u2011ends. |\n| **Works with any Node framework** \u2013 React, Next.js, Apollo, Firebase, etc. | Use Polka as the HTTP layer for full\u2011stack apps, as demonstrated in the `examples/` folder. |\n\n---\n\n## 2\ufe0f\u20e3 Prerequisites & Tools Needed  \n\n| Tool | Minimum version | Install command (macOS / Linux) |\n|------|-----------------|---------------------------------|\n| **Node.js** | v18.x (LTS) | `curl -fsSL https://deb.nodesource.com/setup_18.x \\| sudo -E bash - && sudo apt-get install -y nodejs` |\n| **npm** (comes with Node) | 9.x | \u2014 |\n| **Git** | 2.30+ | `sudo apt-get install -y git` |\n| **Lerna** (monorepo manager) | 7.x | `npm install -g lerna` |\n| **Optional \u2013 Yarn** (if you prefer) | 1.22+ | `npm install -g yarn` |\n\n> **Note:** No environment variables are required for any of the examples, so you can skip `.env` configuration.\n\n---\n\n## 3\ufe0f\u20e3 Step\u202f1 \u2013 Clone the Repository  \n\n```bash\n# 1\ufe0f\u20e3 Choose a folder where you keep your projects\ncd ~/projects\n\n# 2\ufe0f\u20e3 Clone the Polka repo (HTTPS)\ngit clone https://github.com/lukeed/polka.git\n\n# 3\ufe0f\u20e3 Enter the project directory\ncd polka\n```\n\n> If you prefer SSH, replace the URL with `git@github.com:lukeed/polka.git`.\n\n---\n\n## 4\ufe0f\u20e3 Step\u202f2 \u2013 Configure Environment Variables  \n\n**Polka does not require any environment variables.**  \nAll examples are self\u2011contained. If you later add your own secret keys, create a `.env` file in the root of the specific example folder and reference it with `process.env.YOUR_KEY`.\n\n```text\n# Example .env (optional)\nAPI_KEY=12345abcdef\nPORT=4000\n```\n\n> Remember to add `.env` to `.gitignore` (already present) to avoid committing secrets.\n\n---\n\n## 5\ufe0f\u20e3 Step\u202f3 \u2013 Install Dependencies  \n\nThe repository is a **Lerna monorepo** with several independent packages (the core library, benchmarks, and each example). Follow these steps to install everything in one go:\n\n```bash\n# 1\ufe0f\u20e3 Bootstrap the monorepo \u2013 installs deps for every package & links them together\nlerna bootstrap\n\n# 2\ufe0f\u20e3 (Optional) Verify that the core library builds correctly\nnpm run build   # runs the root package's build script (if any)\n```\n\n### What `lerna bootstrap` does\n\n| Action | Result |\n|--------|--------|\n| Installs all `node_modules` for each package | `examples/*/node_modules`, `bench/node_modules`, etc. |\n| Symlinks local packages (e.g., `polka` core) into each example | Allows `require('polka')` to resolve to the freshly built source. |\n| Runs any `preinstall`/`postinstall` scripts defined in `package.json`. | Ensures everything is ready for development. |\n\n> **If you prefer Yarn Workspaces** (already configured in `package.json`), you can run `yarn install` instead of Lerna. The outcome is the same.\n\n---\n\n## 6\ufe0f\u20e3 Step\u202f4 \u2013 Run the Application Locally  \n\nBelow are the most common ways to start a Polka\u2011based project. Pick the one that matches the example you want to explore.\n\n### 6.1 Run the **core library** tests (optional sanity check)\n\n```bash\nnpm test          # runs the root test suite (Mocha/Jest)\n```\n\n### 6.2 Run a **benchmark** (e.g., compare Polka vs Express)\n\n```bash\n# From the repo root\nnode bench/polka.js      # Polka benchmark\nnode bench/express.js    # Express benchmark\nnode bench/fastify.js    # Fastify benchmark\nnode bench/native.js     # Native http benchmark\n```\n\nYou\u2019ll see a table of requests per second (RPS) printed to the console.\n\n### 6.3 Run an **example** \u2013 React + After.js (SSR)\n\n```bash\n# 1\ufe0f\u20e3 Move into the example folder\ncd examples/with-afterjs\n\n# 2\ufe0f\u20e3 Install (already done by lerna, but safe to run)\nnpm install   # or `yarn` if you use Yarn\n\n# 3\ufe0f\u20e3 Start the dev server\nnpm run dev   # runs `node src/server.js` with hot\u2011reloading\n```\n\nOpen your browser at **http://localhost:3000**. You should see the After.js demo page.\n\n### 6.4 Run the **Apollo** example (GraphQL)\n\n```bash\ncd examples/with-apollo\nnpm install\nnpm start          # starts both GraphQL server and React client\n```\n\nVisit **http://localhost:4000** (or the port printed in the console).\n\n### 6.5 Run the **Firebase Admin** example (client + server)\n\n```bash\n# Server side\ncd examples/with-firebase-admin\nnpm install\nnpm run server      # starts Express/Polka server on port 5000\n\n# In a *new* terminal, start the client\ncd client\nnpm install\nnpm start           # opens http://localhost:3001\n```\n\n### 6.6 Run the **Sub\u2011App** example (Polka sub\u2011applications)\n\n```bash\ncd examples/sub-app\nnpm install\nnpm start           # starts on http://localhost:3000\n```\n\nYou\u2019ll see two mounted sub\u2011apps (`/users` and `/admin`) demonstrating Polka\u2019s `app.use()` capability.\n\n### 6.7 Run the **Async\u2011JSON** example (async route handling)\n\n```bash\ncd examples/async-json\nnpm install\nnpm start           # runs on http://localhost:3000\n```\n\nSend a request with `curl` to see async JSON responses:\n\n```bash\ncurl http://localhost:3000/api/data\n```\n\n---\n\n## 7\ufe0f\u20e3 Troubleshooting Common Issues  \n\n| Symptom | Likely Cause | Fix |\n|---------|--------------|-----|\n| **`lerna` command not found** | Lerna not installed globally | `npm install -g lerna` |\n| **`npm run dev` crashes with `Cannot find module 'polka'`** | Packages not linked correctly | Re\u2011run `lerna bootstrap` (or `yarn install`). |\n| **Port already in use** | Another process listening on the same port (e.g., 3000) | Find PID: `lsof -i :3000` \u2192 `kill <PID>` or change the port in the example\u2019s `src/server.js`. |\n| **`SyntaxError: Unexpected token` when running benchmarks** | Node version too old (doesn\u2019t support ES modules) | Upgrade to Node\u202f\u2265\u202f18 (`node -v`). |\n| **`npm ERR! code ENOENT` while installing** | Missing `package.json` (you\u2019re in the wrong directory) | Ensure you\u2019re inside the example folder (`cd examples/with-afterjs`). |\n| **React client shows a blank page** | Build assets not compiled (e.g., after a clean) | Run `npm run build` inside the client folder, then `npm start`. |\n| **Firebase Admin example throws `Error: Could not load the default credentials`** | No Firebase service account key | Follow Firebase docs to generate a service\u2011account JSON file and set `GOOGLE_APPLICATION_CREDENTIALS=./path/to/key.json` before `npm run server`. |\n| **Benchmarks report \u201c0 requests per second\u201d** | System firewall or network restrictions | Disable firewall temporarily or run benchmarks on a local machine without restrictions. |\n\n### Quick Debug Checklist  \n\n```bash\n# 1\ufe0f\u20e3 Verify Node version\nnode -v   # should be >= 18\n\n# 2\ufe0f\u20e3 Verify Lerna version\nlerna -v  # should be >= 7\n\n# 3\ufe0f\u20e3 Clean and reinstall (last resort)\nlerna clean -y\nlerna bootstrap\n\n# 4\ufe0f\u20e3 Look at logs\nnpm run dev --verbose   # adds extra output\n```\n\n---\n\n## \ud83c\udf89 You\u2019re Ready!  \n\nYou now have a fully functional Polka development environment:\n\n* **Core library** \u2013 tiny, fast, Express\u2011compatible router.  \n* **Benchmarks** \u2013 see performance numbers instantly.  \n* **Multiple real\u2011world examples** \u2013 React SSR, Apollo GraphQL, Firebase, sub\u2011apps, async routes, and more.\n\nFeel free to explore, modify, and integrate Polka into your own projects. Happy coding! \ud83d\ude80  ",
+ "scores": {
+  "api_total": 7,
+  "api_covered": 3,
+  "api_coverage": 0.4286,
+  "script_total": 9,
+  "script_recall": 0.4444,
+  "env_total": 0,
+  "env_recall": null,
+  "command": {
+   "checked": 13,
+   "valid": 12,
+   "rate": 0.9231,
+   "invalid": [
+    "npm run server      # starts Express/Polka server on port 5000"
+   ]
+  },
+  "grounding": {
+   "citations_total": 0,
+   "citations_valid": 0,
+   "citation_validity": null,
+   "path_mentions": 3,
+   "paths_valid": 2,
+   "path_validity": 0.6667,
+   "unverified_paths": [
+    "src/server.js"
+   ],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 1220,
+   "headings": 34,
+   "code_blocks": 12,
+   "tables": 4,
+   "diagrams": 0,
+   "looks_truncated": true
+  }
+ }
+}

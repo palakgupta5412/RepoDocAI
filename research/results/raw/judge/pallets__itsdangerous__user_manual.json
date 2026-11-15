@@ -1,0 +1,45 @@
+{
+ "repo": "pallets/itsdangerous",
+ "mode": "user_manual",
+ "x": "v2",
+ "y": "baseline",
+ "judge_model": "qwen/qwen3.8-27b",
+ "orders": [
+  {
+   "first": "x",
+   "x": {
+    "clarity": 7,
+    "readability": 6,
+    "conciseness": 8,
+    "richness": 6,
+    "structure": 7
+   },
+   "y": {
+    "clarity": 8,
+    "readability": 9,
+    "conciseness": 6,
+    "richness": 9,
+    "structure": 9
+   },
+   "winner": "y"
+  },
+  {
+   "first": "y",
+   "x": {
+    "clarity": 7,
+    "readability": 6,
+    "conciseness": 7,
+    "richness": 7,
+    "structure": 7
+   },
+   "y": {
+    "clarity": 8,
+    "readability": 9,
+    "conciseness": 6,
+    "richness": 8,
+    "structure": 9
+   },
+   "winner": "y"
+  }
+ ]
+}

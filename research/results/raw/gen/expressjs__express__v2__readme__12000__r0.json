@@ -1,0 +1,55 @@
+{
+ "repo": "expressjs/express",
+ "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+ "method": "v2",
+ "mode": "readme",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 8240.993,
+ "selection_ms": 2.811,
+ "input_tokens": 3379,
+ "output_tokens": 2239,
+ "total_tokens": 5618,
+ "context_bytes": 11981,
+ "index_bytes": 940,
+ "selected_units": 17,
+ "available_units": 539,
+ "prompt_version": "grounded-v2",
+ "doc": "# Express \u2013 Fast, unopinionated, minimalist web framework for **Node.js**\n\n## Overview\nExpress is a lightweight web framework for Node.js that provides a thin layer of fundamental web\u2011application features without imposing a heavy structure. It is designed to be fast, flexible, and easy to extend with middleware.  \n\nThe official project page is shown in the repository\u2019s top\u2011level README\u202f[Readme.md:1-40].\n\n---\n\n## Supported Features (as demonstrated in the source)\n\n| Feature | Evidence |\n|---------|----------|\n| **Routing** \u2013 `app.get(path, handler)` and route parameters (`:uid`, `:file`) | [examples/hello-world/index.js:1-15] |\n| **Middleware stack** \u2013 `app.use(fn)` | [examples/auth/index.js:1-30] |\n| **Content negotiation** \u2013 `res.format()` with HTML, text, JSON | [examples/content-negotiation/index.js:1-30] |\n| **JSON responses** \u2013 `res.json()` | same as above |\n| **URL\u2011encoded body parsing** \u2013 `express.urlencoded()` | [examples/cookies/index.js:1-30] |\n| **Cookie parsing** \u2013 `cookie-parser` integration | [examples/cookies/index.js:1-30] |\n| **Session handling** \u2013 `express-session` and `cookie-session` | [examples/auth/index.js:1-30] & [examples/cookie-sessions/index.js:1-25] |\n| **File download** \u2013 `res.download()` | [examples/downloads/index.js:1-30] |\n| **Static file serving** \u2013 `express.static` (public API listed) | lib/express.js inventory |\n| **View engine support** \u2013 custom engines (`ejs`, markdown) | [examples/ejs/index.js:1-30] & [examples/markdown/index.js:1-30] |\n| **Error handling middleware** \u2013 four\u2011argument signature | [examples/error/index.js:1-30] |\n| **HTTP method utilities** \u2013 `app.enable/disable`, `app.set/get` | implied by usage in examples |\n| **Trust proxy & subdomain handling** \u2013 getters on `req` | lib/request.js getters (public API) |\n| **ETag generation** \u2013 `res.etag` getter | lib/response.js getter |\n| **JSONP support** \u2013 `res.jsonp` (public API) | lib/response.js getter |\n\n> **Note:** The list reflects only features that appear in the inspected source files; other capabilities of Express are not claimed here.\n\n---\n\n## Technology Stack\n| Layer | Detail |\n|-------|--------|\n| **Runtime** | Node.js (the repository is a Node.js package) |\n| **Environment variables** | `NODE_ENV`, `NO_DEPRECATION` (documented in the source) |\n| **Core language** | JavaScript (CommonJS modules) |\n\n---\n\n## Repository Structure\n```\nroot/\n\u251c\u2500 .github/            # CI / contribution helpers (6 files)\n\u251c\u2500 examples/           # 80 example applications demonstrating usage\n\u251c\u2500 lib/                # Core framework implementation (6 files)\n\u2502   \u251c\u2500 express.js      # Main public API (Route, Router, application, \u2026)\n\u2502   \u251c\u2500 request.js      # Request prototype extensions (trust, subdomain, \u2026)\n\u2502   \u251c\u2500 response.js     # Response prototype extensions (etag, json, jsonp, \u2026)\n\u2502   \u251c\u2500 utils.js        # Helper functions (compileETag, compileTrust, \u2026)\n\u2502   \u2514\u2500 view.js         # View rendering helper (fn)\n\u251c\u2500 test/               # Test suite (114 files)\n\u251c\u2500 package.json        # npm package metadata\n\u2514\u2500 README.md           # Project overview (this file)\n```\nThe directory layout is taken from the repository\u2019s top\u2011level description\u202f[Directory layout (top level)].\n\n---\n\n## Installation & Quick Start\n\n### Installation\nThe repository does not contain explicit installation instructions.  \n> **Not established from inspected source.**\n\n### Quick Start (Hello World)\nThe minimal \u201cHello World\u201d example shows the typical way to create an Express app, define a route, and start listening:\n\n```js\n// examples/hello-world/index.js\nvar express = require('../../');\n\nvar app = module.exports = express();\n\napp.get('/', function (req, res) {\n  res.send('Hello World');\n});\n\n/* istanbul ignore next */\nif (!module.parent) {\n  app.listen(3000);\n  console.log('Express started on port 3000');\n}\n```\nSource: [examples/hello-world/index.js:1-15]\n\nRunning the file (e.g., `node examples/hello-world/index.js`) starts a server on port\u202f3000 that responds with **Hello World** to `GET /`.\n\n---\n\n## Public API Summary\n\nThe core public symbols exported by **lib/express.js** are:\n\n| Symbol | Description (as named) |\n|--------|------------------------|\n| `Route` | Route class |\n| `Router` | Router class |\n| `application` | Express application factory |\n| `json` | JSON body parser middleware |\n| `raw` | Raw body parser middleware |\n| `request` | Request prototype |\n| `response` | Response prototype |\n| `static` | Static file serving middleware |\n| `text` | Text body parser middleware |\n| `urlencoded` | URL\u2011encoded body parser middleware |\n\nAdditional utilities from **lib/utils.js**:\n\n`compileETag`, `compileQueryParser`, `compileTrust`, `etag`, `methods`, `normalizeType`, `normalizeTypes`, `setCharset`, `wetag`\n\nView helper from **lib/view.js**:\n\n`fn`\n\nAll symbols are listed in the public API inventory\u202f[lib/express.js: symbols] and [lib/utils.js: symbols], [lib/view.js: symbols].\n\n### Selected Prototype Getters (from request/response)\n\n| Object | Getter | Meaning |\n|--------|--------|---------|\n| `request` | `query` | Parsed query string |\n| `request` | `trust proxy` | Trust\u2011proxy configuration |\n| `request` | `subdomain offset` | Subdomain handling |\n| `response` | `etag` | ETag generation |\n| `response` | `json escape` / `json replacer` / `json spaces` | JSON response formatting |\n| `response` | `jsonp callback name` | JSONP callback parameter |\n| `response` | Route pattern `/user/:uid/photos/:file` | Example route definition |\n\nSources: request getters\u202f[lib/request.js: GET \u2026] and response getters\u202f[lib/response.js: GET \u2026].\n\n---\n\n## Core Logic Overview\n\n1. **Application Factory (`application`)** \u2013 Returns a callable function that also carries the Express prototype (methods like `use`, `get`, `set`, etc.).  \n2. **Router (`Router`)** \u2013 Implements a mini\u2011application that can be mounted on a path; supports route definitions and middleware chaining.  \n3. **Middleware Integration** \u2013 Functions such as `express.json()`, `express.urlencoded()`, `express.static()`, `express.raw()`, and `express.text()` are thin wrappers around body\u2011parsing and static\u2011file utilities defined in `lib/utils.js`.  \n4. **Request & Response Extensions** \u2013 `lib/request.js` and `lib/response.js` augment the Node.js `IncomingMessage` and `ServerResponse` objects with helpers for query parsing, trust\u2011proxy handling, ETag generation, and JSON/JSONP output.  \n5. **View Rendering** \u2013 `lib/view.js` provides a `fn` helper that integrates template engines (e.g., EJS, Markdown) via `app.engine(ext, fn)`.  \n\nThese components work together to form the minimal yet extensible core that powers the examples throughout the repository.\n\n---\n\n*This documentation is derived solely from the inspected source files and their accompanying examples. No external claims or unverified details have been added.*",
+ "scores": {
+  "api_total": 30,
+  "api_covered": 20,
+  "api_coverage": 0.6667,
+  "script_total": 6,
+  "script_recall": 0.1667,
+  "env_total": 1,
+  "env_recall": 1.0,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 13,
+   "citations_valid": 13,
+   "citation_validity": 1.0,
+   "path_mentions": 4,
+   "paths_valid": 4,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 910,
+   "headings": 11,
+   "code_blocks": 2,
+   "tables": 4,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "repo": "pallets/click",
+ "commit": "e38188e9e205005d5af5f9e59df51904c984586a",
+ "method": "v2",
+ "mode": "user_manual",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 5842.514,
+ "selection_ms": 14.804,
+ "input_tokens": 3711,
+ "output_tokens": 2267,
+ "total_tokens": 5978,
+ "context_bytes": 11978,
+ "index_bytes": 3607,
+ "selected_units": 19,
+ "available_units": 2310,
+ "prompt_version": "grounded-v2",
+ "doc": "# Click \u2013 User Manual  \n\n*Version 8.6.0.dev* \u2013 a composable command\u2011line interface toolkit for Python\u202f3.11+  \n(see `pyproject.toml` for the package metadata)\u3010pyproject.toml:1-5\u3011  \n\n---\n\n## 1. Introduction  \n\nClick provides a set of decorators and utilities that make it easy to build complex command\u2011line programs.  The public API is centred around the following symbols (exact names taken from the source inventory):\n\n| Module | Important symbols |\n|--------|-------------------|\n| `click.decorators` | `command`, `group`, `argument`, `option`, `confirmation_option`, `password_option`, `version_option`, `custom_version_option`, `help_option`, `pass_context`, `pass_obj`, `make_pass_decorator`, `pass_meta_key`\u3010src/click/decorators.py:1-1\u3011 |\n| `click.exceptions` | `ClickException`, `UsageError`, `BadParameter`, `MissingParameter`, `NoSuchOption`, `NoSuchCommand`, `Abort`, `Exit`\u3010src/click/exceptions.py:1-1\u3011 |\n| `click.termui` | `prompt`, `confirm`, `style`, `secho`, `edit`, `progressbar`, `clear`\u3010src/click/termui.py:1-1\u3011 |\n| `click.testing` | `CliRunner`, `Result`\u3010src/click/testing.py:1-1\u3011 |\n| `click.types` | `StringParamType`, `Choice`, `DateTime`, `IntParamType`, `FloatParamType`, `BoolParamType`, `File`, `Path`\u3010src/click/types.py:1-1\u3011 |\n| `click.shell_completion` | `shell_complete`, `BashComplete`, `ZshComplete`, `FishComplete`, `PowerShellComplete`\u3010src/click/shell_completion.py:1-1\u3011 |\n\nThese symbols are imported directly from the top\u2011level `click` package, e.g.:\n\n```python\nimport click\n\n@click.command()\ndef hello():\n    click.echo(\"Hello, world!\")\n```\n\n---\n\n## 2. Prerequisites  \n\n| Requirement | Source |\n|-------------|--------|\n| Python\u202f3.11 or newer | `requires-python = \">=3.11\"` in `pyproject.toml`\u3010pyproject.toml:1-5\u3011 |\n| A POSIX\u2011compatible terminal (or Windows console) | Implicit from the library\u2019s terminal handling code |\n| Optional: `pillow` for the *imagepipe* example (see its `pyproject.toml`) | `dependencies = [\"click>=8.1\", \"pillow\"]`\u3010examples/imagepipe/pyproject.toml:1-19\u3011 |\n\nNo other runtime dependencies are required for the core library.\n\n---\n\n## 3. Clone the Repository  \n\n```bash\n# From any directory where you want the source code\ngit clone https://github.com/pallets/click.git\ncd click               # Working directory for the next steps\n```\n\n> **Note** \u2013 The exact URL is not part of the inspected source; replace it with the actual repository location.\n\n---\n\n## 4. Environment Variable Names  \n\nClick recognises several environment variables that affect its behaviour.  The names are listed **without** any assumed values:\n\n- `APP_DEBUG`\n- `COMP_CWORD`\n- `COMP_WORDS`\n- `LESS`\n- `PAGER`\n- `TERM`\n- `TEST_CLICK_ENV`\n- `XDG_CONFIG_HOME`\n\nThese variables are referenced in the source (e.g., for shell completion and pager handling) but the manual does **not** prescribe any particular values.\n\n---\n\n## 5. Dependency Installation  \n\n### 5.1 Installing the Click library itself  \n\nFrom the repository root (the directory containing `pyproject.toml`):\n\n```bash\n# Create an isolated environment (recommended)\npython -m venv .venv\nsource .venv/bin/activate   # on Windows: .venv\\Scripts\\activate\n\n# Install the package in editable mode (so changes are reflected immediately)\npip install -e .\n```\n\nThe command must be run in the **repository root** where `pyproject.toml` resides.\n\n### 5.2 Installing an example package  \n\nEach example under `examples/` ships its own `pyproject.toml` with a console\u2011script entry point.  For instance, to install the *colors* example:\n\n```bash\ncd examples/colors\npip install -e .\n# The script `colors` becomes available on the PATH\n```\n\nAfter installation you can run the example with the script name (see the *Startup Commands* section).\n\n---\n\n## 6. Startup Commands  \n\nBelow are the typical commands to start a Click\u2011based CLI after installation.  All commands assume you are in the **working directory** indicated.\n\n| Example | Installation directory | Command to run |\n|---------|------------------------|----------------|\n| Core library (run a small test script) | any (after `pip install -e .`) | `python -c \"import click; @click.command()\\ndef hi(): click.echo('hi'); hi()\"` |\n| *aliases* example | `examples/aliases` | `aliases` (console script defined in its `pyproject.toml`) |\n| *colors* example | `examples/colors` | `colors` |\n| *completion* example | `examples/completion` | `completion` |\n| *complex* example | `examples/complex` | `complex` |\n| *imagepipe* example (requires Pillow) | `examples/imagepipe` | `imagepipe` |\n| *inout* example | `examples/inout` | `inout` |\n| *naval* example | `examples/naval` | `naval` |\n| *repo* example | `examples/repo` | `repo` |\n| *termui* example | `examples/termui` | `termui` |\n| *validation* example | `examples/validation` | `validation` |\n\nAll console\u2011script commands are installed into the active virtual environment\u2019s `bin` (or `Scripts`) directory, which must be on your `PATH`.\n\n---\n\n## 7. Troubleshooting  \n\n| Symptom | Possible Cause | Suggested Fix |\n|---------|----------------|---------------|\n| **No output or \u201ccommand not found\u201d** | The console\u2011script entry point was not installed or the virtual environment is not activated. | Ensure you ran `pip install -e .` in the correct directory and that `source .venv/bin/activate` (or the Windows equivalent) is active. |\n| **Pager or terminal issues** (e.g., `less` opens unexpectedly, colours missing) | Environment variables `PAGER`, `LESS`, or `TERM` influence Click\u2019s pager and colour handling. | Adjust or unset these variables. For example, `export PAGER=cat` to disable paging, or set `TERM=xterm-256color` for full colour support. |\n| **Shell completion does not work** | Completion relies on `COMP_WORDS`, `COMP_CWORD`, and the `click.shell_completion` module. | Verify that the appropriate completion script (Bash, Zsh, Fish, PowerShell) has been sourced. Check that the variables are exported by the shell. |\n| **Unicode/encoding errors** | Click uses helpers from `click._compat` to detect the best encoding. | Ensure your terminal\u2019s locale is set to UTF\u20118 (e.g., `export LC_ALL=en_US.UTF-8`). |\n| **File\u2011related errors** (`FileError`, `BadParameter`) | Incorrect path arguments or missing files when using `click.File` or `click.Path`. | Double\u2011check the supplied file paths and permissions. |\n| **Unexpected aborts** (`Abort`, `Exit`) | The program called `click.Abort()` or `click.Exit()` (often via `Ctrl\u2011C`). | Handle these exceptions in your code if you need custom cleanup. |\n\nWhen in doubt, enable Click\u2019s debug mode by setting the environment variable `APP_DEBUG=1` before running the command; Click will emit additional diagnostic information.\n\n---\n\n### Where to Find More Information  \n\n- Official documentation: <https://click.palletsprojects.com/> (referenced in the project URLs)  \n- Source code: see the `src/click/` package for implementation details.  \n\n---  \n\n*This manual is based solely on the inspected repository contents and does not assume any external behaviour.*",
+ "scores": {
+  "api_total": 126,
+  "api_covered": 46,
+  "api_coverage": 0.3651,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 6,
+  "env_recall": 1.0,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 0,
+   "citations_valid": 0,
+   "citation_validity": null,
+   "path_mentions": 3,
+   "paths_valid": 3,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 917,
+   "headings": 15,
+   "code_blocks": 4,
+   "tables": 4,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

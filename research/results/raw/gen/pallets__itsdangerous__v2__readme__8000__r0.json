@@ -1,0 +1,64 @@
+{
+ "repo": "pallets/itsdangerous",
+ "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+ "method": "v2",
+ "mode": "readme",
+ "budget": 8000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 32139.091,
+ "selection_ms": 2.085,
+ "input_tokens": 2483,
+ "output_tokens": 2386,
+ "total_tokens": 4869,
+ "context_bytes": 7978,
+ "index_bytes": 1032,
+ "selected_units": 7,
+ "available_units": 273,
+ "prompt_version": "grounded-v2",
+ "doc": "# ItsDangerous \u2013 Safely Pass Data to Untrusted Environments  \n\n<div align=\"center\"><img src=\"https://raw.githubusercontent.com/pallets/itsdangerous/refs/heads/stable/docs/_static/itsdangerous-name.svg\" alt=\"\" height=\"150\"></div>\n\n## Overview  \n\nItsDangerous provides helpers to **cryptographically sign** data so that it can be sent to an untrusted environment (e.g., a client or another service) and later verified that it has not been tampered with.  The library supports custom serialization, optional compression, and optional timestamps that are automatically verified when loading a token.  The project is maintained by the Pallets organization and is released under the BSD\u20113\u2011Clause license.  The package metadata (name, version, description, Python requirement, etc.) is defined in `pyproject.toml`\u202f[pyproject.toml:1-205].\n\n> \u201cVarious helpers to pass data to untrusted environments and to get it back safe and sound. Data is cryptographically signed to ensure that a token has not been tampered with.\u201d \u2013 README.md\u202f[README.md:1-40]\n\n---\n\n## Supported Features  \n\n| Feature | Public API (exact name) | Description |\n|---------|------------------------|-------------|\n| **Basic signing / unsigning** | `Signer`, `SigningAlgorithm`, `HMACAlgorithm`, `NoneAlgorithm` | Create a signature for arbitrary bytes and verify it later. |\n| **Timestamped signing** | `TimestampSigner`, `TimedSerializer` | Adds a UNIX timestamp to the signed value and can raise `SignatureExpired` if the timestamp is too old. |\n| **URL\u2011safe serialization** | `URLSafeSerializer`, `URLSafeTimedSerializer`, `URLSafeSerializerMixin` | Serializes data to a URL\u2011safe base64 representation. |\n| **Custom serialization** | `Serializer`, `is_text_serializer` | Plug\u2011in any serializer that implements `loads`/`dumps`. |\n| **Exception hierarchy** | `BadData`, `BadSignature`, `BadTimeSignature`, `SignatureExpired`, `BadHeader`, `BadPayload` | Specific error types for different failure modes. |\n| **Utility helpers** | `want_bytes`, `base64_encode`, `base64_decode`, `int_to_bytes`, `bytes_to_int` | Low\u2011level encoding/decoding utilities used internally. |\n| **Compact JSON handling** | `_CompactJSON.loads`, `_CompactJSON.dumps` | JSON serializer that strips whitespace for smaller payloads. |\n\nAll of the above symbols appear in the public API inventory\u202f[Public API inventory].\n\n---\n\n## Technology Stack  \n\n* **Language** \u2013 Python\u202f3.10+ (declared in `pyproject.toml`\u202f[pyproject.toml:1-205])  \n* **Packaging** \u2013 Flit (`flit_core<4`) builds the distribution.  \n* **Type checking** \u2013 `mypy` and `pyright` are configured for strict type checking.  \n* **Testing** \u2013 `pytest` (tests live in `tests/`).  \n* **Documentation** \u2013 Sphinx with Pallets\u2011provided theme.  \n\nNo external runtime dependencies are listed; the library is pure Python.\n\n---\n\n## Repository Structure  \n\n```\nroot/\n\u251c\u2500 .devcontainer/\n\u251c\u2500 .github/\n\u251c\u2500 docs/\n\u251c\u2500 src/\n\u2502   \u2514\u2500 itsdangerous/\n\u2502       \u251c\u2500 _json.py          # compact JSON wrapper\n\u2502       \u251c\u2500 encoding.py       # byte/encoding helpers (e.g. want_bytes)\u202f[itsdangerous/encoding.py:11-17]\n\u2502       \u251c\u2500 exc.py            # exception hierarchy (BadData, BadSignature, \u2026)\u202f[itsdangerous/exc.py:7-19]\n\u2502       \u251c\u2500 serializer.py     # Serializer base class and protocols\u202f[itsdangerous/serializer.py:24-29]\n\u2502       \u251c\u2500 signer.py         # Core signing logic, abstract SigningAlgorithm\u202f[itsdangerous/signer.py:20-22]\n\u2502       \u251c\u2500 timed.py          # TimestampSigner and TimedSerializer\n\u2502       \u2514\u2500 url_safe.py       # URL\u2011safe serializer mixins and classes\n\u251c\u2500 tests/\n\u2514\u2500 pyproject.toml\n```\n\nThe **src/itsdangerous** package contains the implementation; each module corresponds to a logical feature (encoding, exceptions, serialization, signing, timestamps, URL\u2011safe handling).\n\n---\n\n## Installation & Quick Start  \n\n### Installation  \n\nThe package is published on PyPI under the name **itsdangerous**. It can be installed with the standard Python package installer:\n\n```bash\npip install itsdangerous\n```\n\n(Installation method follows normal PyPI conventions; the package metadata is defined in `pyproject.toml`.)\n\n### Quick Start  \n\n```python\nfrom itsdangerous import URLSafeSerializer\n\n# Create a serializer with a secret key and a salt\nauth_s = URLSafeSerializer(\"secret key\", \"auth\")\n\n# Serialize (sign) a Python object\ntoken = auth_s.dumps({\"id\": 5, \"name\": \"itsdangerous\"})\nprint(token)\n# \u2192 eyJpZCI6NSwibmFtZSI6Iml0c2Rhbmdlcm91cyJ9.6YP6T0BaO67XP--9UzTrmurXSmg\n\n# Deserialize (verify) the token\ndata = auth_s.loads(token)\nprint(data[\"name\"])\n# \u2192 itsdangerous\n```\n\nThe example is taken directly from the project README\u202f[README.md:1-40].\n\n---\n\n## Public API Overview & Core Logic  \n\n### Core Classes & Functions  \n\n| Symbol | Module | Role |\n|--------|--------|------|\n| `want_bytes` | `encoding.py` | Convert `str` or `bytes` to `bytes` using UTF\u20118 by default\u202f[itsdangerous/encoding.py:11-17] |\n| `Signer` | `signer.py` | Main class that creates signatures (`sign`) and verifies them (`unsign`). Uses a `SigningAlgorithm` to compute the HMAC. |\n| `SigningAlgorithm` | `signer.py` | Abstract base with `get_signature(key, value)` and `verify_signature(key, value, sig)` (the former is abstract)\u202f[itsdangerous/signer.py:20-22] |\n| `HMACAlgorithm` | `signer.py` | Concrete implementation that uses HMAC (default algorithm). |\n| `TimestampSigner` | `timed.py` | Extends `Signer` by adding a timestamp (`sign`) and providing `unsign` that can raise `SignatureExpired`. |\n| `Serializer` | `serializer.py` | Generic serializer that ties a secret key to a payload serializer (`load_payload`, `dump_payload`) and a signer. |\n| `URLSafeSerializerMixin` | `url_safe.py` | Mixin that makes a serializer produce URL\u2011safe base64 strings. |\n| `URLSafeSerializer` | `url_safe.py` | Combines `Serializer` with `URLSafeSerializerMixin`. |\n| `URLSafeTimedSerializer` | `url_safe.py` | Same as `URLSafeSerializer` but uses `TimestampSigner` for expiration support. |\n| `TimedSerializer` | `timed.py` | Serializer that works with `TimestampSigner` (provides `loads`, `loads_unsafe`). |\n| Exception hierarchy (`BadData`, `BadSignature`, `BadTimeSignature`, `SignatureExpired`, `BadHeader`, `BadPayload`) | `exc.py` | Specific error types raised during loading/verification\u202f[itsdangerous/exc.py:7-19] |\n\n### How Signing Works (Core Logic)  \n\n1. **Key Derivation** \u2013 `Signer` receives a `secret_key` (bytes) and optionally a `derive_key` callable to produce a signing key.  \n2. **Signature Generation** \u2013 The `sign` method concatenates the payload with a signature obtained from the configured `SigningAlgorithm` (`get_signature`). The abstract method is defined in `SigningAlgorithm`\u202f[itsdangerous/signer.py:20-22]; concrete subclasses like `HMACAlgorithm` implement it using HMAC.  \n3. **Verification** \u2013 `unsign` recomputes the expected signature via `verify_signature` and raises `BadSignature` (or a subclass) if the signatures differ.  \n4. **Timestamping** \u2013 `TimestampSigner` adds a UNIX timestamp (via `get_timestamp`) before signing. When unsigning, it converts the timestamp back to a `datetime` (`timestamp_to_datetime`) and can raise `SignatureExpired` if the timestamp is older than the allowed max age.  \n5. **Serialization** \u2013 `Serializer` (or its URL\u2011safe variants) first serializes the Python object using a payload serializer (e.g., JSON via `_CompactJSON`), then signs the resulting bytes. Loading reverses the process: verify signature \u2192 deserialize payload.  \n\nThese steps are reflected in the public class hierarchy and the naming of methods (`sign`, `unsign`, `loads`, `dumps`).\n\n---\n\n## License  \n\nThe project is released under the **BSD\u20113\u2011Clause** license (see `LICENSE.txt` referenced in `pyproject.toml`).  \n\n---  \n\n*This documentation is generated from the repository\u2019s source files and README, with citations to the exact locations of the referenced code.*",
+ "scores": {
+  "api_total": 22,
+  "api_covered": 22,
+  "api_coverage": 1.0,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 0,
+  "env_recall": null,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 12,
+   "citations_valid": 4,
+   "citation_validity": 0.3333,
+   "path_mentions": 9,
+   "paths_valid": 9,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": [
+    "itsdangerous/encoding.py:11-17",
+    "itsdangerous/exc.py:7-19",
+    "itsdangerous/serializer.py:24-29",
+    "itsdangerous/signer.py:20-22",
+    "itsdangerous/encoding.py:11-17",
+    "itsdangerous/signer.py:20-22",
+    "itsdangerous/exc.py:7-19",
+    "itsdangerous/signer.py:20-22"
+   ]
+  },
+  "info": {
+   "words": 980,
+   "headings": 17,
+   "code_blocks": 3,
+   "tables": 2,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "repo": "bradtraversy/proshop_mern",
+ "commit": "1d20b5b09e796e2f00779306c390360e9e573276",
+ "method": "baseline",
+ "mode": "user_manual",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 50298.21899998933,
+ "input_tokens": 704,
+ "output_tokens": 2282,
+ "total_tokens": 2986,
+ "reasoning_tokens": 105,
+ "context_bytes": 1770,
+ "prompt_version": "baseline-original",
+ "doc": "# \ud83d\udcda **proshop_mern \u2013 User Manual & Local Setup Guide**  \n*(React\u202f+\u202fExpress\u202f+\u202fNode \u2013 a full\u2011stack e\u2011commerce demo)*  \n\n---  \n\n## 1\ufe0f\u20e3  \ud83d\udcd6 Introduction & Use Case  \n\n**What is this app?**  \n`proshop_mern` is a minimal \u201conline shop\u201d built with the MERN stack (MongoDB, Express, React, Node). It demonstrates:\n\n| Feature | Description |\n|---------|-------------|\n| **Product catalog** | Browse a list of sample products (phones, headphones, etc.) |\n| **User authentication** | Register / login with JWT\u2011based auth |\n| **Shopping cart** | Add / remove items, persist cart in local storage |\n| **Order flow** | Checkout, create an order, view order history |\n| **Admin tools** | (via the same UI) create, edit, delete products |\n| **File upload** | Upload product images (stored in `public/images`) |\n\nThe code is deliberately simple so you can read, modify, and extend it for learning or as a starter for your own project.\n\n---  \n\n## 2\ufe0f\u20e3  \ud83d\udccb Prerequisites & Tools Needed  \n\n| Tool | Minimum version | Why you need it |\n|------|----------------|-----------------|\n| **Git** | 2.20+ | Clone the repo |\n| **Node.js** | 18.x LTS (or 20.x) | Runs both backend and frontend scripts |\n| **npm** (comes with Node) | 9.x+ | Package manager |\n| **MongoDB** | 5.x (Community) or a cloud Atlas URI | Database for users, products, orders |\n| **A modern browser** | Chrome/Firefox/Edge | To view the UI |\n| **(Optional) VS\u202fCode** | \u2013 | Handy editor with integrated terminal |\n\n> **Tip:** If you prefer Yarn, you can replace `npm` with `yarn` in the commands below (just install Yarn globally first).\n\n---  \n\n## 3\ufe0f\u20e3  \ud83d\udce5 Step 1 \u2013 Clone the Repository  \n\nOpen a terminal (PowerShell, Bash, CMD, etc.) and run:\n\n```bash\n# 1\ufe0f\u20e3 Choose a folder where you keep your projects\ncd ~/projects   # <-- adjust to your own path\n\n# 2\ufe0f\u20e3 Clone the repo (replace <your\u2011username> if you forked it)\ngit clone https://github.com/<owner>/proshop_mern.git\n\n# 3\ufe0f\u20e3 Enter the project directory\ncd proshop_mern\n```\n\nYou should now see the file tree you posted (backend/, frontend/, etc.).\n\n---  \n\n## 4\ufe0f\u20e3  \ud83d\udd11 Step 2 \u2013 Configure Environment Variables  \n\n> **Good news:** This particular repo does **not** ship with a `.env` file.  \n> All required values are either hard\u2011coded for a local dev environment or read from the default MongoDB URI (`mongodb://127.0.0.1/proshop`).  \n\nIf you want to use a custom MongoDB connection string (e.g., MongoDB Atlas), you can create a `.env` file in the **backend** folder and add:\n\n```dotenv\n# backend/.env\nMONGO_URI=mongodb+srv://<username>:<password>@cluster0.mongodb.net/proshop?retryWrites=true&w=majority\nJWT_SECRET=yourSuperSecretKey   # any random string\nPORT=5000                       # optional \u2013 defaults to 5000\n```\n\n> The server reads `process.env.MONGO_URI` and `process.env.JWT_SECRET` in `backend/config/db.js` and `backend/utils/generateToken.js`.  \n> If you don\u2019t create a `.env`, the defaults will work with a local MongoDB instance.\n\n---  \n\n## 5\ufe0f\u20e3  \ud83d\udce6 Step 3 \u2013 Install Dependencies  \n\n### 5.1 Backend (Express API)\n\n```bash\n# From the project root\ncd backend\n\n# Install Node packages\nnpm install\n```\n\n### 5.2 Frontend (React UI)\n\n```bash\n# Back to the root, then into the frontend folder\ncd ../frontend\n\n# Install React packages\nnpm install\n```\n\n> **Result:** Two `node_modules` folders will be created \u2013 one for the API, one for the UI.\n\n---  \n\n## 6\ufe0f\u20e3  \ud83d\ude80 Step 4 \u2013 Run the Application Locally  \n\n### 6.1 Start MongoDB  \n\n- **Local installation**:  \n  ```bash\n  # macOS (brew)\n  brew services start mongodb-community@6\n\n  # Windows (PowerShell as admin)\n  net start MongoDB\n  ```\n- **Or use Atlas** \u2013 just ensure the connection string in `.env` is correct.\n\n### 6.2 Seed the database (optional but recommended)  \n\nThe repo ships with sample data (`backend/data/products.js` & `users.js`). Run the seeder once to populate the collections:\n\n```bash\ncd backend\nnode seeder.js\n```\n\nYou should see console output like:\n\n```\nData Imported! \ud83c\udf89\n```\n\n> Running the seeder again will **reset** the DB (it deletes existing collections first). Use only when you need fresh data.\n\n### 6.3 Launch the backend server  \n\n```bash\n# From the backend folder (if you aren't already there)\nnpm run dev\n```\n\n> **What `npm run dev` does**  \n> - Uses `nodemon` (installed as a dev dependency) to watch for file changes.  \n> - Starts the Express server on `http://localhost:5000` (or the `PORT` you set).\n\nYou should see something like:\n\n```\nServer running in development mode on http://localhost:5000\nMongoDB connected: mongodb://127.0.0.1/proshop\n```\n\n### 6.4 Launch the React frontend  \n\nOpen a **new** terminal tab/window (keep the backend running) and run:\n\n```bash\ncd frontend\nnpm start\n```\n\nThe React dev server will start on `http://localhost:3000` and automatically open a browser tab.\n\n### 6.5 Verify everything works  \n\n1. Browse to `http://localhost:3000`.  \n2. Click **Sign In** \u2192 use the seeded admin credentials (found in `backend/data/users.js`):  \n\n   ```json\n   {\n     \"name\": \"Admin User\",\n     \"email\": \"admin@example.com\",\n     \"password\": \"123456\"\n   }\n   ```\n\n3. Add a product to the cart, go through checkout, and view **My Orders**.  \n4. As admin, navigate to **Admin / Products** and try editing or deleting a product.\n\n---  \n\n## 7\ufe0f\u20e3  \ud83d\udd0d Troubleshooting Common Issues  \n\n| Symptom | Likely Cause | Fix |\n|---------|--------------|-----|\n| **`npm ERR! code ENOENT`** when running `npm install` | Wrong working directory (not inside `backend` or `frontend`) | `cd backend` \u2192 `npm install` **or** `cd frontend` \u2192 `npm install` |\n| **`MongoNetworkError: failed to connect to server`** | MongoDB not running or wrong URI | Start MongoDB locally (`brew services start mongodb-community` / `net start MongoDB`) **or** update `MONGO_URI` in `.env` |\n| **`Error: Cannot find module 'dotenv'`** | Backend expects `.env` but `dotenv` not installed | Run `npm install` inside `backend` again, or add a `.env` file (even empty) |\n| **Frontend shows a blank page / \u201cFailed to fetch\u201d** | Backend not reachable (different ports) | Ensure backend is listening on `5000` and CORS is enabled (it is by default). Check console for CORS errors. |\n| **`npm run dev` exits immediately** | `nodemon` not installed globally (rare) | Run `npm install` again; `nodemon` is a dev dependency, no global install needed. |\n| **Images not loading** | `public/images` missing or path mismatch | Verify the images exist (they do in the repo). If you moved the folder, update the import paths in `frontend/src/components/ProductCarousel.js` etc. |\n| **`npm start` hangs on \u201cCompiling\u2026\u201d forever** | Port 3000 already in use | Kill the process (`lsof -i :3000` \u2192 `kill -9 <PID>` on macOS/Linux, or `netstat -ano | findstr :3000` \u2192 `taskkill /PID <PID> /F` on Windows) or change the port (`PORT=3001 npm start`). |\n| **Login fails with \u201cInvalid email or password\u201d** | Seed data not loaded or password mismatch | Re\u2011run `node seeder.js` in `backend`. Passwords are hashed with bcrypt; the plain text in `users.js` is the password you should type. |\n| **`npm run build` fails (frontend)** | Missing environment variable `REACT_APP_...` (none in this repo) | No build needed for local dev. For production, run `npm run build` after ensuring any custom env vars are defined. |\n\n### How to view logs  \n\n- **Backend**: All console logs appear in the terminal where you ran `npm run dev`.  \n- **Frontend**: Open Chrome DevTools \u2192 **Console** tab for React errors, and **Network** tab to see failed API calls.\n\n### When all else fails  \n\n1. Stop both servers (`Ctrl + C`).  \n2. Delete `node_modules` folders and reinstall:  \n\n   ```bash\n   # Backend\n   cd backend && rm -rf node_modules && npm install\n\n   # Frontend\n   cd ../frontend && rm -rf node_modules && npm install\n   ```\n\n3. Restart MongoDB, re\u2011seed, and launch again.\n\n---  \n\n## \ud83c\udf89 You\u2019re Ready!  \n\nYou now have a fully functional MERN e\u2011commerce demo running locally. Feel free to:\n\n- Add new product fields in `backend/models/productModel.js` and update the UI.  \n- Replace the static images with your own uploads (the upload route is at `/api/upload`).  \n- Deploy to Heroku, Render, Railway, or any platform that supports Node.js (the `Procfile` is already present).  \n\nHappy coding! \ud83d\ude80  ",
+ "scores": {
+  "api_total": 127,
+  "api_covered": 1,
+  "api_coverage": 0.0079,
+  "script_total": 10,
+  "script_recall": 0.4,
+  "env_total": 6,
+  "env_recall": 0.5,
+  "command": {
+   "checked": 3,
+   "valid": 2,
+   "rate": 0.6667,
+   "invalid": [
+    "node seeder.js"
+   ]
+  },
+  "grounding": {
+   "citations_total": 0,
+   "citations_valid": 0,
+   "citation_validity": null,
+   "path_mentions": 7,
+   "paths_valid": 7,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 1291,
+   "headings": 27,
+   "code_blocks": 12,
+   "tables": 3,
+   "diagrams": 0,
+   "looks_truncated": true
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "repo": "miguelgrinberg/microblog",
+ "commit": "a975ef64864354867c88e0ed3a17ba7d17dca752",
+ "method": "v1",
+ "mode": "readme",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "gemini-2.5-flash",
+ "generation_ms": 19128.29,
+ "selection_ms": 1.465,
+ "input_tokens": 4234,
+ "output_tokens": 4060,
+ "total_tokens": 8294,
+ "context_bytes": 11994,
+ "index_bytes": 0,
+ "selected_units": 27,
+ "available_units": 301,
+ "prompt_version": "grounded-v2",
+ "doc": "# Microblog\n\n## Title and overview\n\nWelcome to Microblog! This is an example application featured in the Flask Mega-Tutorial. The version of the application featured in this repository corresponds to the 2024 edition of the Flask Mega-Tutorial.\n[README.md:1-5]\n\n## Supported features\n\n*   **User Authentication**:\n    *   User login via username and password [app/auth/routes.py:14-30].\n    *   Password reset functionality with email notification [app/auth/email.py:6-14].\n    *   API token generation using basic authentication [app/api/tokens.py:6-11].\n    *   API access secured with token authentication [app/api/users.py:10-13].\n*   **User Management**:\n    *   User profile editing, including username and \"about me\" section [app/main/forms.py:11-26].\n    *   User following/unfollowing functionality (implied by `followers` table migration) [migrations/versions/ae346256b650_followers.py:31-33].\n*   **Posting**:\n    *   Users can create and publish text posts [app/main/routes.py:25-45].\n    *   Posts include a timestamp and are associated with a user [migrations/versions/780739b227a7_posts_table.py:19-31].\n    *   Language detection for post content [app/main/routes.py:30-32].\n*   **Content Translation**:\n    *   Integration with Microsoft Translator API for text translation [app/translate.py:6-21].\n*   **Search**:\n    *   Search functionality for models configured as searchable, utilizing Elasticsearch [app/models.py:19-39], [app/search.py:4-10].\n*   **Background Tasks**:\n    *   Support for asynchronous background tasks with progress tracking and user notifications [app/tasks.py:15-25].\n*   **Email Services**:\n    *   Asynchronous email sending capability [app/email.py:7-9].\n*   **Localization**:\n    *   Support for multiple languages, with locale selection based on browser preferences [app/__init__.py:17-18].\n    *   CLI commands for managing translations [app/cli.py:8-11].\n\n## Stack\n\n*   **Framework**: Flask [Stack: Flask], [requirements.txt:15]\n*   **Language**: Python [Stack: Python]\n*   **Key Dependencies**:\n    *   `Flask-SQLAlchemy` for database interaction [requirements.txt:22]\n    *   `SQLAlchemy` and `alembic` for database migrations [requirements.txt:2], [requirements.txt:50]\n    *   `psycopg2-binary` for PostgreSQL database connectivity [requirements.txt:37]\n    *   `Flask-Login` for user session management [requirements.txt:18]\n    *   `Flask-HTTPAuth` for HTTP authentication [requirements.txt:17]\n    *   `Flask-WTF` for web forms [requirements.txt:23]\n    *   `flask-babel` for internationalization and localization [requirements.txt:16]\n    *   `langdetect` for language detection [requirements.txt:30]\n    *   `elasticsearch` and `elastic-transport` for Elasticsearch integration [requirements.txt:13], [requirements.txt:12]\n    *   `redis` and `rq` for background job processing [requirements.txt:42], [requirements.txt:47]\n    *   `Flask-Mail` for email sending [requirements.txt:19]\n    *   `python-dotenv` for environment variable management [requirements.txt:40]\n    *   `gunicorn` for WSGI server deployment [requirements.txt:26]\n\n## Structure\n\nThe application is structured into several modules:\n\n*   `app/`: The main application package.\n    *   `__init__.py`: Application factory and configuration for extensions.\n    *   `api/`: Contains API endpoints for tokens and users.\n    *   `auth/`: Handles user authentication routes, forms, and password reset emails.\n    *   `cli.py`: Defines custom command-line interface commands, including translation tools.\n    *   `email.py`: Utility for sending emails asynchronously.\n    *   `errors/`: Defines custom error handlers.\n    *   `main/`: Contains core application routes (e.g., index, profile, posts) and forms.\n    *   `models.py`: Defines database models and includes a `SearchableMixin` for search integration.\n    *   `search.py`: Logic for adding and querying items in the search index.\n    *   `tasks.py`: Implements background tasks and progress tracking.\n    *   `translate.py`: Integrates with the Microsoft Translator API.\n*   `config.py`: Defines application configuration settings.\n*   `microblog.py`: The application's entry point and shell context configuration.\n*   `migrations/`: Contains Alembic scripts for database schema migrations.\n*   `requirements.txt`: Lists all Python dependencies.\n*   `README.md`: Project overview.\n*   `tests.py`: Contains unit tests for the application [tests.py:3-3].\n\n## Installation and quick start\n\nInstallation instructions are detailed in the Flask Mega-Tutorial, to which this repository is a companion [README.md:3].\n\nThe application relies on several environment variables for configuration:\n\n*   `DATABASE_URL`: Specifies the database connection string [config.py:10].\n*   `ELASTICSEARCH_URL`: Specifies the Elasticsearch connection string [config.py:22].\n*   `LOG_TO_STDOUT`: Configures logging output [config.py:13].\n*   `MAIL_PASSWORD`: Password for the email server [config.py:17].\n*   `MAIL_PORT`: Port for the email server [config.py:15].\n*   `MAIL_SERVER`: Hostname or IP address of the email server [config.py:14].\n*   `MAIL_USERNAME`: Username for the email server [config.py:16].\n*   `MAIL_USE_TLS`: Flag to enable TLS for email communication [config.py:16].\n*   `MS_TRANSLATOR_KEY`: API key for the Microsoft Translator service [config.py:21].\n*   `REDIS_URL`: Specifies the Redis connection string for background tasks [config.py:23].\n*   `SECRET_KEY`: A secret key used for cryptographic operations [config.py:9].\n*   `SERVER_NAME`: The server name for the application [config.py:10].\n\nDatabase migrations are managed using Alembic [migrations/env.py:31-47].\n\n## Public APIs and core logic\n\n### Public APIs\n\n*   **Token Generation**:\n    *   `POST /api/tokens`: Authenticates a user via HTTP Basic Auth and returns an authentication token. Requires `basic_auth.login_required`.\n        [app/api/tokens.py:6-11]\n*   **User Retrieval**:\n    *   `GET /api/users/<int:id>`: Retrieves details for a specific user by ID. Requires `token_auth.login_required`.\n        [app/api/users.py:10-13]\n\n### Core Logic\n\n*   **Authentication**:\n    *   Web UI authentication uses Flask-Login with a `LoginForm` [app/auth/routes.py:14-30], [app/auth/forms.py:10-14].\n    *   API authentication supports HTTP Basic Auth for token issuance [app/api/auth.py:11-15] and token-based authentication for subsequent API requests [app/api/users.py:10-13].\n*   **Content Management**:\n    *   Users can submit posts, which are stored in the database with associated language information detected by `langdetect` [app/main/routes.py:25-45], [migrations/versions/2b017edaa91f_add_language_to_posts.py:19-22].\n    *   Posts are displayed, allowing pagination for followed users' posts [app/main/routes.py:39-45].\n*   **Search Integration**:\n    *   Models can implement `SearchableMixin` to enable full-text search capabilities via Elasticsearch. Changes to searchable models are indexed automatically [app/models.py:19-39], [app/search.py:4-10].\n*   **Translation Service**:\n    *   The `translate` function integrates with the Microsoft Translator API to translate text between specified languages, requiring the `MS_TRANSLATOR_KEY` [app/translate.py:6-21].\n*   **Background Task Management**:\n    *   Background tasks utilize Redis Queue (RQ) and can report progress, which is saved to the database and used to send notifications to users [app/tasks.py:15-25].\n*   **Email Handling**:\n    *   Emails are sent asynchronously using Flask-Mail, with a dedicated background function `send_async_email` [app/email.py:7-9].\n    *   Password reset emails are generated and sent using templates [app/auth/email.py:6-14].\n*   **Database Schema Management**:\n    *   Alembic is used for managing database migrations, including adding columns like `language` to posts and `about_me`, `last_seen` to users [migrations/versions/2b017edaa91f_add_language_to_posts.py:19-22], [migrations/versions/37f06a334dbf_new_fields_in_user_model.py:19-23].\n*   **Error Handling**:\n    *   The application can return JSON error responses based on client `Accept` headers [app/errors/handlers.py:7-9], [app/api/errors.py:6-10].",
+ "scores": {
+  "api_total": 74,
+  "api_covered": 11,
+  "api_coverage": 0.1486,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 12,
+  "env_recall": 1.0,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 68,
+   "citations_valid": 68,
+   "citation_validity": 1.0,
+   "path_mentions": 18,
+   "paths_valid": 14,
+   "path_validity": 0.7778,
+   "unverified_paths": [
+    "api/",
+    "auth/",
+    "errors/",
+    "main/"
+   ],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 883,
+   "headings": 9,
+   "code_blocks": 0,
+   "tables": 0,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

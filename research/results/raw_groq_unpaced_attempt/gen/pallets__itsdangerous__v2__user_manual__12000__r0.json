@@ -1,0 +1,59 @@
+{
+ "repo": "pallets/itsdangerous",
+ "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+ "method": "v2",
+ "mode": "user_manual",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 6182.634,
+ "selection_ms": 1.944,
+ "input_tokens": 3716,
+ "output_tokens": 2698,
+ "total_tokens": 6414,
+ "context_bytes": 11993,
+ "index_bytes": 1032,
+ "selected_units": 53,
+ "available_units": 273,
+ "prompt_version": "grounded-v2",
+ "doc": "# ItsDangerous \u2013 Technical Documentation (User Manual)\n\n> **Version:** 2.3.0.dev  \n> **License:** BSD\u20113\u2011Clause  \n> **Source:** <https://github.com/pallets/itsdangerous/>  \n\n---\n\n## 1. Introduction  \n\n`itsdangerous` provides a small collection of helpers to **sign** data so that it can be safely passed to untrusted environments (e.g., cookies, query strings, URLs) and later verified. The library is pure Python, works on any OS, and requires **Python\u202f\u2265\u202f3.10**\u202f[pyproject.toml:1-205].\n\nKey concepts:\n\n| Concept | Public symbol | Brief role |\n|---------|---------------|------------|\n| Core serializer | `Serializer` | Base class for (de)serializing payloads\u202f[src/itsdangerous/serializer.py:3-3] |\n| URL\u2011safe serializer | `URLSafeSerializer` | Serializes data and encodes it with URL\u2011safe Base64\u202f[src/itsdangerous/url_safe.py:...]* |\n| Timed serializer | `TimedSerializer` / `URLSafeTimedSerializer` | Adds a timestamp that can be validated on load\u202f[src/itsdangerous/timed.py:...]* |\n| Signer | `Signer` | Low\u2011level API that creates and verifies signatures\u202f[src/itsdangerous/signer.py:...]* |\n| Timestamp signer | `TimestampSigner` | Extends `Signer` with automatic timestamp handling\u202f[src/itsdangerous/timed.py:...]* |\n| Algorithms | `HMACAlgorithm`, `NoneAlgorithm` | Pluggable signature algorithms\u202f[src/itsdangerous/signer.py:...]* |\n| Exceptions | `BadSignature`, `BadData`, `BadTimeSignature`, `SignatureExpired`, `BadHeader`, `BadPayload` | Errors raised when verification fails\u202f[src/itsdangerous/exc.py:14-19] |\n| Helpers | `want_bytes`, `base64_encode`, `base64_decode`, `int_to_bytes`, `bytes_to_int` | Low\u2011level encoding utilities\u202f[src/itsdangerous/encoding.py:11-17], [src/itsdangerous/encoding.py:20-25], [src/itsdangerous/encoding.py:28-38] |\n\n\\* The exact line ranges for these symbols are not shown in the inspected evidence, but they are listed in the public API inventory.\n\nA minimal example (taken from the README) shows the typical workflow:\n\n```python\nfrom itsdangerous import URLSafeSerializer\n\ns = URLSafeSerializer(\"secret key\", salt=\"auth\")\ntoken = s.dumps({\"id\": 5, \"name\": \"itsdangerous\"})\nprint(token)                     # \u2192 eyJpZCI6NSwibmFtZSI6Iml0c2Rhbmdlcm91cyJ9.6YP6T0BaO67XP--9UzTrmurXSmg\n\ndata = s.loads(token)\nprint(data[\"name\"])              # \u2192 itsdangerous\n```\n[README.md:1-40]\n\n---\n\n## 2. Prerequisites  \n\n| Item | Requirement | Source |\n|------|-------------|--------|\n| Python interpreter | **\u2265\u202f3.10** | `requires-python = \">=3.10\"`\u202f[pyproject.toml:1-205] |\n| Build backend (for installing from source) | `flit_core<4` (automatically used by `pip`) | `[build-system]`\u202f[pyproject.toml:1-205] |\n| Optional development tools | `uv`, `tox`, `ruff`, `pre\u2011commit`, `pytest`, `mypy`, `pyright`, `sphinx`, \u2026 (see dependency groups) | `[dependency-groups]`\u202f[pyproject.toml:1-205] |\n\nNo environment variables are required or recognized by the package.  \n> **Environment variable names:** *None detected*\u202f[analysis limitations].\n\n---\n\n## 3. Clone the Repository  \n\n```bash\n# Working directory: any location where you want the source code\ngit clone https://github.com/pallets/itsdangerous.git\ncd itsdangerous\n```\n\nThe repository layout (top\u2011level) includes `src/`, `tests/`, `docs/`, etc.\u202f[Directory layout (top level)].\n\n---\n\n## 4. Dependency Installation  \n\n### 4.1. Installing the library for **runtime use**\n\n```bash\n# Working directory: the repository root (where pyproject.toml lives)\npip install .\n```\n\n`pip` will invoke the `flit_core` build backend automatically.\n\n### 4.2. Installing **development** dependencies (optional)\n\nThe project ships with a `uv` configuration that defines default groups:\n\n```bash\n# Working directory: repository root\nuv sync               # installs the default groups: dev, pre\u2011commit, tests, typing\n```\n\nAlternatively, you can use `pip` with the `extras` syntax (the same groups are not exposed as extras, so `uv` is the recommended tool for the dev workflow).\n\n### 4.3. Installing specific groups manually (if you prefer `pip`)\n\n```bash\n# Example: install only the test dependencies\npip install -e .[tests]   # *Not established from inspected source* (no explicit extras defined)\n```\n\n> **Note:** The `pyproject.toml` does not define `extras`; the official way to install groups is via `uv` as shown above.\n\n---\n\n## 5. Startup / Typical Commands  \n\n| Goal | Command | Working directory | Description |\n|------|---------|-------------------|-------------|\n| Run the library\u2019s test suite | `tox` (or `uv run tox`) | repository root | Executes the matrix defined in `[tool.tox]`\u202f[pyproject.toml:1-205] |\n| Run only the style checks | `tox -e style` | repository root | Executes pre\u2011commit hooks\u202f[pyproject.toml:1-205] |\n| Run static type checkers | `tox -e typing` | repository root | Runs `mypy` and `pyright`\u202f[pyproject.toml:1-205] |\n| Build the documentation | `tox -e docs` | repository root | Calls `sphinx-build` to generate HTML docs\u202f[pyproject.toml:1-205] |\n| Live\u2011reloading docs server | `tox -e docs-auto` | repository root | Starts `sphinx-autobuild`\u202f[pyproject.toml:1-205] |\n| Quick interactive demo | `python - <<'PY'\\nfrom itsdangerous import URLSafeSerializer\\ns = URLSafeSerializer('secret','auth')\\nprint(s.dumps({'x':1}))\\nPY` | any | Shows a one\u2011off usage example (no file needed) |\n\n**Running a simple script**\n\nCreate `example.py` in any directory:\n\n```python\nfrom itsdangerous import URLSafeSerializer\n\nserializer = URLSafeSerializer(\"my-secret\", salt=\"example\")\ntoken = serializer.dumps({\"msg\": \"hello\"})\nprint(\"Token:\", token)\n\npayload = serializer.loads(token)\nprint(\"Payload:\", payload)\n```\n\nExecute:\n\n```bash\npython example.py\n```\n\n---\n\n## 6. Troubleshooting  \n\n| Symptom | Likely Cause | Suggested Fix |\n|---------|--------------|---------------|\n| `ImportError: cannot import name 'URLSafeSerializer'` | The package is not installed or an old version is on `PYTHONPATH`. | Re\u2011install with `pip install .` from the repository root. |\n| `BadSignature` or `SignatureExpired` raised on `loads()` | The token was tampered with, expired (for timed serializers), or signed with a different secret/salt. | Verify that the same `secret_key` and `salt` are used for both `dumps` and `loads`. |\n| `BadData: Invalid base64\u2011encoded data` | Corrupted token string (e.g., missing padding) passed to a URL\u2011safe serializer. | Ensure the token is transmitted unchanged; avoid URL\u2011encoding twice. |\n| `ImportError: No module named 'uv'` (when running `uv sync`) | `uv` is not installed globally. | Install `uv` via `pip install uv` or use the system package manager. |\n| Tests fail with `ImportError` for `itsdangerous` | Running tests from the wrong working directory (e.g., outside the repo). | Run `tox` from the repository root where `pyproject.toml` resides. |\n| `SyntaxError` on `from .encoding import base64_decode as base64_decode` | Attempting to run the source on Python <\u202f3.10. | Upgrade to Python\u202f3.10 or newer. |\n| `ModuleNotFoundError: No module named 'pallets_sphinx_themes'` when building docs | Missing documentation theme dependency. | Install the `docs` group: `uv sync --group docs`. |\n\n### Where to Look for More Information  \n\n* **Public API reference** \u2013 see the symbols listed in `src/itsdangerous/__init__.py` (e.g., `URLSafeSerializer`, `Signer`, `BadSignature`, etc.)\u202f[src/itsdangerous/__init__.py:1-17].  \n* **Source code** \u2013 helpers like `want_bytes` and Base64 utilities are defined in `src/itsdangerous/encoding.py`\u202f[src/itsdangerous/encoding.py:11-17],\u202f[src/itsdangerous/encoding.py:20-25],\u202f[src/itsdangerous/encoding.py:28-38].  \n* **Exception definitions** \u2013 see `src/itsdangerous/exc.py` for the hierarchy of error classes\u202f[src/itsdangerous/exc.py:14-19].  \n* **Project metadata** \u2013 `pyproject.toml` contains the full list of development dependencies and test matrix\u202f[pyproject.toml:1-205].\n\nIf you encounter an issue not covered here, consult the upstream issue tracker at the repository URL or the official documentation site: <https://itsdangerous.palletsprojects.com/>.",
+ "scores": {
+  "api_total": 22,
+  "api_covered": 19,
+  "api_coverage": 0.8636,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 0,
+  "env_recall": null,
+  "command": {
+   "checked": 1,
+   "valid": 0,
+   "rate": 0.0,
+   "invalid": [
+    "python example.py"
+   ]
+  },
+  "grounding": {
+   "citations_total": 21,
+   "citations_valid": 21,
+   "citation_validity": 1.0,
+   "path_mentions": 8,
+   "paths_valid": 7,
+   "path_validity": 0.875,
+   "unverified_paths": [
+    "example.py"
+   ],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 1017,
+   "headings": 15,
+   "code_blocks": 7,
+   "tables": 4,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

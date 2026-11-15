@@ -1,0 +1,52 @@
+{
+ "repo": "pallets/itsdangerous",
+ "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+ "method": "baseline",
+ "mode": "readme",
+ "budget": 12000,
+ "rep": 99,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 7024.283199978527,
+ "input_tokens": 616,
+ "output_tokens": 2170,
+ "total_tokens": 2786,
+ "reasoning_tokens": 87,
+ "context_bytes": 1263,
+ "prompt_version": "baseline-original",
+ "doc": "# \ud83d\ude80 **itsdangerous** \u2013 Trusted Data Signing for Python & Flask  \n\n![PyPI](https://img.shields.io/pypi/v/itsdangerous.svg?color=blue&label=PyPI) ![Python](https://img.shields.io/pypi/pyversions/itsdangerous.svg?color=green) ![License](https://img.shields.io/badge/license-BSD%203--Clause-brightgreen) ![Docs](https://readthedocs.org/projects/itsdangerous/badge/?version=latest) ![Tests](https://github.com/pallets/itsdangerous/actions/workflows/tests.yaml/badge.svg)  \n\n> **itsdangerous** (pronounced *its\u2011danger\u2011ous*) is a small, battle\u2011tested library that provides **cryptographically\u2011signed** data structures. It\u2019s the backbone of Flask\u2019s session handling, password reset tokens, email confirmation links, and any place you need to trust data that travels over an insecure channel.\n\n---  \n\n## \ud83c\udf1f Key Features  \n\n| Feature | Description |\n|:---|:---|\n| **URL\u2011safe signing** | Produce compact, URL\u2011friendly tokens (`itsdangerous.url_safe`). |\n| **Timed signatures** | Expire tokens automatically (`itsdangerous.timed`). |\n| **Pluggable serializers** | JSON, pickle, or custom serializers (`itsdangerous.serializer`). |\n| **Unicode\u2011aware encoding** | Safe handling of bytes/str across Python 2/3 (`itsdangerous.encoding`). |\n| **Zero external dependencies** | Pure\u2011Python, works anywhere Python runs. |\n| **Full type\u2011hints** | `py.typed` ships with the package for static analysis. |\n| **Extensive test suite** | >\u202f200 unit tests, CI on Linux/macOS/Windows. |\n| **Flask\u2011friendly** | Used internally by Flask for session cookies, CSRF, etc. |\n\n---  \n\n## \ud83d\udee0\ufe0f Built With  \n\n| Stack | Badge |\n|:---|:---|\n| **Python** | ![Python](https://img.shields.io/badge/Python-3.9%2B-blue) |\n| **Flask** (optional integration) | ![Flask](https://img.shields.io/badge/Flask-2.x-orange) |\n| **Pytest** (test runner) | ![Pytest](https://img.shields.io/badge/pytest-8.x-yellow) |\n| **Pre\u2011commit** (code quality) | ![pre\u2011commit](https://img.shields.io/badge/pre--commit-enabled-success) |\n| **Read the Docs** (documentation) | ![Docs](https://img.shields.io/badge/Docs-Read%20the%20Docs-blue) |\n\n---  \n\n## \ud83d\udcc1 Project Structure  \n\n```\nitsdangerous/\n\u251c\u2500 .editorconfig                # Editor config for consistent formatting\n\u251c\u2500 .gitignore\n\u251c\u2500 .pre-commit-config.yaml\n\u251c\u2500 .readthedocs.yaml\n\u251c\u2500 CHANGES.rst                  # Human\u2011readable changelog\n\u251c\u2500 LICENSE.txt\n\u251c\u2500 pyproject.toml               # Build system (PEP 517/518)\n\u251c\u2500 README.md\n\u251c\u2500 uv.lock                      # uv lockfile (optional)\n\u251c\u2500 .devcontainer/\n\u2502   \u251c\u2500 devcontainer.json\n\u2502   \u2514\u2500 on-create-command.sh\n\u251c\u2500 .github/\n\u2502   \u251c\u2500 ISSUE_TEMPLATE/\n\u2502   \u2502   \u251c\u2500 bug-report.md\n\u2502   \u2502   \u251c\u2500 feature-request.md\n\u2502   \u2502   \u2514\u2500 config.yml\n\u2502   \u251c\u2500 pull_request_template.md\n\u2502   \u2514\u2500 workflows/\n\u2502       \u251c\u2500 lock.yaml\n\u2502       \u251c\u2500 pre-commit.yaml\n\u2502       \u251c\u2500 publish.yaml\n\u2502       \u2514\u2500 tests.yaml\n\u251c\u2500 docs/\n\u2502   \u251c\u2500 _static/\n\u2502   \u2502   \u251c\u2500 itsdangerous-icon.svg\n\u2502   \u2502   \u251c\u2500 itsdangerous-logo.svg\n\u2502   \u2502   \u2514\u2500 itsdangerous-name.svg\n\u2502   \u251c\u2500 conf.py\n\u2502   \u251c\u2500 index.rst\n\u2502   \u251c\u2500 changes.rst\n\u2502   \u251c\u2500 concepts.rst\n\u2502   \u251c\u2500 encoding.rst\n\u2502   \u251c\u2500 exceptions.rst\n\u2502   \u251c\u2500 serializer.rst\n\u2502   \u251c\u2500 signer.rst\n\u2502   \u251c\u2500 timed.rst\n\u2502   \u2514\u2500 url_safe.rst\n\u251c\u2500 src/\n\u2502   \u2514\u2500 itsdangerous/\n\u2502       \u251c\u2500 __init__.py\n\u2502       \u251c\u2500 _json.py\n\u2502       \u251c\u2500 encoding.py\n\u2502       \u251c\u2500 exc.py\n\u2502       \u251c\u2500 serializer.py\n\u2502       \u251c\u2500 signer.py\n\u2502       \u251c\u2500 timed.py\n\u2502       \u251c\u2500 url_safe.py\n\u2502       \u2514\u2500 py.typed\n\u2514\u2500 tests/\n    \u2514\u2500 test_itsdangerous/\n        \u251c\u2500 test_encoding.py\n        \u251c\u2500 test_serializer.py\n        \u251c\u2500 test_signer.py\n        \u251c\u2500 test_timed.py\n        \u251c\u2500 test_url_safe.py\n        \u2514\u2500 __init__.py\n```\n\n*All source lives under `src/itsdangerous`. The `docs/` folder is built with **Sphinx** and hosted on Read the Docs.*\n\n---  \n\n## \u2699\ufe0f Installation & Quick Start  \n\n### \ud83d\udce6 Install from PyPI  \n\n```bash\npip install itsdangerous\n```\n\n> The library has **no runtime dependencies** beyond the Python standard library.\n\n### \ud83d\udee0\ufe0f Development Install  \n\n```bash\n# Clone the repo\ngit clone https://github.com/pallets/itsdangerous.git\ncd itsdangerous\n\n# Install with uv (or pip)\nuv venv          # creates a virtual env\nuv pip install -e .[dev]   # editable install + dev extras (pytest, pre\u2011commit)\n\n# Run the test suite\npytest -q\n```\n\n### \ud83d\ude80 Minimal \u201cHello, World!\u201d  \n\n```python\nfrom itsdangerous import URLSafeSerializer\n\n# Create a serializer with a secret key\nserializer = URLSafeSerializer(\"\ud83d\udd11-super-secret-key\")\n\n# Sign a Python dict\ntoken = serializer.dumps({\"user_id\": 42, \"role\": \"admin\"})\nprint(\"Signed token:\", token)\n\n# Later \u2013 verify & deserialize\ndata = serializer.loads(token)\nprint(\"Decoded data:\", data)\n```\n\n**Output**\n\n```\nSigned token: ImV4cGlyZXMiOiAiMjAyMy0wNy0xNSJ9.WfK4eYgkXc8\nDecoded data: {'user_id': 42, 'role': 'admin'}\n```\n\n---  \n\n## \ud83d\udd0c Core API Overview  \n\n| Module | Primary Classes / Functions | Typical Use\u2011Case |\n|:---|:---|:---|\n| `itsdangerous.signer` | `Signer`, `BaseSigner` | Low\u2011level signing of arbitrary bytes. |\n| `itsdangerous.url_safe` | `URLSafeSerializer`, `URLSafeTimedSerializer` | Create compact, URL\u2011friendly tokens (e.g., password\u2011reset links). |\n| `itsdangerous.timed` | `TimedSerializer`, `TimedJSONWebSignatureSerializer` | Tokens that automatically expire after a given time. |\n| `itsdangerous.serializer` | `Serializer`, `JSONSerializer`, `PickleSerializer` | Choose how Python objects are turned into bytes before signing. |\n| `itsdangerous.encoding` | `base64_encode`, `base64_decode` | Helper utilities for safe base64 handling across Python versions. |\n| `itsdangerous.exc` | `BadSignature`, `SignatureExpired`, `BadData` | Exception hierarchy for precise error handling. |\n\n### Example: Timed URL\u2011Safe Token  \n\n```python\nfrom itsdangerous import URLSafeTimedSerializer\n\nserializer = URLSafeTimedSerializer(\"\ud83d\udddd\ufe0f-another-secret\")\ntoken = serializer.dumps({\"email\": \"alice@example.com\"})\nprint(token)                     # \u2192 eyJlbWFpbCI6ICJhbGljZUBleGFtcGxlLmNvbSJ9.YK...\n\n# Validate within 10 minutes (600 seconds)\ntry:\n    data = serializer.loads(token, max_age=600)\n    print(\"Valid:\", data)\nexcept SignatureExpired:\n    print(\"\u274c Token expired\")\nexcept BadSignature:\n    print(\"\u274c Invalid token\")\n```\n\n---  \n\n## \ud83e\udd1d Contributing  \n\n1. Fork the repository.  \n2. Create a feature branch (`git checkout -b feat/my\u2011feature`).  \n3. Install the dev environment (see *Development Install* above).  \n4. Run the test suite and add tests for new functionality.  \n5. Submit a Pull Request \u2013 CI will run linting, type\u2011checking, and tests automatically.\n\nPlease read our full [CONTRIBUTING guide](https://github.com/pallets/itsdangerous/blob/main/.github/CONTRIBUTING.md) and the [code of conduct](https://github.com/pallets/itsdangerous/blob/main/.github/CODE_OF_CONDUCT.md).\n\n---  \n\n## \ud83d\udcdc License  \n\n`itsdangerous` is released under the **BSD\u20113\u2011Clause** license \u2013 see the bundled `LICENSE.txt` for details.\n\n---  \n\n## \ud83d\udcda Further Reading  \n\n* **Official Documentation** \u2013 https://itsdangerous.readthedocs.io/  \n* **Flask Integration** \u2013 https://flask.palletsprojects.com/en/latest/security/  \n* **Changelog** \u2013 https://github.com/pallets/itsdangerous/blob/main/CHANGES.rst  \n\n---  \n\n> **Happy signing!** \ud83c\udf89 If you find the library useful, consider starring the repo and sharing it with the community.",
+ "scores": {
+  "api_total": 22,
+  "api_covered": 10,
+  "api_coverage": 0.4545,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 0,
+  "env_recall": null,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 0,
+   "citations_valid": 0,
+   "citation_validity": null,
+   "path_mentions": 2,
+   "paths_valid": 2,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 816,
+   "headings": 20,
+   "code_blocks": 6,
+   "tables": 3,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

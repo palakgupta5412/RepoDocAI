@@ -1,0 +1,45 @@
+{
+ "repo": "pallets/markupsafe",
+ "mode": "readme",
+ "x": "v2",
+ "y": "baseline",
+ "judge_model": "qwen/qwen3.8-27b",
+ "orders": [
+  {
+   "first": "x",
+   "x": {
+    "clarity": 9,
+    "readability": 8,
+    "conciseness": 9,
+    "richness": 8,
+    "structure": 9
+   },
+   "y": {
+    "clarity": 7,
+    "readability": 6,
+    "conciseness": 5,
+    "richness": 7,
+    "structure": 7
+   },
+   "winner": "x"
+  },
+  {
+   "first": "y",
+   "x": {
+    "clarity": 8,
+    "readability": 7,
+    "conciseness": 8,
+    "richness": 7,
+    "structure": 8
+   },
+   "y": {
+    "clarity": 7,
+    "readability": 9,
+    "conciseness": 6,
+    "richness": 8,
+    "structure": 9
+   },
+   "winner": "y"
+  }
+ ]
+}

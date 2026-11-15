@@ -1,0 +1,55 @@
+{
+ "repo": "pallets/markupsafe",
+ "commit": "4e111271b1494995708a9e878a10829b5e10c7ba",
+ "method": "v1",
+ "mode": "user_manual",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 5261.556,
+ "selection_ms": 0.685,
+ "input_tokens": 3642,
+ "output_tokens": 1993,
+ "total_tokens": 5635,
+ "context_bytes": 11985,
+ "index_bytes": 0,
+ "selected_units": 46,
+ "available_units": 171,
+ "prompt_version": "grounded-v2",
+ "doc": "# MarkupSafe \u2013 Technical Documentation  \n\n*Version: 3.1.0.dev*  \n\n---  \n\n## Introduction  \n\nMarkupSafe provides a **`Markup`** string subclass and an **`escape`** function that safely escape characters for HTML/XML output. It replaces the characters ``&``, ``<``, ``>``, ``'`` and ``\"`` with their HTML\u2011safe equivalents, preventing injection attacks when rendering untrusted data. The library is pure Python with an optional C extension for speed.  \n\n> \u201cMarkupSafe implements a text object that escapes characters so it is safe to use in HTML and XML.\u201d \u2013\u202fREADME.md\u3010README.md:1-40\u3011  \n\n---\n\n## Prerequisites  \n\n| Requirement | Minimum version | Source |\n|-------------|----------------|--------|\n| Python | **3.11** or newer | `requires-python = \">=3.11\"` in *pyproject.toml*\u3010pyproject.toml:1-226\u3011 |\n| Build backend | **setuptools**\u202f\u2265\u202f77 | `requires = [\"setuptools>=77\"]` in *pyproject.toml*\u3010pyproject.toml:1-226\u3011 |\n| Optional C compiler | \u2013 | Required only if the optional C extension is built (see *setup.py*). |\n\n---\n\n## Clone the Repository  \n\n```bash\n# Working directory: any location where you want the source\ngit clone https://github.com/pallets/markupsafe.git\ncd markupsafe\n```\n\n---\n\n## Environment Variable Names  \n\nThe project recognises the following environment variable names (values are **not** documented here):\n\n| Variable |\n|----------|\n| `CIBUILDWHEEL` |\n\n> *Only the name is listed; the repository does not expose the expected values.*  \n\n---\n\n## Dependency Installation  \n\nThe project uses **PEP\u202f517** with **setuptools** as the build backend and defines several *dependency groups* in *pyproject.toml*.\n\n### 1. Install the core package (editable)  \n\n```bash\n# Working directory: repository root\npython -m pip install -e .\n```\n\n### 2. Install development\u2011time dependencies  \n\nThe default groups are `dev`, `pre-commit`, `tests`, and `typing` (see `[tool.uv]`).\n\n```bash\n# Working directory: repository root\nuv pip install -e .[dev,pre-commit,tests,typing]\n```\n\n> `default-groups = [\"dev\", \"pre-commit\", \"tests\", \"typing\"]` in *pyproject.toml*\u3010pyproject.toml:1-226\u3011  \n\n### 3. Optional groups  \n\n| Group | Purpose | How to install |\n|-------|---------|----------------|\n| `docs` | Documentation building (Sphinx, Pallets theme) | `uv pip install -e .[docs]` |\n| `docs-auto` | Live\u2011reloading docs server | `uv pip install -e .[docs,docs-auto]` |\n| `gha-update` | GitHub Actions update tooling (Python\u202f\u2265\u202f3.12) | `uv pip install -e .[gha-update]` |\n\n---\n\n## Startup Commands  \n\nBelow are common commands to work with the source tree. All commands assume the **current working directory is the repository root**.\n\n| Goal | Command | Notes |\n|------|---------|-------|\n| Run the test suite (default Python version) | `tox -e py3.11` | Uses the *tests* dependency group; runs `pytest` as defined in `tool.tox.env_run_base.commands`\u3010pyproject.toml:1-226\u3011 |\n| Run the full matrix of tests (including parallel, style, typing) | `tox` | Executes all environments listed in `tool.tox.env_list`\u3010pyproject.toml:1-226\u3011 |\n| Run only the style checks (pre\u2011commit hooks) | `tox -e style` | Uses the *pre\u2011commit* group; command `pre-commit run --all-files`\u3010pyproject.toml:1-226\u3011 |\n| Run static type checking | `tox -e typing` | Executes `mypy` (and other type tools) from the *typing* group\u3010pyproject.toml:1-226\u3011 |\n| Build the HTML documentation | `tox -e docs` | Runs `sphinx-build -E -W -b dirhtml docs docs/_build/dirhtml`\u3010pyproject.toml:1-226\u3011 |\n| Live\u2011rebuild docs with a local server | `tox -e docs-auto` | Starts `sphinx-autobuild` (requires the `docs-auto` group)\u3010pyproject.toml:1-226\u3011 |\n| Build a wheel (binary distribution) | `python -m build` | Relies on the `setuptools` backend; will attempt to compile the optional C extension. |\n\n---\n\n## Troubleshooting  \n\n| Symptom | Likely Cause | Suggested Fix |\n|---------|--------------|---------------|\n| **`ImportError: No module named '_speedups'`** (or similar) | The optional C extension failed to compile. | The `setup.py` file contains a fallback that disables the extension when a build error occurs (see `ve_build_ext` and `BuildFailed`). Re\u2011run the install without a compiler, or ensure a working C compiler is available. |\n| **Build fails with `CCompilerError`, `ExecError`, or `PlatformError`** | Platform\u2011specific compilation issue (e.g., Windows 64\u2011bit path problem). | The custom `ve_build_ext` class catches these errors and raises `BuildFailed` to allow a pure\u2011Python fallback. Verify that the environment variable `CIBUILDWHEEL` (if set) is appropriate for your CI, or simply install the package without the binary extension (`pip install --no-binary :all:`). See the implementation in *setup.py*\u3010setup.py:15-37\u3011. |\n| **Tests abort with \u201cerror\u201d warnings** | `filterwarnings = [\"error\"]` forces all warnings to be treated as errors. | Inspect the warning output; fix the underlying issue or adjust the `pytest` configuration if you intentionally want to ignore certain warnings. |\n| **`tox` cannot find a matching Python interpreter** | The `env_list` includes versions like `py3.15t` that may not be installed. | Install the required Python versions or limit the run to available ones, e.g., `tox -e py3.11`. |\n| **Documentation build fails** | Missing Sphinx theme or extensions. | Install the `docs` (and optionally `docs-auto`) dependency groups as shown above. |\n| **`CIBUILDWHEEL` environment variable causes unexpected wheel builds** | The variable influences CI wheel building but its effect is not documented in the source. | Ensure the variable is unset locally unless you need CI\u2011specific behaviour. |\n\n---\n\n**Note:** The information above reflects the current state of the repository as of the inspected source files. No commands have been executed during the creation of this documentation.",
+ "scores": {
+  "api_total": 9,
+  "api_covered": 4,
+  "api_coverage": 0.4444,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 1,
+  "env_recall": 1.0,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 0,
+   "citations_valid": 0,
+   "citation_validity": null,
+   "path_mentions": 1,
+   "paths_valid": 1,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 820,
+   "headings": 14,
+   "code_blocks": 3,
+   "tables": 5,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

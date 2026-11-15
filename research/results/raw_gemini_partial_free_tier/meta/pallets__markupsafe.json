@@ -1,0 +1,10 @@
+{
+ "repo": "pallets/markupsafe",
+ "commit": "4e111271b1494995708a9e878a10829b5e10c7ba",
+ "files": 47,
+ "gold_apis": 9,
+ "gold_scripts": 0,
+ "gold_env": 1,
+ "analysis_ms_baseline": 2.7922000153921545,
+ "analysis_ms_new": 34.762199997203425
+}

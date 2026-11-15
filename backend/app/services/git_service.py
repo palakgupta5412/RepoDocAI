@@ -14,7 +14,17 @@ from pathlib import Path
 IGNORED_DIRS = {'.git', 'node_modules', 'venv', '.venv', '__pycache__', 'dist', 'build', '.next', '.pytest_cache'}
 ALLOWED_EXTENSIONS = {'.py', '.js', '.jsx', '.ts', '.tsx', '.json', '.md', '.toml', '.txt', '.yaml', '.yml'}
 MAX_FILE_BYTES, MAX_FILES, MAX_EVIDENCE = 128_000, 2000, 4000
-ANALYZER_VERSION = 'structured-v1'
+ANALYZER_VERSION = 'structured-v2'
+NON_API_PARTS = {'test', 'tests', '__tests__', 'docs', 'doc', 'examples', 'example', 'scripts', 'benchmarks', 'fixtures'}
+JS_EXPORT = re.compile(r'export\s+(?:default\s+)?(?:async\s+)?(?:function\*?|class|const|let|var)\s+([A-Za-z_$][\w$]*)|(?:module\.)?exports\.([A-Za-z_$][\w$]*)\s*=')
+JS_ROUTE = re.compile(r"\b(?:app|router|server)\.(get|post|put|patch|delete)\(\s*['\"`]([^'\"`]+)['\"`]")
+
+
+def is_api_path(rel):
+    parts = rel.lower().split('/')
+    name = parts[-1]
+    return not (set(parts[:-1]) & NON_API_PARTS or name.startswith('test_')
+                or name.endswith(('_test.py', '.test.js', '.spec.js', '.test.ts', '.spec.ts')))
 _cache = OrderedDict()
 _cache_lock = threading.Lock()
 
@@ -23,7 +33,8 @@ def clone_repo(repo_url):
     import git
     temp_dir = tempfile.mkdtemp(prefix='repodoc_')
     try:
-        git.Repo.clone_from(repo_url, temp_dir, depth=1, kill_after_timeout=60)
+        # GitPython's kill_after_timeout option is unsupported on Windows.
+        git.Repo.clone_from(repo_url, temp_dir, depth=1)
         return temp_dir
     except Exception as exc:
         shutil.rmtree(temp_dir, ignore_errors=True)
@@ -57,6 +68,7 @@ def cached_analysis(repo_path, repo_url, commit):
 def analyze_repo_structure(repo_path):
     base = Path(repo_path).resolve()
     paths, stack, env_vars, symbols, evidence, warnings = [], set(), set(), [], [], []
+    api_index, routes, file_lines = {}, [], {}
     scanned = 0
 
     def add(path, start, end, kind, text):
@@ -108,6 +120,7 @@ def analyze_repo_structure(repo_path):
                 warnings.append(f'Unreadable file: {rel}')
                 continue
             lines = source.splitlines()
+            file_lines[rel] = len(lines)
             if name == 'package.json':
                 try:
                     package = json.loads(source)
@@ -135,6 +148,18 @@ def analyze_repo_structure(repo_path):
                 except SyntaxError:
                     warnings.append(f'Python parse failed: {rel}')
                     continue
+                if is_api_path(rel):
+                    names = []
+                    for top in tree.body:
+                        if isinstance(top, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and not top.name.startswith('_'):
+                            label = top.name
+                            if isinstance(top, ast.ClassDef):
+                                methods = [m.name for m in top.body if isinstance(m, (ast.FunctionDef, ast.AsyncFunctionDef)) and not m.name.startswith('_')][:6]
+                                if methods:
+                                    label += '(' + ', '.join(methods) + ')'
+                            names.append(label)
+                    if names:
+                        api_index[rel] = names
                 for node in ast.walk(tree):
                     if isinstance(node, (ast.Import, ast.ImportFrom)):
                         text = ast.get_source_segment(source, node) or ''
@@ -148,6 +173,8 @@ def analyze_repo_structure(repo_path):
                         end = min(node.end_lineno, start + 20)
                         decorators = [ast.unparse(d) for d in node.decorator_list]
                         kind = 'api' if any(re.search(r'\.(get|post|put|patch|delete|route)\(', d) for d in decorators) else 'symbol'
+                        if kind == 'api' and is_api_path(rel):
+                            routes.extend(f'{rel}: @{d}' for d in decorators if re.search(r'\.(get|post|put|patch|delete|route)\(', d))
                         add(rel, start, end, kind, '\n'.join(lines[start - 1:end]))
                     if isinstance(node, ast.Call) and ast.unparse(node.func) in {'os.getenv', 'os.environ.get'}:
                         if node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str):
@@ -159,6 +186,11 @@ def analyze_repo_structure(repo_path):
                 for start in range(0, min(len(lines), 240), 30):
                     add(rel, start + 1, min(start + 30, len(lines)), 'source', '\n'.join(lines[start:start + 30]))
                 env_vars.update(re.findall(r'(?:process\.env|import\.meta\.env)\.([A-Z][A-Z0-9_]*)', source))
+                if is_api_path(rel):
+                    exported = sorted({a or b for a, b in JS_EXPORT.findall(source)})
+                    if exported:
+                        api_index[rel] = exported[:40]
+                    routes.extend(f'{rel}: {m.upper()} {r}' for m, r in JS_ROUTE.findall(source))
             elif name.lower() in {'readme.md', 'dockerfile', 'docker-compose.yml', 'compose.yaml'}:
                 add(rel, 1, min(40, len(lines)), 'overview' if name.lower() == 'readme.md' else 'config', '\n'.join(lines[:40]))
         if scanned > MAX_FILES:
@@ -167,12 +199,45 @@ def analyze_repo_structure(repo_path):
         warnings.append(f'Evidence limited to {MAX_EVIDENCE} units.')
     return {'file_tree': paths, 'tech_stack': sorted(stack), 'env_vars': sorted(env_vars),
             'ast_symbols': sorted(symbols), 'evidence': evidence,
+            'api_index': api_index, 'routes': routes[:150], 'file_lines': file_lines,
             'code_snippets': [e['text'] for e in evidence[:5]], 'warnings': warnings,
             'analyzer_version': ANALYZER_VERSION}
 
 
-def select_evidence(analysis, mode='readme', max_bytes=12000):
-    """Mode-aware byte budget (not a claimed token count), with file diversity."""
+def build_index_block(analysis, max_bytes):
+    """Compact inventory of every public symbol/route; names only, so breadth is cheap."""
+    lines = ['Directory layout (top level):']
+    top = {}
+    for path in analysis.get('file_tree', []):
+        head = path.split('/')[0] if '/' in path else '.'
+        top[head] = top.get(head, 0) + 1
+    lines.append(', '.join(f'{k}/ ({v} files)' if k != '.' else f'root ({v} files)' for k, v in sorted(top.items())[:25]))
+    lines.append('Public API inventory (path: symbols):')
+    lines.extend(f'{p}: {", ".join(n)}' for p, n in sorted(analysis.get('api_index', {}).items()))
+    if analysis.get('routes'):
+        lines.append('Routes:')
+        lines.extend(analysis['routes'])
+    block, used = [], 0
+    for line in lines:
+        size = len(line.encode('utf-8')) + 1
+        if used + size > max_bytes:
+            block.append('... (inventory truncated by budget)')
+            break
+        block.append(line)
+        used += size
+    text = '\n'.join(block) + '\n\n'
+    return text, len(text.encode('utf-8'))
+
+
+def select_evidence(analysis, mode='readme', max_bytes=12000, index_share=0.0):
+    """Mode-aware byte budget (not a claimed token count), with file diversity.
+
+    index_share reserves part of the budget for a names-only public API inventory (v2).
+    """
+    index_text, index_used = '', 0
+    if index_share > 0:
+        index_text, index_used = build_index_block(analysis, int(max_bytes * index_share))
+        max_bytes -= index_used
     priorities = {
         'readme': {'overview': 9, 'api': 8, 'command': 8, 'manifest': 7, 'symbol': 5},
         'user_manual': {'command': 10, 'config': 9, 'manifest': 8, 'api': 5, 'overview': 4},
@@ -193,8 +258,8 @@ def select_evidence(analysis, mode='readme', max_bytes=12000):
             used += size
             seen.add(item['path'])
             selected_ids.add(item['id'])
-    return {'context': ''.join(blocks), 'selected': selected, 'context_bytes': used,
-            'available_units': len(ranked), 'selected_units': len(selected)}
+    return {'context': index_text + ''.join(blocks), 'selected': selected, 'context_bytes': used + index_used,
+            'index_bytes': index_used, 'available_units': len(ranked), 'selected_units': len(selected)}
 
 
 def cleanup_repo(repo_path):

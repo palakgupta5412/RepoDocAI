@@ -55,8 +55,19 @@ def generate_docs(payload: RepoRequest):
                                     ast_symbols=analysis['ast_symbols'], generated_content=content,
                                     mode=payload.mode, commit=commit, metrics=metrics,
                                     warnings=analysis['warnings'])
-    except Exception:
+    except Exception as exc:
         logger.exception('generation_failure run_id=%s elapsed_ms=%.3f', run_id, (perf_counter() - started) * 1000)
+        error_text = str(exc)
+        if 'API_KEY_INVALID' in error_text or 'API key not valid' in error_text:
+            raise HTTPException(
+                status_code=503,
+                detail='The Gemini API key is invalid. Set a valid GEMINI_API_KEY in backend/.env and restart the backend.',
+            ) from exc
+        if 'is not set in environment' in error_text:
+            raise HTTPException(
+                status_code=503,
+                detail='LLM API key is missing. Set GEMINI_API_KEY (or GROQ_API_KEYS with LLM_PROVIDER=groq) in backend/.env and restart the backend.',
+            ) from exc
         raise HTTPException(status_code=500, detail=f'Generation failed. Check backend configuration/logs. Run ID: {run_id}')
     finally:
         if temp_dir:

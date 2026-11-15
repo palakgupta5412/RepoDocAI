@@ -1,0 +1,54 @@
+{
+ "repo": "pallets/itsdangerous",
+ "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+ "method": "v1",
+ "mode": "user_manual",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "gemini-2.5-flash",
+ "generation_ms": 18756.827,
+ "selection_ms": 1.137,
+ "input_tokens": 4162,
+ "output_tokens": 3612,
+ "total_tokens": 7774,
+ "context_bytes": 11966,
+ "index_bytes": 0,
+ "selected_units": 55,
+ "available_units": 273,
+ "prompt_version": "grounded-v2",
+ "doc": "This document provides technical documentation for `itsdangerous`, a Python library.\n\n## Introduction\n\n`itsdangerous` is a Python library designed to safely pass data to untrusted environments and retrieve it securely [pyproject.toml:5]. It offers various helpers for this purpose, ensuring data integrity by cryptographically signing tokens to prevent tampering [README.md:8-10].\n\nKey features include:\n*   **Customizable Serialization**: Allows tailoring how data is serialized [README.md:12].\n*   **Data Compression**: Automatically compresses data as needed [README.md:13].\n*   **Timestamping**: Can add and automatically verify timestamps when loading tokens [README.md:13-14].\n\nHere's a simple example demonstrating how to generate and load a token for transmitting user data:\n\n```python\nfrom itsdangerous import URLSafeSerializer\nauth_s = URLSafeSerializer(\"secret key\", \"auth\")\ntoken = auth_s.dumps({\"id\": 5, \"name\": \"itsdangerous\"})\n\nprint(token)\n# eyJpZCI6NSwibmFtZSI6Iml0c2Rhbmdlcm91cyJ9.6YP6T0BaO67XP--9UzTrmurXSmg\n\ndata = auth_s.loads(token)\nprint(data[\"name\"])\n# itsdangerous\n```\n[README.md:20-30]\n\n## Prerequisites\n\nTo use or develop with `itsdangerous`, the following prerequisites must be met:\n\n*   **Python**: Version `3.10` or newer is required [pyproject.toml:14].\n\nNo other system-level prerequisites are established from inspected source.\n\n## Clone\n\nTo obtain the `itsdangerous` source code, clone the repository using Git:\n\n1.  **Working Directory**: Choose your desired parent directory.\n2.  **Command**:\n    ```bash\n    git clone https://github.com/pallets/itsdangerous/\n    ```\n    [pyproject.toml:19]\n    This command creates a new directory named `itsdangerous` containing the repository content.\n\n## Environment Variable Names\n\nNo environment variable names are detected from inspected source that are directly used by `itsdangerous` for configuration or operation.\n\n## Dependency Installation\n\n`itsdangerous` is a Python library. For development and testing, `tox` and `uv` are used to manage dependencies and environments.\n\n1.  **Working Directory**: Navigate to the root of the cloned `itsdangerous` repository.\n    ```bash\n    cd itsdangerous\n    ```\n\n2.  **Create and Activate a Virtual Environment**: It is recommended to use a virtual environment to isolate project dependencies.\n    ```bash\n    python -m venv .venv\n    # On Linux/macOS:\n    source .venv/bin/activate\n    # On Windows:\n    .venv\\Scripts\\activate\n    ```\n\n3.  **Install Development Tools**: Install `tox` and `tox-uv`, which are used to manage development environments and run tasks.\n    ```bash\n    pip install tox tox-uv\n    ```\n    [pyproject.toml:26-27]\n\nOnce `tox` is installed, it will handle the installation of specific dependency groups (e.g., `dev`, `tests`, `docs`) as needed for each task. The `pyproject.toml` defines various dependency groups for different development purposes [pyproject.toml:25-38].\n\n## Startup Commands\n\nAs `itsdangerous` is a library, it does not have a direct \"startup command\" in the sense of a runnable application. Instead, development and testing tasks are executed using `tox`.\n\n1.  **Working Directory**: Ensure you are in the root of the cloned `itsdangerous` repository and your virtual environment is activated.\n\n2.  **Run Tests**:\n    To run tests for a specific Python version (e.g., Python 3.10):\n    ```bash\n    tox -e py3.10\n    ```\n    [pyproject.toml:144, pyproject.toml:153-155]\n    `tox` is configured to run `pytest` for testing [pyproject.toml:153]. Other Python versions like `py3.11`, `py3.12`, `py3.13`, and `pypy311` are also configured for testing [pyproject.toml:144-145].\n\n3.  **Run Style Checks**:\n    To run all pre-commit hooks for code style and formatting:\n    ```bash\n    tox -e style\n    ```\n    [pyproject.toml:161-163]\n\n4.  **Run Typing Checks**:\n    To execute static type checkers (`mypy` and `pyright`):\n    ```bash\n    tox -e typing\n    ```\n    [pyproject.toml:167-171]\n\n5.  **Build Documentation**:\n    To build the project documentation:\n    ```bash\n    tox -e docs\n    ```\n    [pyproject.toml:175-177]\n\n6.  **Continuously Rebuild and Serve Documentation**:\n    To continuously rebuild documentation and start a local server for viewing:\n    ```bash\n    tox -e docs-auto\n    ```\n    [pyproject.toml:181-183]\n\n## Troubleshooting\n\nTroubleshooting information is not established from inspected source.",
+ "scores": {
+  "api_total": 22,
+  "api_covered": 1,
+  "api_coverage": 0.0455,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 0,
+  "env_recall": null,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 16,
+   "citations_valid": 16,
+   "citation_validity": 1.0,
+   "path_mentions": 1,
+   "paths_valid": 1,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 533,
+   "headings": 9,
+   "code_blocks": 10,
+   "tables": 0,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

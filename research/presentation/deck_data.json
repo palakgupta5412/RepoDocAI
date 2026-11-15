@@ -1,0 +1,304 @@
+{
+ "readme": {
+  "repos": [
+   "axios",
+   "polka",
+   "proshop_mern",
+   "markupsafe",
+   "express",
+   "click",
+   "itsdangerous",
+   "microblog"
+  ],
+  "base": {
+   "axios": 3.8,
+   "proshop_mern": 0.8,
+   "express": 26.7,
+   "polka": 28.6,
+   "microblog": 17.6,
+   "click": 7.9,
+   "itsdangerous": 45.5,
+   "markupsafe": 22.2
+  },
+  "v2": {
+   "axios": 17.6,
+   "proshop_mern": 20.5,
+   "express": 66.7,
+   "polka": 42.9,
+   "microblog": 79.7,
+   "click": 52.4,
+   "itsdangerous": 100.0,
+   "markupsafe": 55.6
+  }
+ },
+ "user_manual": {
+  "repos": [
+   "polka",
+   "microblog",
+   "axios",
+   "express",
+   "proshop_mern",
+   "click",
+   "markupsafe",
+   "itsdangerous"
+  ],
+  "base": {
+   "axios": 0.8,
+   "proshop_mern": 0.8,
+   "express": 13.3,
+   "polka": 42.9,
+   "microblog": 14.9,
+   "click": 4.8,
+   "itsdangerous": 27.3,
+   "markupsafe": 22.2
+  },
+  "v2": {
+   "axios": 22.9,
+   "proshop_mern": 30.7,
+   "express": 40.0,
+   "polka": 42.9,
+   "microblog": 21.6,
+   "click": 36.5,
+   "itsdangerous": 95.5,
+   "markupsafe": 77.8
+  }
+ },
+ "judge": {
+  "readme": {
+   "dims": {
+    "clarity": {
+     "v2": [
+      7.25,
+      6.75,
+      7.875
+     ],
+     "baseline": [
+      7.8125,
+      7.25,
+      8.3125
+     ],
+     "delta": [
+      -0.5625,
+      -1.75,
+      0.625
+     ],
+     "n": 8
+    },
+    "readability": {
+     "v2": [
+      6.25,
+      5.75,
+      6.875
+     ],
+     "baseline": [
+      8.3125,
+      7.8125,
+      8.8125
+     ],
+     "delta": [
+      -2.0625,
+      -3.125,
+      -1.0625
+     ],
+     "n": 8
+    },
+    "conciseness": {
+     "v2": [
+      6.5625,
+      5.6875,
+      7.375
+     ],
+     "baseline": [
+      6.375,
+      5.8125,
+      6.9375
+     ],
+     "delta": [
+      0.1875,
+      -1.3125,
+      1.625
+     ],
+     "n": 8
+    },
+    "richness": {
+     "v2": [
+      6.5,
+      5.875,
+      7.1875
+     ],
+     "baseline": [
+      7.9375,
+      7.5625,
+      8.375
+     ],
+     "delta": [
+      -1.4375,
+      -2.5,
+      -0.375
+     ],
+     "n": 8
+    },
+    "structure": {
+     "v2": [
+      7.25,
+      6.75,
+      7.875
+     ],
+     "baseline": [
+      8.375,
+      7.875,
+      8.75
+     ],
+     "delta": [
+      -1.125,
+      -2.125,
+      -0.125
+     ],
+     "n": 8
+    }
+   },
+   "winner_counts_v2_baseline_tie": [
+    0,
+    4,
+    4
+   ]
+  },
+  "user_manual": {
+   "dims": {
+    "clarity": {
+     "v2": [
+      6.5,
+      6.0625,
+      6.9375
+     ],
+     "baseline": [
+      7.75,
+      6.5625,
+      8.6875
+     ],
+     "delta": [
+      -1.25,
+      -2.5,
+      0.375
+     ],
+     "n": 8
+    },
+    "readability": {
+     "v2": [
+      5.8125,
+      5.4375,
+      6.25
+     ],
+     "baseline": [
+      8.625,
+      8.125,
+      9
+     ],
+     "delta": [
+      -2.8125,
+      -3.5625,
+      -1.875
+     ],
+     "n": 8
+    },
+    "conciseness": {
+     "v2": [
+      7.25,
+      6.875,
+      7.625
+     ],
+     "baseline": [
+      6.75,
+      6.0625,
+      7.4375
+     ],
+     "delta": [
+      0.5,
+      -0.5,
+      1.5625
+     ],
+     "n": 8
+    },
+    "richness": {
+     "v2": [
+      5.75,
+      5.375,
+      6.125
+     ],
+     "baseline": [
+      8.375,
+      7.9375,
+      8.6875
+     ],
+     "delta": [
+      -2.625,
+      -3.25,
+      -1.9375
+     ],
+     "n": 8
+    },
+    "structure": {
+     "v2": [
+      6.6875,
+      6.25,
+      7.1875
+     ],
+     "baseline": [
+      8.6875,
+      8.25,
+      9
+     ],
+     "delta": [
+      -2.0,
+      -2.75,
+      -1.0625
+     ],
+     "n": 8
+    }
+   },
+   "winner_counts_v2_baseline_tie": [
+    1,
+    6,
+    1
+   ]
+  }
+ },
+ "sweep": {
+  "2000": {
+   "api_coverage": 0.47195,
+   "path_validity": 1.0,
+   "input_tokens": 811.5,
+   "output_tokens": 2414.75,
+   "latency_s": 26.189625500000002,
+   "cost_usd": 0.006280325,
+   "n": 4
+  },
+  "4000": {
+   "api_coverage": 0.6551,
+   "path_validity": 0.941175,
+   "input_tokens": 1303.5,
+   "output_tokens": 2684.5,
+   "latency_s": 20.896750750000002,
+   "cost_usd": 0.007102300000000001,
+   "n": 4
+  },
+  "8000": {
+   "api_coverage": 0.685175,
+   "path_validity": 0.94445,
+   "input_tokens": 2386.75,
+   "output_tokens": 2798.5,
+   "latency_s": 24.550466999999998,
+   "cost_usd": 0.007712275,
+   "n": 4
+  },
+  "12000": {
+   "api_coverage": 0.667175,
+   "path_validity": 1.0,
+   "input_tokens": 3369,
+   "output_tokens": 2832.25,
+   "latency_s": 18.49192575,
+   "cost_usd": 0.008091325,
+   "n": 4
+  }
+ }
+}

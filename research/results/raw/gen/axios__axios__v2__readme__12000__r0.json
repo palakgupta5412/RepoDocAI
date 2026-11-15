@@ -1,0 +1,55 @@
+{
+ "repo": "axios/axios",
+ "commit": "85ffbafab1a3f4385b6a4118692a6995ce71d9d8",
+ "method": "v2",
+ "mode": "readme",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 7419.691,
+ "selection_ms": 10.215,
+ "input_tokens": 3344,
+ "output_tokens": 2682,
+ "total_tokens": 6026,
+ "context_bytes": 11984,
+ "index_bytes": 2185,
+ "selected_units": 19,
+ "available_units": 1033,
+ "prompt_version": "grounded-v2",
+ "doc": "# Axios \u2013 HTTP client for Node.js & the browser  \n\n**Overview**  \nAxios is a promise\u2011based HTTP client that works in both Node.js and browsers. It provides a clean API for sending HTTP requests, handling responses, and configuring request defaults. The repository\u2019s README highlights the project\u2019s open\u2011source sponsorship model and links to a security\u2011updates page\u3010README.md:1-40\u3011.  \n\n---\n\n## Supported Features  \n\n| Feature | Core implementation (file) | Public API (symbol) |\n|---------|----------------------------|---------------------|\n| **Request dispatching** \u2013 adapters handle the low\u2011level transport (e.g., `fetch` or Node\u2019s `http`) and settle the returned promise. | `lib/adapters/README.md` (example of an adapter)\u3010lib/adapters/README.md:1-36\u3011 | `getAdapter`, `dispatchRequest`, `settle` |\n| **Config merging** \u2013 default and per\u2011request configs are merged recursively. | `lib/core/mergeConfig.js`\u3010lib/core/mergeConfig.js\u3011 | `mergeConfig` |\n| **URL building** \u2013 helpers to combine base URLs, encode query strings, and build full request URLs. | `lib/helpers/buildURL.js`, `lib/helpers/combineURLs.js`\u3010lib/helpers/buildURL.js\u3011 | `buildURL`, `combineURLs`, `encode` |\n| **Request/response transformation** \u2013 data can be transformed before sending or after receiving. | `lib/core/transformData.js`\u3010lib/core/transformData.js\u3011 | `transformData` |\n| **Interceptors** \u2013 request and response interceptors can be registered (logic lives in core modules). | `lib/core/dispatchRequest.js` (uses interceptors)\u3010lib/core/dispatchRequest.js\u3011 | `Axios` (exposes `interceptors`) |\n| **Cancellation** \u2013 requests can be cancelled via a token or `AbortController`. | `lib/cancel/isCancel.js`\u3010lib/cancel/isCancel.js\u3011 | `isCancel`, `CanceledError` |\n| **Error handling** \u2013 rich error objects with status, request, and config details. | `lib/core/AxiosError.js`\u3010lib/core/AxiosError.js\u3011 | `AxiosError`, `isAxiosError` |\n| **Form data support** \u2013 utilities to convert objects to `FormData` or URL\u2011encoded strings. | `lib/helpers/toFormData.js`, `lib/helpers/toURLEncodedForm.js`\u3010lib/helpers/toFormData.js\u3011 | `toFormData`, `formToJSON` |\n| **Header utilities** \u2013 normalisation, sanitisation, and default header handling. | `lib/helpers/sanitizeHeaderValue.js`\u3010lib/helpers/sanitizeHeaderValue.js\u3011 | `AxiosHeaders` |\n| **Proxy handling** \u2013 Node\u2011specific logic to respect `NO_PROXY` and other env vars. | `lib/adapters/http.js` (functions like `__setProxy`)\u3010lib/adapters/http.js\u3011 | (internal) |\n| **Utility helpers** \u2013 binding, progress\u2011event reduction, stream tracking, etc. | Various files under `lib/helpers/`\u3010lib/helpers/README.md:1-7\u3011 | `bind`, `progressEventReducer`, `trackStream` |\n\n> **Note** \u2013 The list above reflects only symbols and modules that are present in the inspected source. No additional, undocumented features are claimed.\n\n---\n\n## Technology Stack  \n\n* **Node.js** \u2013 runtime for server\u2011side execution.  \n* **Express.js** \u2013 used in the repository\u2019s example server (see the `examples/` folder).  \n\nThese are the only stack components explicitly mentioned in the prompt.\n\n---\n\n## Repository Structure  \n\n```\nroot\n\u251c\u2500 .devcontainer/\n\u251c\u2500 .github/\n\u251c\u2500 .husky/\n\u251c\u2500 docs/\n\u251c\u2500 examples/\n\u2502   \u2514\u2500 (example apps \u2013 see examples/README.md)\n\u251c\u2500 lib/\n\u2502   \u251c\u2500 adapters/        \u2190 transport adapters (fetch, http, \u2026)\n\u2502   \u251c\u2500 core/            \u2190 request dispatch, config, error handling\n\u2502   \u251c\u2500 env/             \u2190 environment data (e.g., VERSION)\n\u2502   \u251c\u2500 helpers/         \u2190 generic utilities (URL, headers, form data, etc.)\n\u2502   \u2514\u2500 cancel/          \u2190 cancellation helpers\n\u251c\u2500 sandbox/\n\u251c\u2500 scripts/\n\u251c\u2500 tests/\n\u2502   \u251c\u2500 unit/\n\u2502   \u251c\u2500 browser/\n\u2502   \u2514\u2500 smoke/\n\u2514\u2500 package.json\n```\n\n* **`lib/adapters/`** \u2013 modules that perform the actual network request and settle the promise\u3010lib/adapters/README.md:1-36\u3011.  \n* **`lib/core/`** \u2013 domain\u2011specific logic such as request dispatch, config merging, and error creation\u3010lib/core/README.md:1-8\u3011.  \n* **`lib/helpers/`** \u2013 generic utilities that could be reused outside Axios\u3010lib/helpers/README.md:1-7\u3011.  \n* **`lib/env/`** \u2013 environment\u2011specific data (e.g., version)\u3010lib/env/README.md:1-3\u3011.  \n* **`examples/`** \u2013 runnable demo applications with a quick\u2011start guide\u3010examples/README.md:1-10\u3011.  \n* **`tests/`** \u2013 unit, browser, and smoke test suites (see `tests/README.md` for layout)\u3010tests/README.md:1-40\u3011.\n\n---\n\n## Installation & Quick Start  \n\nThe repository provides a ready\u2011to\u2011run example server.\n\n```bash\n# 1. Clone the repo\ngit clone https://github.com/axios/axios.git\ncd axios\n\n# 2. Install dependencies\nnpm install\n\n# 3. Build the library\nnpm run build\n\n# 4. Run the example application\nnpm run examples\n```\n\nThe example will be available at <http://localhost:3000>\u3010examples/README.md:1-10\u3011.\n\n> **Using Axios as a dependency** \u2013 In a typical project you would add it via `npm install axios`. This command is standard for npm packages but is not explicitly shown in the inspected source, so it is omitted from the factual list.\n\n---\n\n## Public API Inventory  \n\nThe following symbols are exported from the top\u2011level entry point (`index.d.ts`). They constitute the documented public surface of Axios\u3010symbols\u3011:\n\n| Symbol | Description (inferred from name) |\n|--------|-----------------------------------|\n| `Axios` | Main class that creates instances with defaults. |\n| `AxiosError` | Error subclass for request failures. |\n| `AxiosHeaders` | Header collection with case\u2011insensitive handling. |\n| `CanceledError` | Specific error for cancelled requests. |\n| `all` | Helper to run multiple promises (similar to `Promise.all`). |\n| `create` | Factory to create a new Axios instance with custom defaults. |\n| `formToJSON` | Convert `FormData` to a plain JSON object. |\n| `getAdapter` | Retrieve the appropriate adapter for the current environment. |\n| `isAxiosError` | Type guard to check if an error is an `AxiosError`. |\n| `isCancel` | Detect if a value represents a cancelled request. |\n| `mergeConfig` | Deep\u2011merge two Axios configuration objects. |\n| `spread` | Utility to spread an array of arguments into a function call. |\n| `toFormData` | Convert plain objects to `FormData` instances. |\n\nAdditional internal helpers (e.g., `buildURL`, `dispatchRequest`, `settle`, `transformData`) are used by the public API but are not exported directly.\n\n---\n\n## Core Logic Walk\u2011through  \n\n1. **Configuration Merging** \u2013 When a request is made, the user\u2011provided config is merged with the instance defaults via `mergeConfig` (`lib/core/mergeConfig.js`).  \n2. **Adapter Selection** \u2013 `getAdapter` determines which transport (fetch, http, etc.) should handle the request based on the environment.  \n3. **Request Dispatch** \u2013 `dispatchRequest` (`lib/core/dispatchRequest.js`) runs request interceptors, applies request transformers, and forwards the config to the chosen adapter.  \n4. **Adapter Execution** \u2013 An adapter (e.g., the built\u2011in `http` adapter in `lib/adapters/http.js`) performs the low\u2011level network call, respecting proxy settings (`__setProxy`, `__isNodeEnvProxyEnabled`, etc.)\u3010lib/adapters/http.js\u3011.  \n5. **Response Settlement** \u2013 Once the raw response arrives, the adapter builds a response object and calls `settle` (`lib/core/settle.js`) to resolve or reject the promise based on HTTP status.  \n6. **Response Transformation** \u2013 After settlement, response interceptors and transformers (`transformData`) run, producing the final value returned to the caller.  \n7. **Error Handling** \u2013 Errors are wrapped in `AxiosError` objects, enriched with `config`, `request`, and `response` data, and can be identified with `isAxiosError`.  \n\nThese steps together implement the promise\u2011based request/response lifecycle that developers interact with via the `Axios` instance methods (`get`, `post`, `request`, etc.).\n\n---\n\n*All statements above are derived from the inspected source files and the provided public\u2011API inventory. No external or unverified information has been introduced.*",
+ "scores": {
+  "api_total": 131,
+  "api_covered": 23,
+  "api_coverage": 0.1756,
+  "script_total": 28,
+  "script_recall": 0.1786,
+  "env_total": 1,
+  "env_recall": 1.0,
+  "command": {
+   "checked": 2,
+   "valid": 2,
+   "rate": 1.0,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 0,
+   "citations_valid": 0,
+   "citation_validity": null,
+   "path_mentions": 21,
+   "paths_valid": 21,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 1014,
+   "headings": 11,
+   "code_blocks": 2,
+   "tables": 2,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

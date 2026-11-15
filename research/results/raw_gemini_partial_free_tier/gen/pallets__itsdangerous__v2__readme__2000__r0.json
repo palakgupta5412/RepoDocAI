@@ -1,0 +1,54 @@
+{
+ "repo": "pallets/itsdangerous",
+ "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+ "method": "v2",
+ "mode": "readme",
+ "budget": 2000,
+ "rep": 0,
+ "success": true,
+ "model": "gemini-2.5-flash",
+ "generation_ms": 14376.431,
+ "selection_ms": 2.657,
+ "input_tokens": 800,
+ "output_tokens": 2980,
+ "total_tokens": 3780,
+ "context_bytes": 1953,
+ "index_bytes": 562,
+ "selected_units": 2,
+ "available_units": 273,
+ "prompt_version": "grounded-v2",
+ "doc": "![ItsDangerous Logo](https://raw.githubusercontent.com/pallets/itsdangerous/refs/heads/stable/docs/_static/itsdangerous-name.svg)\n\n# ItsDangerous\n\n## Title and Overview\n\nItsDangerous provides various helpers to pass data to untrusted environments and retrieve it safely. Data is cryptographically signed to ensure that a token has not been tampered with [README.md:1-40]. The library allows customization of data serialization, compresses data as needed, and supports adding and automatically verifying timestamps when loading a token [README.md:1-40].\n\n## Supported Features\n\n*   **Cryptographic Signing**: Ensures data integrity by signing tokens to prevent tampering [README.md:1-40].\n*   **Customizable Serialization**: Allows users to define how data is serialized [README.md:1-40].\n*   **Data Compression**: Compresses data as needed [README.md:1-40].\n*   **Timestamp Verification**: Supports adding a timestamp to tokens and automatically verifying it during loading [README.md:1-40].\n*   **URL-Safe Tokens**: Facilitates the generation of URL-safe tokens, as demonstrated by the `URLSafeSerializer` [README.md:1-40].\n\n## Stack\n\nThe project is implemented in Python.\n\n## Structure\n\nThe repository has the following top-level directory structure:\n\n*   `root`: Contains 9 files.\n*   `.devcontainer/`: Contains 2 files, likely for development environment setup.\n*   `.github/`: Contains 8 files, typically for GitHub Actions workflows or repository settings.\n*   `docs/`: Contains 16 files, likely for project documentation.\n*   `src/`: Contains 9 files, holding the core source code of the library.\n*   `tests/`: Contains 6 files, for unit and integration tests.\n\n## Installation and Quick Start\n\n### Installation\n\nNot established from inspected source.\n\n### Quick Start\n\nThe following example demonstrates how to generate and load a token for transmitting user data using `URLSafeSerializer` [README.md:1-40]:\n\n```python\nfrom itsdangerous import URLSafeSerializer\nauth_s = URLSafeSerializer(\"secret key\", \"auth\")\ntoken = auth_s.dumps({\"id\": 5, \"name\": \"itsdangerous\"})\n\nprint(token)\n# eyJpZCI6NSwibmFtZSI6Iml0c2Rhbmdlcm91cyJ9.6YP6T0BaO67XP--9UzTrmurXSmg\n\ndata = auth_s.loads(token)\nprint(data[\"name\"])\n# itsdangerous\n```\n\n## Public APIs and Core Logic\n\nItsDangerous provides a set of public APIs for encoding, serialization, and error handling.\n\n**Important Public APIs:**\n\n*   **`URLSafeSerializer`**: A key class used for creating URL-safe signed tokens, as shown in the quick start example [README.md:1-40].\n*   **`Serializer`**: A base class for handling secret keys, payload serialization, and signing [path: symbols]. It includes methods like `load_payload`, `dump_payload`, `make_signer`, and `iter_unsigners` [path: symbols].\n*   **`dumps`**: A method available on serializer instances (e.g., `URLSafeSerializer`) to serialize and sign data into a token [README.md:1-40].\n*   **`loads`**: A method available on serializer instances to deserialize and verify a token, returning the original data [README.md:1-40]. An example implementation of `loads` is found in `src/itsdangerous/_json.py` [src/itsdangerous/_json.py:10-12].\n*   **Encoding Helpers (`src/itsdangerous/encoding.py`)**:\n    *   `want_bytes`: Ensures data is in bytes format [path: symbols].\n    *   `base64_encode`, `base64_decode`: Functions for Base64 encoding and decoding [path: symbols].\n    *   `int_to_bytes`, `bytes_to_int`: Utilities for converting between integers and bytes [path: symbols].\n*   **Exception Classes (`src/itsdangerous/exc.py`)**:\n    *   `BadData`: Base exception for invalid data [path: symbols].\n    *   `BadSignature`: Raised when a token's signature is invalid [path: symbols].\n    *   `BadTimeSignature`: Raised for time-based signature issues [path: symbols].\n    *   `SignatureExpired`: Raised when a time-based signature has expired [path: symbols].\n    *   `BadHeader`, `BadPayload`: Specific exceptions for issues with token headers or payload [path: symbols].\n\n**Core Logic:**\n\nThe core logic revolves around the `Serializer` and its derivatives (like `URLSafeSerializer`). These classes manage a `secret_key` to cryptographically sign data, ensuring that the data has not been tampered with. They provide methods to `dumps` (serialize and sign) and `loads` (verify and deserialize) data. The process can involve data compression and timestamp verification to enhance security and control token validity periods [README.md:1-40].\n\n**Environment Variables:**\n\nNo environment variable names were detected from the inspected source.\n\n**Analysis Limitations:**\n\nNo analyzer warnings were detected during the analysis.",
+ "scores": {
+  "api_total": 22,
+  "api_covered": 13,
+  "api_coverage": 0.5909,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 0,
+  "env_recall": null,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 13,
+   "citations_valid": 13,
+   "citation_validity": 1.0,
+   "path_mentions": 8,
+   "paths_valid": 8,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 560,
+   "headings": 11,
+   "code_blocks": 1,
+   "tables": 0,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

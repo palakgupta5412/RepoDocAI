@@ -1,0 +1,55 @@
+{
+ "repo": "axios/axios",
+ "commit": "85ffbafab1a3f4385b6a4118692a6995ce71d9d8",
+ "method": "v2",
+ "mode": "user_manual",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 4838.651,
+ "selection_ms": 5.337,
+ "input_tokens": 3349,
+ "output_tokens": 1975,
+ "total_tokens": 5324,
+ "context_bytes": 11984,
+ "index_bytes": 2185,
+ "selected_units": 19,
+ "available_units": 1033,
+ "prompt_version": "grounded-v2",
+ "doc": "# Axios \u2013 Quick\u2011Start User Manual  \n\n*This guide is based solely on the inspected source files. All commands are shown relative to the repository root unless otherwise noted.*\n\n---  \n\n## Introduction  \n\nAxios is a promise\u2011based HTTP client for Node.js and the browser. Its public API is defined in `index.d.ts` and includes the core classes, helper functions and adapters that power request dispatching, transformation and error handling.  \n\n**Key public symbols** (exact names)  \n\n| Category | Symbols |\n|----------|---------|\n| Core objects | `Axios`, `AxiosError`, `AxiosHeaders`, `CanceledError` |\n| Factory / helpers | `all`, `create`, `formToJSON`, `getAdapter`, `isAxiosError`, `isCancel`, `mergeConfig`, `spread`, `toFormData` |\n| Core utilities | `dispatchRequest`, `settle`, `transformData`, `buildFullPath`, `createMultipartBody`, `setFormDataHeaders`, `assertValidRequestUrl`, `assertParamsAcyclic` |\n| Adapters | `getFetch`, `isFetchAdapter`, `__getDirectAgent`, `__isNodeEnvProxyEnabled`, `__isNodeNativeEnvProxySupported`, `__isSameOriginRedirect`, `__setProxy` |\n| Helpers | `buildURL`, `combineURLs`, `encode`, `isAbsoluteURL`, `shouldBypassProxy`, `sanitizeHeaderValue`, `trackStream`, \u2026 |\n\nThese symbols are exported from the library and can be imported directly, e.g.:\n\n```js\nimport axios, { AxiosError, isCancel } from 'axios';\n```\n\n*(All symbols listed above are taken from the public API inventory\u202f[symbols].)*  \n\n---  \n\n## Prerequisites  \n\n| Requirement | Reason / Source |\n|-------------|-----------------|\n| **Node.js** (runtime) | The repository is a Node.js project (see `package.json` scripts) \u2013\u202fNode.js is required to run the commands. |\n| **npm** (or a compatible package manager) | All dependency installation and script execution use `npm`. |\n| **Git** (for cloning) | Required to obtain the source code. |\n\n*The exact minimum Node.js version is not stated in the inspected files.*  \n*If you need a specific version, consult the official Axios documentation.*  \n\n---  \n\n## Clone the Repository  \n\n```bash\n# 1. Clone the official repository\ngit clone https://github.com/axios/axios.git\n\n# 2. Change into the project directory\ncd axios\n```\n\nThese steps are documented in the examples README\u202f[examples/README.md:1-10].\n\n---  \n\n## Environment Variable Names  \n\nThe following environment variables are referenced by the codebase (values are **not** prescribed here):\n\n| Variable | Purpose (general) |\n|----------|-------------------|\n| `NO_PROXY` | Controls hosts that should bypass proxy handling. |\n| `PATH` | Standard system path used by Node.js processes. |\n| `SSR` | Indicates server\u2011side rendering mode for certain adapters. |\n\n*Only the variable **names** are listed; no default values are defined in the source.*  \n\n---  \n\n## Dependency Installation  \n\nFrom the repository root:\n\n```bash\nnpm install\n```\n\nThis installs all runtime and development dependencies declared in `package.json`.  \n\n---  \n\n## Startup / Build Commands  \n\n| Command | Description | Working directory |\n|---------|-------------|--------------------|\n| `npm run build` | Compiles the TypeScript source (if any) and prepares the library for consumption. | Repository root |\n| `npm run examples` | Starts the bundled example application (see `examples/README.md`). | Repository root |\n| `npm run docs:dev` | Launches the documentation site with VitePress in development mode. | Repository root (`docs` scripts) |\n\n**Sources**\n\n* `npm run build` \u2013 referenced in the examples README\u202f[examples/README.md:1-10].  \n* `npm run examples` \u2013 same source\u202f[examples/README.md:1-10].  \n* `npm run docs:dev` \u2013 defined in `docs/package.json`\u202f[docs/package.json:9-9].\n\n---  \n\n## Troubleshooting  \n\nBelow are common issues you may encounter when working with the Axios source tree, together with guidance based on the inspected code.\n\n| Symptom | Likely Cause | Suggested Fix |\n|---------|--------------|---------------|\n| **Command not found (`npm run docs:dev` or `npm run examples`)** | Scripts missing from `package.json` (e.g., custom forks). | Verify you are in the repository root and that `package.json` contains the expected script entries. |\n| **Network requests fail behind a corporate proxy** | Proxy handling is performed by adapters (`__setProxy`, `shouldBypassProxy`). | Ensure the `NO_PROXY` and `PATH` environment variables are set correctly for your environment. |\n| **`AxiosError` lacks expected properties** | Errors are constructed using internal constants (`CAUSED_BY_SEPARATOR`, `REDACTED`). | Check that you are using the latest source version; the error\u2011formatting logic lives in `lib/core/AxiosError.js`. |\n| **Build fails with TypeScript errors** | The repository contains a large number of source files; some may rely on generated types (`VERSION` from `lib/env/data.js`). | Run `npm install` again to ensure all generated files are present, then re\u2011run `npm run build`. |\n| **Tests cannot be found or run** | Test scripts are defined per sub\u2011package (e.g., `tests/module/cjs/package.json`). | Use the appropriate npm script, e.g., `npm run test:module:cjs` (see `tests/module/cjs/package.json`). |\n\nIf you encounter a problem not listed here, consult the repository\u2019s issue tracker or the official Axios documentation.  \n\n---  \n\n### Where to Find More Information  \n\n* **Source code** \u2013 Browse the `lib/` directory for adapters, core logic, helpers, and environment utilities.  \n* **Documentation site** \u2013 Run `npm run docs:dev` and open `http://localhost:5173` (default VitePress port).  \n* **Examples** \u2013 After `npm run examples`, open `http://localhost:3000` as described in the examples README\u202f[examples/README.md:1-10].  \n\n---  \n\n*All information in this manual is derived from the inspected repository files and the explicit environment variable list provided. No assumptions beyond the available evidence have been made.*",
+ "scores": {
+  "api_total": 131,
+  "api_covered": 30,
+  "api_coverage": 0.229,
+  "script_total": 28,
+  "script_recall": 0.2143,
+  "env_total": 1,
+  "env_recall": 1.0,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 5,
+   "citations_valid": 5,
+   "citation_validity": 1.0,
+   "path_mentions": 8,
+   "paths_valid": 8,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 793,
+   "headings": 11,
+   "code_blocks": 3,
+   "tables": 5,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

@@ -63,7 +63,7 @@ class EvidenceTests(unittest.TestCase):
     def test_provider_usage_exposed_without_estimation(self):
         result = analyze_repo_structure(self.root)
         fake = SimpleNamespace(content='Documentation', usage_metadata={'input_tokens': 100, 'output_tokens': 20, 'total_tokens': 120})
-        with patch.dict('os.environ', {'GEMINI_API_KEY': 'test'}), patch('app.services.ai_service.ChatGoogleGenerativeAI') as model:
+        with patch.dict('os.environ', {'GEMINI_API_KEY': 'test'}), patch('app.services.llm._build') as model:
             model.return_value.invoke.return_value = fake
             text, metrics = generate_docs_with_metrics('fixture', result, 'readme')
         self.assertEqual(text, 'Documentation')
@@ -90,6 +90,32 @@ class EvidenceTests(unittest.TestCase):
             self.assertTrue((self.root / item['path']).is_file())
             self.assertGreaterEqual(item['start_line'], 1)
             self.assertGreaterEqual(item['end_line'], item['start_line'])
+
+    def test_api_inventory_lists_public_symbols_and_routes_within_budget(self):
+        (self.root / 'lib.py').write_text('def public_fn():\n    pass\n\ndef _private():\n    pass\n\nclass Widget:\n    def run(self):\n        pass\n')
+        (self.root / 'tests').mkdir()
+        (self.root / 'tests' / 'test_lib.py').write_text('def test_only():\n    pass\n')
+        result = analyze_repo_structure(self.root)
+        self.assertIn('public_fn', result['api_index']['lib.py'])
+        self.assertIn('Widget(run)', result['api_index']['lib.py'])
+        self.assertNotIn('_private', ' '.join(result['api_index']['lib.py']))
+        self.assertNotIn('tests/test_lib.py', result['api_index'])
+        selection = select_evidence(result, 'readme', 3000, index_share=0.3)
+        self.assertIn('Public API inventory', selection['context'])
+        self.assertIn('public_fn', selection['context'])
+        self.assertLessEqual(selection['context_bytes'], 3000)
+        self.assertEqual(selection['context_bytes'], len(selection['context'].encode()))
+
+    def test_grounding_flags_fabricated_paths_and_bad_citations(self):
+        from app.services.grounding import check_grounding
+        doc = 'Run `service.py` and see `src/ghost.py`. Defined in [service.py:1-3] and [service.py:900-901] and [nope.py:1-2].'
+        report = check_grounding(doc, ['service.py', 'package.json'], {'service.py': 405})
+        self.assertEqual(report['path_mentions'], 2)
+        self.assertEqual(report['paths_valid'], 1)
+        self.assertIn('src/ghost.py', report['unverified_paths'])
+        self.assertEqual((report['citations_total'], report['citations_valid']), (3, 1))
+        empty = check_grounding('No paths here.', ['a.py'])
+        self.assertIsNone(empty['path_validity'])  # undefined, never a perfect score
 
 
 if __name__ == '__main__':

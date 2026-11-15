@@ -1,0 +1,55 @@
+{
+ "repo": "bradtraversy/proshop_mern",
+ "commit": "1d20b5b09e796e2f00779306c390360e9e573276",
+ "method": "v2",
+ "mode": "readme",
+ "budget": 4000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 5159.548,
+ "selection_ms": 3.017,
+ "input_tokens": 1276,
+ "output_tokens": 2208,
+ "total_tokens": 3484,
+ "context_bytes": 3951,
+ "index_bytes": 835,
+ "selected_units": 6,
+ "available_units": 210,
+ "prompt_version": "grounded-v2",
+ "doc": "# ProShop eCommerce Platform  \n\n**Overview**  \nProShop is a full\u2011stack eCommerce application built with the MERN stack (MongoDB, Express.js, React, Node.js) and Redux for state management. The repository contains a backend API (Node/Express) and a React frontend. The project is marked as deprecated in favor of a newer version.  \n\n> \u201ceCommerce platform built with the MERN stack & Redux.\u201d \u2013\u202f[README.md:1\u201140]  \n\n---\n\n## Supported Features  \n\n- Shopping cart with add/remove items  \n- Product reviews and ratings  \n- Top\u2011products carousel & product pagination  \n- Search functionality for products  \n- User profile page showing order history  \n- Admin interfaces for product, user, and order management  \n- Order delivery status updates  \n- Checkout flow (shipping address, payment method)  \n- PayPal / credit\u2011card payment integration  \n- Database seeder for initial products and users  \n\n*(All listed in the original README \u2013\u202f[README.md:1\u201140])*  \n\n---\n\n## Technology Stack  \n\n| Layer | Technology |\n|-------|------------|\n| **Backend** | Node.js (\u2265\u202fv14.6), Express.js |\n| **Database** | MongoDB (via Mongoose) |\n| **Frontend** | React (create\u2011react\u2011app) with Redux |\n| **State Management** | Redux (action creators listed below) |\n| **Payments** | PayPal integration (client ID via `PAYPAL_CLIENT_ID`) |\n\n---\n\n## Repository Structure  \n\n```\nroot/                (5 files)\n\u2502   README.md\n\u2502   package.json\n\u2502   ... (other root files)\n\nbackend/             (18 files)\n\u2502   config/\n\u2502   controllers/\n\u2502   middleware/\n\u2502   models/\n\u2502   routes/\n\u2502   server.js\n\u2502   ...\n\nfrontend/            (61 files)\n\u2502   src/\n\u2502       actions/\n\u2502       components/\n\u2502       screens/\n\u2502       store/\n\u2502       ...\n\nuploads/             (2 files)\n\u2502   screenshots, etc.\n```\n\n*Directory layout is described in the repository evidence.*  \n\n---\n\n## Installation & Quick Start  \n\n### Prerequisites  \n\n- **Node.js**\u202f\u2265\u202f14.6 (ES Modules are used; files must be imported with the `.js` extension).  \n- **MongoDB** instance (connection string supplied via `MONGO_URI`).  \n\n### Environment Variables  \n\n| Variable | Purpose |\n|----------|---------|\n| `JWT_SECRET` | Secret for signing JSON Web Tokens |\n| `MONGO_URI` | MongoDB connection string |\n| `NODE_ENV` | Runtime environment (`development` / `production`) |\n| `PAYPAL_CLIENT_ID` | PayPal client identifier for payments |\n| `PORT` | Port on which the backend server listens |\n| `PUBLIC_URL` | Base URL for the frontend assets |\n\n*(These names are defined by the project documentation.)*  \n\n### Backend Setup  \n\n1. Install dependencies in the root (which includes the backend):  \n\n   ```bash\n   npm install\n   ```  \n\n2. Ensure the required environment variables are defined (e.g., in a `.env` file).  \n\n3. Connect to MongoDB \u2013 the `connectDB` helper logs the connection status:  \n\n   ```js\n   // backend/config/db.js\n   import mongoose from 'mongoose'\n\n   const connectDB = async () => {\n     try {\n       const conn = await mongoose.connect(process.env.MONGO_URI, {\n         useUnifiedTopology: true,\n         useNewUrlParser: true,\n         useCreateIndex: true,\n       })\n       console.log(`MongoDB Connected: ${conn.connection.host}`.cyan.underline)\n     } catch (error) {\n       console.error(`Error: ${error.message}`.red.underline.bold)\n       process.exit(1)\n     }\n   }\n\n   export default connectDB\n   ```  \n   *(source: [backend/config/db.js:1\u201118])*  \n\n4. Start the backend server (defined in `package.json`):  \n\n   ```bash\n   npm run start          # runs: node backend/server\n   ```  \n   *(script source: [package.json:8\u20118])*  \n\n### Frontend Setup  \n\n1. From the project root, install the frontend dependencies:  \n\n   ```bash\n   cd frontend\n   npm install\n   ```  \n\n2. Start the React development server:  \n\n   ```bash\n   npm start               # runs: react-scripts start\n   ```  \n   *(script source: [frontend/package.json:25\u201125])*  \n\nThe frontend will be served (by default) on `http://localhost:3000` and will proxy API requests to the backend.\n\n---\n\n## Public APIs (Frontend Action Creators)  \n\nThe Redux action layer exposes the following public symbols (exact names as defined in the source):  \n\n- **Cart actions** \u2013 `addToCart`, `removeFromCart`, `savePaymentMethod`, `saveShippingAddress`  \n- **Order actions** \u2013 `createOrder`, `deliverOrder`, `getOrderDetails`, `listMyOrders`, `listOrders`, `payOrder`  \n- **Product actions** \u2013 `createProduct`, `createProductReview`, `deleteProduct`, `listProductDetails`, `listProducts`, `listTopProducts`, `updateProduct`  \n- **User actions** \u2013 `deleteUser`, `getUserDetails`, `listUsers`, `login`, `logout`, `register`, `updateUser`, `updateUserProfile`  \n\n*(These names are listed in the public API inventory \u2013\u202fsee the \u201cPublic API inventory\u201d section of the evidence.)*  \n\n### Core Backend Logic  \n\n- **Order creation** \u2013 Handles POST `/api/orders` (private route). Validates the request body, creates an `Order` document, and saves it to MongoDB:  \n\n  ```js\n  // backend/controllers/orderController.js (excerpt)\n  const addOrderItems = asyncHandler(async (req, res) => {\n    const {\n      orderItems,\n      shippingAddress,\n      paymentMethod,\n      itemsPrice,\n      taxPrice,\n      shippingPrice,\n      totalPrice,\n    } = req.body\n\n    if (orderItems && orderItems.length === 0) {\n      res.status(400)\n      throw new Error('No order items')\n      return\n    } else {\n      const order = new Order({\n        orderItems,\n        user: req.user._id,\n        shippingAddress,\n        paymentMethod,\n        itemsPrice,\n        taxPrice,\n        shippingPrice,\n        // \u2026\n      })\n      // \u2026\n    }\n  })\n  ```  \n  *(source: [backend/controllers/orderController.js:1\u201130])*  \n\n- **Authentication & Authorization middleware** \u2013  \n\n  ```js\n  // backend/middleware/authMiddleware.js (excerpt)\n  const admin = (req, res, next) => {\n    if (req.user && req.user.isAdmin) {\n      next()\n    } else {\n      res.status(401)\n      throw new Error('Not authorized as an admin')\n    }\n  }\n\n  export { protect, admin }\n  ```  \n  *(source: [backend/middleware/authMiddleware.js:31\u201142])*  \n\nThese middleware functions protect routes (e.g., order routes) and enforce admin\u2011only access where required.\n\n---\n\n## Additional Notes  \n\n- The project uses **ECMAScript Modules**; all internal imports must include the `.js` extension, otherwise Node will raise a \u201cmodule not found\u201d error.  \n- The repository is **deprecated**; a newer version (`proshop-v2`) is recommended for new development.  \n\n---  \n\n*All information above is derived directly from the inspected source files and the provided repository evidence.*",
+ "scores": {
+  "api_total": 127,
+  "api_covered": 25,
+  "api_coverage": 0.1969,
+  "script_total": 10,
+  "script_recall": 0.3,
+  "env_total": 6,
+  "env_recall": 1.0,
+  "command": {
+   "checked": 2,
+   "valid": 2,
+   "rate": 1.0,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 0,
+   "citations_valid": 0,
+   "citation_validity": null,
+   "path_mentions": 1,
+   "paths_valid": 1,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 809,
+   "headings": 12,
+   "code_blocks": 8,
+   "tables": 2,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

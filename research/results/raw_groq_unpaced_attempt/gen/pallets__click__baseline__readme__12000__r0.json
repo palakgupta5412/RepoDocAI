@@ -1,0 +1,54 @@
+{
+ "repo": "pallets/click",
+ "commit": "e38188e9e205005d5af5f9e59df51904c984586a",
+ "method": "baseline",
+ "mode": "readme",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 5892.790200014133,
+ "input_tokens": 1072,
+ "output_tokens": 2426,
+ "total_tokens": 3498,
+ "reasoning_tokens": 107,
+ "context_bytes": 3308,
+ "prompt_version": "baseline-original",
+ "doc": "# \ud83d\ude80 Click \u2013 Python\u2019s \u201cCommand Line Interface Creation Kit\u201d\n\n[![PyPI](https://img.shields.io/pypi/v/click.svg?color=blue&label=PyPI)](https://pypi.org/project/click/)\n[![Python Versions](https://img.shields.io/pypi/pyversions/click.svg?color=orange)](https://pypi.org/project/click/)\n[![Docs](https://readthedocs.org/projects/click/badge/?version=latest)](https://click.palletsprojects.com/)\n[![Tests](https://github.com/pallets/click/actions/workflows/tests.yaml/badge.svg)](https://github.com/pallets/click/actions/workflows/tests.yaml)\n[![Coverage](https://codecov.io/gh/pallets/click/branch/main/graph/badge.svg)](https://codecov.io/gh/pallets/click)\n[![License](https://img.shields.io/github/license/pallets/click.svg?color=green)](https://github.com/pallets/click/blob/main/LICENSE.txt)\n[![Discord](https://img.shields.io/discord/1028607843290521600?label=Discord&logo=discord)](https://discord.gg/pallets)\n\n> **Click** is a Python package for creating beautiful command\u2011line interfaces (CLIs) in a composable way with as little code as necessary.  \n> It\u2019s the *Command Line Interface Creation Kit* \u2013 highly configurable, yet sensible out of the box.\n\n---\n\n## \ud83c\udf1f Key Features\n\n| Feature | Description |\n|:---|:---|\n| **Arbitrary nesting** | Build complex hierarchies of commands and groups without boilerplate. |\n| **Automatic help** | `--help` pages are generated from docstrings, options, and arguments. |\n| **Lazy loading** | Sub\u2011commands can be imported only when needed, speeding up start\u2011up. |\n| **Rich option handling** | Types, prompts, defaults, callbacks, and validation built\u2011in. |\n| **Shell completion** | Bash, Zsh, Fish, and PowerShell completions generated automatically. |\n| **Unicode support** | Full Unicode handling on Windows, macOS, and Linux. |\n| **Testing utilities** | `CliRunner` makes unit\u2011testing your CLI a breeze. |\n| **Extensible** | Write custom parameter types, decorators, and even whole extensions. |\n\n---\n\n## \ud83d\udee0\ufe0f Built With\n\n| Technology | Badge |\n|------------|-------|\n| **Python** | ![Python](https://img.shields.io/badge/python-3.8%2B%20%7C%203.9%2B%20%7C%203.10%2B%20%7C%203.11%2B-blue) |\n| **Flask** (used in docs & examples) | ![Flask](https://img.shields.io/badge/Flask-2.x-green) |\n| **Pytest** (test suite) | ![Pytest](https://img.shields.io/badge/pytest-7.x-yellow) |\n| **Sphinx** (documentation) | ![Sphinx](https://img.shields.io/badge/Sphinx-7.x-brightgreen) |\n| **GitHub Actions** (CI) | ![GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-lightgrey) |\n\n---\n\n## \ud83d\udcc1 Project Structure\n\n```\n.\n\u251c\u2500\u2500 .editorconfig                # Editor settings\n\u251c\u2500\u2500 .gitignore                   # Ignored files\n\u251c\u2500\u2500 .pre-commit-config.yaml      # Pre\u2011commit hooks\n\u251c\u2500\u2500 .readthedocs.yaml            # Read\u2011the\u2011Docs config\n\u251c\u2500\u2500 CHANGES.md                   # Human\u2011readable changelog\n\u251c\u2500\u2500 LICENSE.txt                  # MIT License\n\u251c\u2500\u2500 pyproject.toml               # Build system & dependencies\n\u251c\u2500\u2500 README.md                    # <\u2011\u2011 You are here\n\u251c\u2500\u2500 uv.lock                      # uv lockfile (dependency pinning)\n\u251c\u2500\u2500 .devcontainer/\n\u2502   \u251c\u2500\u2500 devcontainer.json        # VS Code dev\u2011container definition\n\u2502   \u2514\u2500\u2500 on-create-command.sh     # Bootstrap script\n\u251c\u2500\u2500 .github/\n\u2502   \u251c\u2500\u2500 pull_request_template.md\n\u2502   \u251c\u2500\u2500 ISSUE_TEMPLATE/\n\u2502   \u2502   \u251c\u2500\u2500 bug-report.md\n\u2502   \u2502   \u251c\u2500\u2500 config.yml\n\u2502   \u2502   \u2514\u2500\u2500 feature-request.md\n\u2502   \u2514\u2500\u2500 workflows/\n\u2502       \u251c\u2500\u2500 lock.yaml\n\u2502       \u251c\u2500\u2500 nightly.yaml\n\u2502       \u251c\u2500\u2500 pre-commit.yaml\n\u2502       \u251c\u2500\u2500 publish.yaml\n\u2502       \u251c\u2500\u2500 tests.yaml\n\u2502       \u2514\u2500\u2500 zizmor.yaml\n\u251c\u2500\u2500 docs/\n\u2502   \u251c\u2500\u2500 *.md                     # Full documentation (quickstart, API, design, etc.)\n\u2502   \u2514\u2500\u2500 conf.py                  # Sphinx configuration\n\u2514\u2500\u2500 src/\n    \u2514\u2500\u2500 click/                   # Core library (not shown in the tree but present in repo)\n```\n\n*All documentation lives under `docs/` and is built with **Sphinx**. The source code itself resides in `src/click/` (standard layout omitted from the tree for brevity).*\n\n---\n\n## \u2699\ufe0f Installation & Quick Start\n\n### Prerequisites\n\n- **Python\u202f3.8+** (tested on 3.8\u20113.11)\n- **virtualenv** (recommended) \u2013 see the *Environment Variables* section below.\n\n### Using `pip`\n\n```bash\n# Create an isolated environment (highly recommended)\npython -m venv .venv\nsource .venv/bin/activate   # Windows: .venv\\Scripts\\activate\n\n# Install Click\npip install click\n```\n\n### From source (editable)\n\n```bash\ngit clone https://github.com/pallets/click.git\ncd click\n\n# Install the package in editable mode with dev dependencies\npip install -e .[dev]\n```\n\n### Your first Click program\n\n```python\n# hello.py\nimport click\n\n@click.command()\n@click.option('--count', default=1, help='Number of greetings.')\n@click.option('--name', prompt='Your name', help='The person to greet.')\ndef hello(count, name):\n    \"\"\"Simple program that greets NAME for a total of COUNT times.\"\"\"\n    for _ in range(count):\n        click.echo(f\"Hello {name}!\")\n\nif __name__ == '__main__':\n    hello()\n```\n\nRun it:\n\n```bash\npython hello.py --count 3\n# Output:\n# Hello John!\n# Hello John!\n# Hello John!\n```\n\nFor a full walkthrough, see the **[Quickstart guide](docs/quickstart.md)**.\n\n---\n\n## \ud83d\udd0c Core API Overview\n\nClick\u2019s public API is intentionally small but powerful. Below is a high\u2011level map of the most\u2011used symbols (full reference in `docs/api.md`).\n\n| Module | Primary objects | Typical use |\n|--------|----------------|-------------|\n| `click` | `@command`, `@group`, `@option`, `@argument`, `@argument`, `echo`, `prompt` | Decorators to declare commands and options. |\n| `click.core` | `Command`, `Group`, `Context` | Low\u2011level building blocks for advanced extensions. |\n| `click.testing` | `CliRunner` | Unit\u2011test your CLI programs. |\n| `click.types` | `IntRange`, `Choice`, `File`, `Path` | Built\u2011in parameter types. |\n| `click.shell_completion` | `add_completion_class`, `get_completion_script` | Generate shell completion scripts. |\n| `click.exceptions` | `ClickException`, `UsageError`, `BadParameter` | Structured error handling. |\n\n> **Tip:** Most apps only need the decorators from the top\u2011level `click` module. Dive into `click.core` only when you need custom behaviour.\n\n---\n\n## \ud83d\udee1\ufe0f Environment Variables (Virtualenv Heading)\n\n| Variable | Description | Default |\n|----------|-------------|---------|\n| `VIRTUAL_ENV` | Path to the active virtual environment (set automatically by `venv`). | \u2013 |\n| `CLICK_DISABLE_COLORS` | Disable ANSI colour output (useful for CI). | `0` |\n| `CLICK_COMPLETION` | Enable/disable shell completion generation (`source`, `install`, `none`). | `source` |\n| `PYTHONPATH` | Additional import paths \u2013 useful when developing locally. | \u2013 |\n\n> **Note:** When working inside the provided `.devcontainer/`, the `on-create-command.sh` script automatically creates and activates a virtual environment and sets the above variables where appropriate.\n\n---\n\n## \ud83d\udcd6 Documentation\n\n- **Full docs:** https://click.palletsprojects.com/\n- **API reference:** https://click.palletsprojects.com/en/stable/api/\n- **Tutorials & examples:** `docs/quickstart.md`, `docs/advanced.md`, `docs/standalone-apps-briefcase.md`\n- **Design opinions:** `docs/design-opinions.md`\n\nAll docs are written in **reStructuredText** and built with **Sphinx**. To preview locally:\n\n```bash\npip install -e .[docs]\ncd docs\nmake html   # open _build/html/index.html in a browser\n```\n\n---\n\n## \ud83e\udd1d Contributing\n\nWe love contributions! Please read our **[Contributing guide](docs/contributing.md)** before submitting a pull request.\n\n### Quick contribution checklist\n\n1. **Fork** the repository and clone your fork.\n2. Create a **virtualenv** and install dev dependencies:\n\n   ```bash\n   python -m venv .venv\n   source .venv/bin/activate\n   pip install -e .[dev]\n   ```\n\n3. Run the test suite to ensure everything passes:\n\n   ```bash\n   pytest -q\n   ```\n\n4. Make your changes, add tests, and ensure `flake8`/`black` pass (`pre-commit run --all-files`).\n5. Open a **Pull Request** \u2013 GitHub Actions will run CI automatically.\n\n### Code of Conduct\n\nWe follow the **Contributor Covenant**. By participating, you agree to abide by its terms.\n\n---\n\n## \ud83d\udce6 Release & Versioning\n\n- **Semantic Versioning** \u2013 MAJOR.MINOR.PATCH.\n- Changelog is maintained in **`CHANGES.md`** and automatically rendered on the releases page.\n- Release artifacts are published to **PyPI** via the `publish.yaml` workflow.\n\n---\n\n## \ud83d\udcdc License\n\nClick is released under the **MIT License** \u2013 see the `LICENSE.txt` file for details.\n\n---\n\n## \ud83d\ude4f Acknowledgements\n\n- **Pallets** team for maintaining the project.\n- All **contributors** (see `git shortlog -sne` for a full list).\n- The open\u2011source community for feedback, bug reports, and feature requests.\n\n---\n\n*Happy coding! \ud83c\udf89*",
+ "scores": {
+  "api_total": 126,
+  "api_covered": 19,
+  "api_coverage": 0.1508,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 6,
+  "env_recall": 0.0,
+  "command": {
+   "checked": 1,
+   "valid": 0,
+   "rate": 0.0,
+   "invalid": [
+    "python hello.py --count 3"
+   ]
+  },
+  "grounding": {
+   "citations_total": 0,
+   "citations_valid": 0,
+   "citation_validity": null,
+   "path_mentions": 12,
+   "paths_valid": 12,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 1028,
+   "headings": 26,
+   "code_blocks": 8,
+   "tables": 4,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

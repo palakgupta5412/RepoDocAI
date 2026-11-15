@@ -1,0 +1,54 @@
+{
+ "repo": "pallets/itsdangerous",
+ "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+ "method": "v2",
+ "mode": "readme",
+ "budget": 4000,
+ "rep": 0,
+ "success": true,
+ "model": "gemini-2.5-flash",
+ "generation_ms": 14783.563,
+ "selection_ms": 2.012,
+ "input_tokens": 1403,
+ "output_tokens": 2872,
+ "total_tokens": 4275,
+ "context_bytes": 4000,
+ "index_bytes": 1032,
+ "selected_units": 7,
+ "available_units": 273,
+ "prompt_version": "grounded-v2",
+ "doc": "<div align=\"center\"><img src=\"https://raw.githubusercontent.com/pallets/itsdangerous/refs/heads/stable/docs/_static/itsdangerous-name.svg\" alt=\"\" height=\"150\"></div>\n\n# ItsDangerous\n\n## Title and Overview\n\nItsDangerous provides helpers for securely passing data to untrusted environments and retrieving it safely. Data is cryptographically signed to ensure that a token has not been tampered with [README.md:4-6].\n\nThe library allows customization of data serialization, includes data compression as needed, and supports adding and automatically verifying timestamps when loading a token [README.md:7-9].\n\n## Supported Features\n\n*   **Cryptographic Signing**: Data is signed to prevent tampering [README.md:4-6].\n*   **Customizable Serialization**: Supports custom serialization methods for data [README.md:7].\n*   **Data Compression**: Data is compressed as needed [README.md:8].\n*   **Timestamp Verification**: A timestamp can be added and automatically verified when loading a token [README.md:8-9].\n*   **Base64 Encoding/Decoding**: Provides utilities for Base64 encoding and decoding [src/itsdangerous/encoding.py:11-17].\n*   **Integer-Bytes Conversion**: Functions for converting integers to bytes and bytes to integers are available.\n*   **Error Handling**: Defines a hierarchy of exceptions for various data integrity issues, including `BadData`, `BadSignature`, `BadTimeSignature`, `SignatureExpired`, `BadHeader`, and `BadPayload` [src/itsdangerous/exc.py:7-19].\n*   **Signing Algorithms**: Supports different signing algorithms, including `NoneAlgorithm` and `HMACAlgorithm`.\n*   **URL-Safe Serialization**: Provides `URLSafeSerializer` and `URLSafeTimedSerializer` for URL-safe data handling.\n*   **Compact JSON Serialization**: Includes a wrapper around the `json` module that strips whitespace and sets default `ensure_ascii` and `separators` for compact output [src/itsdangerous/_json.py:7-18].\n\n## Stack\n\nPython\n\n## Structure\n\nThe repository is organized into several top-level directories:\n*   `root`: Contains general project files, including the main `README.md`.\n*   `.devcontainer/`: Configuration for development containers.\n*   `.github/`: GitHub-specific workflows and configurations.\n*   `docs/`: Project documentation.\n*   `src/`: Contains the core source code for the `itsdangerous` library.\n*   `tests/`: Unit and integration tests for the library.\n\nThe core logic resides within the `src/itsdangerous/` directory, which includes modules such as `encoding.py`, `exc.py`, `serializer.py`, `signer.py`, `timed.py`, and `url_safe.py`.\n\n## Installation and Quick Start\n\n### Installation\n\nInstallation instructions are not established from inspected source.\n\n### Quick Start\n\nThe following example demonstrates how to generate and load a signed token using `URLSafeSerializer` to transmit user ID and name data:\n\n```python\nfrom itsdangerous import URLSafeSerializer\nauth_s = URLSafeSerializer(\"secret key\", \"auth\")\ntoken = auth_s.dumps({\"id\": 5, \"name\": \"itsdangerous\"})\n\nprint(token)\n# eyJpZCI6NSwibmFtZSI6Iml0c2Rhbmdlcm91cyJ9.6YP6T0BaO67XP--9UzTrmurXSmg\n\ndata = auth_s.loads(token)\nprint(data[\"name\"])\n# itsdangerous\n```\n[README.md:12-20]\n\n## Public APIs and Core Logic\n\nThe `itsdangerous` library exposes several key public APIs and implements core logic for secure data handling.\n\n### Public APIs\n\n*   **`URLSafeSerializer`**: A serializer designed for URL-safe data transmission. It provides `dumps` and `loads` methods for serializing and deserializing data, as shown in the quick start example [README.md:14-20]. It mixes in `URLSafeSerializerMixin` [public API inventory].\n*   **`Serializer`**: A base class for general serialization. It defines a protocol for `loads` and `dumps` methods, allowing customization of payload handling [src/itsdangerous/serializer.py:24-29].\n*   **`Signer`**: Manages cryptographic signing and verification of data. Key methods include `sign` to generate a signature and `unsign` to verify it. It also defines `get_signature` for obtaining the signature for a given key and value [src/itsdangerous/signer.py:20-22].\n*   **`TimestampSigner`**: Extends `Signer` to include timestamping capabilities, allowing for time-sensitive token validation. It provides methods like `get_timestamp` and `timestamp_to_datetime` [public API inventory].\n*   **`BadData`**: The base exception for all errors defined by ItsDangerous, indicating that bad data of some sort was encountered [src/itsdangerous/exc.py:7-19].\n*   **`want_bytes`**: A utility function to ensure that an input string or bytes object is converted to bytes, using a specified encoding and error handling [src/itsdangerous/encoding.py:11-17].\n*   **`base64_encode` / `base64_decode`**: Functions for performing Base64 encoding and decoding.\n*   **`int_to_bytes` / `bytes_to_int`**: Functions for converting between integers and bytes representations.\n*   **`BadSignature`**: An exception specifically raised when a signature is invalid.\n*   **`SignatureExpired`**: An exception raised when a signed token with a timestamp has expired.\n\n### Core Logic\n\nThe library's core logic revolves around:\n*   **Encoding and Decoding**: Handled by `src/itsdangerous/encoding.py`, which provides utilities for Base64 and byte conversions.\n*   **Exception Handling**: A structured set of exceptions in `src/itsdangerous/exc.py` to communicate various data integrity and security issues.\n*   **Serialization**: The `Serializer` and its derivatives (like `URLSafeSerializer`) manage how Python objects are converted to and from a string/bytes representation. The internal `_CompactJSON` class is used for efficient JSON serialization by stripping whitespace [src/itsdangerous/_json.py:7-18].\n*   **Signing**: The `Signer` and `TimestampSigner` classes in `src/itsdangerous/signer.py` and `src/itsdangerous/timed.py` implement the cryptographic signing and verification processes, including the use of `SigningAlgorithm` implementations like `HMACAlgorithm`. The `time` module is imported in `timed.py` to support timestamp-related operations [src/itsdangerous/timed.py:4-4].\n\n**Environment variable names**: None detected\n**Analysis limitations**: No analyzer warnings",
+ "scores": {
+  "api_total": 22,
+  "api_covered": 20,
+  "api_coverage": 0.9091,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 0,
+  "env_recall": null,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 17,
+   "citations_valid": 17,
+   "citation_validity": 1.0,
+   "path_mentions": 17,
+   "paths_valid": 17,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 714,
+   "headings": 13,
+   "code_blocks": 1,
+   "tables": 0,
+   "diagrams": 0,
+   "looks_truncated": true
+  }
+ }
+}

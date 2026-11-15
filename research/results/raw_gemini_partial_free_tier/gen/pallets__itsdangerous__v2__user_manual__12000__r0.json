@@ -1,0 +1,54 @@
+{
+ "repo": "pallets/itsdangerous",
+ "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+ "method": "v2",
+ "mode": "user_manual",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "gemini-2.5-flash",
+ "generation_ms": 21503.907,
+ "selection_ms": 1.753,
+ "input_tokens": 4214,
+ "output_tokens": 4318,
+ "total_tokens": 8532,
+ "context_bytes": 11993,
+ "index_bytes": 1032,
+ "selected_units": 53,
+ "available_units": 273,
+ "prompt_version": "grounded-v2",
+ "doc": "# itsdangerous Documentation\n\n## Introduction\n\n`itsdangerous` is a Python library, version `2.3.0.dev` [pyproject.toml:3-3], designed to safely pass data to untrusted environments and retrieve it securely [pyproject.toml:4-4]. It provides various helpers for cryptographic signing to ensure that data tokens have not been tampered with [README.md:9-11].\n\nKey features include:\n*   **Cryptographic Signing**: Ensures data integrity and authenticity.\n*   **Customizable Serialization**: Allows users to define how data is serialized.\n*   **Compression**: Data is compressed as needed.\n*   **Timestamping**: Supports adding and verifying timestamps automatically when loading a token. [README.md:11-15]\n\nImportant public API symbols include:\n*   `URLSafeSerializer`: A serializer that produces URL-safe signed tokens [src/itsdangerous/url_safe.py:3].\n*   `URLSafeTimedSerializer`: Extends `URLSafeSerializer` to include timestamp verification, allowing tokens to expire [src/itsdangerous/url_safe.py:3].\n*   `Serializer`: A base class for creating custom serializers [src/itsdangerous/serializer.py:3].\n*   `Signer`: A base class for cryptographic signing operations [src/itsdangerous/signer.py:3].\n*   `TimestampSigner`: A signer that incorporates timestamps into the signature [src/itsdangerous/timed.py:3].\n*   Exception classes for handling various error conditions: `BadData`, `BadSignature`, `BadTimeSignature`, `SignatureExpired`, `BadHeader`, and `BadPayload` [src/itsdangerous/exc.py:3].\n\nHere is an example of how `itsdangerous` can be used to generate and verify a token for user data:\n\n```python\nfrom itsdangerous import URLSafeSerializer\nauth_s = URLSafeSerializer(\"secret key\", \"auth\")\ntoken = auth_s.dumps({\"id\": 5, \"name\": \"itsdangerous\"})\n\nprint(token)\n# eyJpZCI6NSwibmFtZSI6Iml0c2Rhbmdlcm91cyJ9.6YP6T0BaO67XP--9UzTrmurXSmg\n\ndata = auth_s.loads(token)\nprint(data[\"name\"])\n# itsdangerous\n```\n[README.md:20-28]\n\n## Prerequisites\n\nTo use `itsdangerous`, Python version `3.10` or newer is required [pyproject.toml:15-15].\n\n## Clone\n\nTo obtain the `itsdangerous` source code, clone the repository using Git:\n\n```bash\ngit clone https://github.com/pallets/itsdangerous/\n```\n**Working directory:** The directory where the command is executed.\n\n## Environment Variable Names\n\nNo environment variable names are detected as being used by `itsdangerous` for configuration or runtime behavior from the inspected source.\n\n## Dependency Installation\n\n`itsdangerous` uses `flit_core` as its build backend [pyproject.toml:39-40]. For development and testing, `uv` is configured as the preferred dependency management tool [pyproject.toml:49-50].\n\nTo install the development, pre-commit, testing, and typing dependencies:\n\n```bash\nuv sync\n```\n**Working directory:** Root of the cloned `itsdangerous` repository.\n\nThis command will install the dependencies specified in the `default-groups` within `pyproject.toml` [pyproject.toml:50-50].\n\n## Startup Commands\n\n`itsdangerous` is a Python library, not an executable application. Its primary \"startup\" involves importing and using its classes and functions within Python code, as demonstrated in the Introduction section.\n\nFor developers and contributors, `tox` is used to manage and run various development tasks:\n\n*   **Run tests**:\n    ```bash\n    tox\n    ```\n    This command runs `pytest` on the latest dependency versions [pyproject.toml:77-87].\n*   **Run style checks**:\n    ```bash\n    tox -e style\n    ```\n    This executes all pre-commit hooks on all files [pyproject.toml:89-93].\n*   **Run static type checkers**:\n    ```bash\n    tox -e typing\n    ```\n    This command runs `mypy` and `pyright` [pyproject.toml:95-100].\n*   **Build documentation**:\n    ```bash\n    tox -e docs\n    ```\n    This builds the project documentation using Sphinx [pyproject.toml:102-105].\n*   **Continuously rebuild documentation and start a local server**:\n    ```bash\n    tox -e docs-auto\n    ```\n    This uses `sphinx-autobuild` to watch for changes and rebuild documentation [pyproject.toml:107-110].\n*   **Update GitHub Actions pins**:\n    ```bash\n    tox -e update-actions\n    ```\n    This command updates GitHub Actions pins using `gha-update` [pyproject.toml:112-116].\n\n**Working directory:** Root of the cloned `itsdangerous` repository for all `tox` commands.\n\n## Troubleshooting\n\nA dedicated troubleshooting section is not established from inspected source. However, `itsdangerous` defines several exceptions that indicate common issues users might encounter when working with signed data:\n\n*   `BadData`: Raised when data is malformed, such as invalid base64-encoded data [src/itsdangerous/exc.py:3, src/itsdangerous/encoding.py:37-37].\n*   `BadSignature`: Indicates that the signature of the data is invalid or has been tampered with [src/itsdangerous/exc.py:3].\n*   `BadTimeSignature`: A specialized `BadSignature` indicating an issue with a timestamped signature [src/itsdangerous/exc.py:3].\n*   `SignatureExpired`: Raised when a timestamped signature has exceeded its validity period [src/itsdangerous/exc.py:3].\n*   `BadHeader`: Indicates an issue with the header of the signed data [src/itsdangerous/exc.py:3].\n*   `BadPayload`: Indicates an issue with the payload of the signed data [src/itsdangerous/exc.py:3].\n\nWhen encountering issues, checking for these exceptions and their associated messages can provide insight into the problem.",
+ "scores": {
+  "api_total": 22,
+  "api_covered": 11,
+  "api_coverage": 0.5,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 0,
+  "env_recall": null,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 26,
+   "citations_valid": 26,
+   "citation_validity": 1.0,
+   "path_mentions": 1,
+   "paths_valid": 1,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 628,
+   "headings": 10,
+   "code_blocks": 9,
+   "tables": 0,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

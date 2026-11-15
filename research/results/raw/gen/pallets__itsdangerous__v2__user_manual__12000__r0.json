@@ -1,0 +1,59 @@
+{
+ "repo": "pallets/itsdangerous",
+ "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+ "method": "v2",
+ "mode": "user_manual",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 30131.581,
+ "selection_ms": 1.754,
+ "input_tokens": 3716,
+ "output_tokens": 2559,
+ "total_tokens": 6275,
+ "context_bytes": 11993,
+ "index_bytes": 1032,
+ "selected_units": 53,
+ "available_units": 273,
+ "prompt_version": "grounded-v2",
+ "doc": "# ItsDangerous \u2013 Technical User Manual  \n\n*Version 2.3.0.dev* \u2013\u202fSafely pass data to untrusted environments and back.  \n(Description and version taken from **pyproject.toml**\u202f[pyproject.toml:1-205]).\n\n---\n\n## 1. Introduction  \n\nItsDangerous provides a small collection of helpers for creating cryptographically\u2011signed values that can be safely sent to, and later read from, untrusted locations (e.g. cookies, query strings, JSON\u2011Web\u2011Tokens).  The library ships a **public API** that includes:\n\n| Category | Public symbols (exact names) |\n|----------|------------------------------|\n| Encoding utilities | `want_bytes`, `base64_encode`, `base64_decode`, `int_to_bytes`, `bytes_to_int` |\n| Exceptions | `BadData`, `BadSignature`, `BadTimeSignature`, `SignatureExpired`, `BadHeader`, `BadPayload` |\n| Core serializer | `Serializer` |\n| Signing primitives | `SigningAlgorithm`, `NoneAlgorithm`, `HMACAlgorithm`, `Signer` |\n| Timestamp support | `TimestampSigner`, `TimedSerializer` |\n| URL\u2011safe helpers | `URLSafeSerializerMixin`, `URLSafeSerializer`, `URLSafeTimedSerializer` |\n\nThese symbols are listed in the **public API inventory** of the repository\u202f[Public API inventory (path: symbols)].\n\nA minimal usage example (taken from the project README) shows how to create a signed token and later verify it:\n\n```python\nfrom itsdangerous import URLSafeSerializer\n\nauth_s = URLSafeSerializer(\"secret key\", \"auth\")\ntoken = auth_s.dumps({\"id\": 5, \"name\": \"itsdangerous\"})\nprint(token)          # \u2192 eyJpZCI6NSwibmFtZSI6Iml0c2Rhbmdlcm91cyJ9.6YP6T0BaO67XP--9UzTrmurXSmg\n\ndata = auth_s.loads(token)\nprint(data[\"name\"])   # \u2192 itsdangerous\n```\n\n(Excerpt from **README.md**\u202f[README.md:1-40]).\n\n---\n\n## 2. Prerequisites  \n\n| Requirement | Detail |\n|-------------|--------|\n| **Python** | 3.10 or newer (declared in `requires-python` of **pyproject.toml**\u202f[pyproject.toml:1-205]) |\n| **Build system** | `flit_core<4` (used by the package\u2019s `pyproject.toml`\u202f[pyproject.toml:1-205]) |\n| **Optional tools** | `uv`, `tox`, `ruff`, `pre\u2011commit`, `pytest`, `mypy`, `pyright`, `sphinx` (available via the defined *dependency\u2011groups* in **pyproject.toml**\u202f[pyproject.toml:1-205]) |\n\nNo special environment variables are required by the library itself:\n\n> **Environment variable names:** *None detected*  \n\n(Statement from the evidence header).\n\n---\n\n## 3. Clone the Repository  \n\n```bash\n# From a terminal in the directory where you want the source code\ngit clone https://github.com/pallets/itsdangerous.git\ncd itsdangerous\n```\n\nThe source URL is listed under `[project.urls]` \u2192 `Source` in **pyproject.toml**\u202f[pyproject.toml:1-205].\n\n---\n\n## 4. Environment Variable Names  \n\nThe package does **not** read any configuration from environment variables.  \n*(No environment variable names were found in the inspected source.)*\n\n---\n\n## 5. Dependency Installation  \n\n### 5.1 Install the library for development / normal use  \n\n```bash\n# Inside the repository root (the directory that contains pyproject.toml)\npython -m pip install .\n# or, for an editable install during development\npython -m pip install -e .\n```\n\nThe above commands rely on the standard **PEP\u202f517** build backend (`flit_core`) declared in **pyproject.toml**\u202f[pyproject.toml:1-205].\n\n### 5.2 Install optional dependency groups  \n\nThe project defines several *dependency\u2011groups* (e.g. `dev`, `tests`, `docs`).  If you use **uv** (recommended for fast, isolated environments) you can install a group like this:\n\n```bash\nuv pip install -e .[tests]   # installs testing dependencies (freezegun, pytest, \u2026)\nuv pip install -e .[dev]     # installs development tools (ruff, tox, \u2026)\n```\n\nThe groups and their contents are enumerated in the `[dependency-groups]` section of **pyproject.toml**\u202f[pyproject.toml:1-205].\n\n---\n\n## 6. Startup Commands  \n\n### 6.1 Running a quick demo  \n\nCreate a file `demo.py` in the repository root (or any working directory) with the example from the README:\n\n```python\n# demo.py\nfrom itsdangerous import URLSafeSerializer\n\nserializer = URLSafeSerializer(\"secret key\", \"auth\")\ntoken = serializer.dumps({\"id\": 5, \"name\": \"itsdangerous\"})\nprint(\"Token:\", token)\n\ndata = serializer.loads(token)\nprint(\"Decoded name:\", data[\"name\"])\n```\n\nRun it:\n\n```bash\npython demo.py\n```\n\nThe script should print a URL\u2011safe token and then the decoded name, matching the behavior shown in **README.md**\u202f[README.md:1-40].\n\n### 6.2 Running the test suite  \n\nThe test suite lives under `tests/`.  With the *tests* dependency group installed, you can execute:\n\n```bash\n# From the repository root\npytest -v\n```\n\n`pytest` is listed in the `tests` dependency group of **pyproject.toml**\u202f[pyproject.toml:1-205].\n\n---\n\n## 7. Troubleshooting  \n\n| Symptom | Likely Cause | Suggested Fix |\n|---------|--------------|---------------|\n| **ImportError: No module named 'itsdangerous'** | The package is not installed in the active Python environment. | Run `python -m pip install .` (or `-e .`) from the repository root. |\n| **SyntaxError / ImportError due to missing `typing` features** | Running on a Python version older than 3.10. | Upgrade to Python\u202f3.10+ (as required by `requires-python` in **pyproject.toml**\u202f[pyproject.toml:1-205]). |\n| **`BadData: Invalid base64\u2011encoded data`** when calling `base64_decode` | Input string is malformed or not URL\u2011safe. | Ensure the string was produced by `base64_encode` or is a proper URL\u2011safe base64 payload. |\n| **`SignatureExpired` or `BadTimeSignature`** when unsigning a timed token | The token\u2019s timestamp is older than the allowed max age (or the timestamp format is corrupted). | Verify the clock on both producer and consumer machines; adjust the `max_age` argument when using `TimedSerializer`. |\n| **`ImportError: cannot import name 'URLSafeSerializer'`** | Using an outdated version of the library that predates the URL\u2011safe helpers. | Pull the latest code (`git pull`) and reinstall, or ensure you are on at least version\u202f2.3.0.dev (as defined in **pyproject.toml**\u202f[pyproject.toml:1-205]). |\n| **`ModuleNotFoundError: No module named 'ruff'`** when running `tox -e style` | The `ruff` linter is not installed. | Install the `dev` dependency group: `uv pip install -e .[dev]` or `python -m pip install ruff`. |\n\nIf you encounter other issues, consult the **GitHub Issues** page of the project (URL in `Source` above) or the official documentation at <https://itsdangerous.palletsprojects.com/> (linked from `Documentation` in **pyproject.toml**\u202f[pyproject.toml:1-205]).\n\n---  \n\n*All commands are intended to be executed from the repository\u2019s top\u2011level directory (the one containing `pyproject.toml`).*",
+ "scores": {
+  "api_total": 22,
+  "api_covered": 21,
+  "api_coverage": 0.9545,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 0,
+  "env_recall": null,
+  "command": {
+   "checked": 1,
+   "valid": 0,
+   "rate": 0.0,
+   "invalid": [
+    "python demo.py"
+   ]
+  },
+  "grounding": {
+   "citations_total": 13,
+   "citations_valid": 13,
+   "citation_validity": 1.0,
+   "path_mentions": 3,
+   "paths_valid": 2,
+   "path_validity": 0.6667,
+   "unverified_paths": [
+    "demo.py"
+   ],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 866,
+   "headings": 17,
+   "code_blocks": 7,
+   "tables": 3,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

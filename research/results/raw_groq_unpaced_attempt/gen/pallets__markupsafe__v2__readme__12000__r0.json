@@ -1,0 +1,57 @@
+{
+ "repo": "pallets/markupsafe",
+ "commit": "4e111271b1494995708a9e878a10829b5e10c7ba",
+ "method": "v2",
+ "mode": "readme",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 5425.72,
+ "selection_ms": 0.783,
+ "input_tokens": 3648,
+ "output_tokens": 2374,
+ "total_tokens": 6022,
+ "context_bytes": 11994,
+ "index_bytes": 419,
+ "selected_units": 24,
+ "available_units": 171,
+ "prompt_version": "grounded-v2",
+ "doc": "# MarkupSafe \u2013 Safe HTML/XML Text Handling  \n\n## Overview  \nMarkupSafe provides a **text object** that automatically escapes characters with special meaning in HTML and XML, turning them into safe representations. This prevents injection attacks when rendering untrusted user input. The package ships a `Markup` string subclass and helper functions such as `escape` and `escape_silent`\u202f\u2014\u202fall implemented in pure Python with optional C speed\u2011ups.  \n\n> \u201cMarkupSafe implements a text object that escapes characters so it is safe to use in HTML and XML \u2026 This mitigates injection attacks, meaning untrusted user input can safely be displayed on a page.\u201d\u202f\u2014\u202f[README.md:1-40]  \n\n---\n\n## Supported Features  \n\n| Feature | Description | Evidence |\n|---------|-------------|----------|\n| **HTML/XML escaping** | Replaces `&`, `<`, `>`, `'`, `\"` with their entity equivalents. | [_escape_inner implementation][src/markupsafe/_native.py:1-8] |\n| **`Markup` class** | Subclass of `str` that marks a string as safe; its methods and operators escape arguments automatically. | Public API inventory \u2013 `Markup(join, split, rsplit, splitlines, unescape, striptags)` |\n| **`escape` function** | Escapes any value (including non\u2011string) and returns a `Markup` instance. | Public API inventory \u2013 `escape` |\n| **`escape_silent`** | Like `escape` but treats `None` as an empty string instead of the literal `\"None\"`\u202f\u2014\u202fuseful for optional values. | [src/markupsafe/__init__.py:48-61] |\n| **`soft_str`** | Coerces objects to a string without triggering HTML escaping (used internally). | Public API inventory \u2013 `soft_str` |\n| **`EscapeFormatter`** | A `string.Formatter` subclass that escapes formatted fields, useful for safe templating. | Public API inventory \u2013 `EscapeFormatter(format_field)` |\n| **Optional C speed\u2011up** | When the compiled extension `_speedups` is available, `escape` uses a faster C implementation of `_escape_inner`. | Tests reference `_speedups` (e.g., `tests/test_ext_init.py`) |\n| **Protocol support** | Objects implementing a `__html__()` method are considered safe and are returned unchanged. | [_HasHTML protocol][src/markupsafe/__init__.py:16-17] |\n\n---\n\n## Technology Stack  \n\n| Layer | Detail |\n|-------|--------|\n| **Language** | Python\u202f\u2265\u202f3.11 (declared in `pyproject.toml`) |\n| **Build system** | `setuptools` (\u2265\u202f77) with optional C extension (`_speedups`) |\n| **Optional tooling** | `ruff`, `mypy`, `pytest`, `tox`, Sphinx docs, etc. (declared in `pyproject.toml` under `dependency-groups`) |\n| **Environment variable** | `CIBUILDWHEEL` \u2013 used by CI to control wheel building (mentioned in the prompt) |\n\n---\n\n## Repository Structure  \n\n```\nroot/\n\u251c\u2500 .devcontainer/          # Development container configuration\n\u251c\u2500 .github/                # CI workflows, issue templates, etc.\n\u251c\u2500 docs/                   # Sphinx documentation source\n\u251c\u2500 src/\n\u2502   \u2514\u2500 markupsafe/\n\u2502       \u251c\u2500 __init__.py     # Public API (escape, Markup, etc.)\n\u2502       \u251c\u2500 _native.py     # Pure\u2011Python escape implementation\n\u2502       \u2514\u2500 _speedups.*    # Optional compiled C extension (not shown)\n\u251c\u2500 tests/                  # Test suite exercising escaping, leak detection, etc.\n\u251c\u2500 pyproject.toml          # Build metadata, dependencies, classifiers\n\u2514\u2500 setup.py                # Legacy setup script with custom build\u2011ext handling\n```\n\n*The top\u2011level `pyproject.toml` declares the package name, version, description, Python requirement, and classifiers*\u202f\u2014\u202fsee the manifest excerpt.  \n\n---\n\n## Installation & Quick Start  \n\n```bash\n# Install from PyPI\npip install MarkupSafe\n```\n\n> The package is published on PyPI under the name **MarkupSafe** (as defined in `pyproject.toml`).  \n\n### Minimal example  \n\n```python\nfrom markupsafe import Markup, escape\n\n# Escape untrusted input and wrap it in a safe Markup object\nsafe = escape(\"<script>alert('x');</script>\")\nprint(safe)                     # Markup('&lt;script&gt;alert(&#39;x&#39;);&lt;/script&gt;')\n\n# Mark a string as already safe \u2013 it will not be escaped again\nalready_safe = Markup(\"<strong>Hello</strong>\")\nprint(already_safe)             # Markup('<strong>Hello</strong>')\n\n# Formatting a Markup template escapes inserted values\ntemplate = Markup(\"Hello <em>{name}</em>\")\nprint(template.format(name='\"World\"'))\n# \u2192 Markup('Hello <em>&#34;World&#34;</em>')\n```\n\nThe example is taken directly from the project's README\u202f\u2014\u202fsee the \u201cExamples\u201d section.\u202f[README.md:1-40]  \n\n---\n\n## Public API & Core Logic  \n\n### Core Functions  \n\n| Symbol | Signature | Purpose |\n|--------|-----------|---------|\n| `escape` | `escape(s: Any) -> Markup` | Convert *s* to a string, escape HTML\u2011special characters, and return a `Markup` object. |\n| `escape_silent` | `escape_silent(s: Any | None) -> Markup` | Same as `escape` but treats `None` as an empty string.\u202f[see implementation][src/markupsafe/__init__.py:48-61] |\n| `soft_str` | `soft_str(s: Any) -> str` | Coerce *s* to a plain string without escaping (used internally). |\n| `Markup` | `class Markup(str, \u2026)` | Subclass of `str` that marks text as safe. Provides methods `join`, `split`, `rsplit`, `splitlines`, `unescape`, `striptags`, and overrides operators to escape arguments. |\n| `EscapeFormatter` | `class EscapeFormatter(string.Formatter)` | Formatter that escapes each replacement field before insertion. |\n| `_HasHTML` (protocol) | `def __html__(self) -> str` | Objects implementing this protocol are considered safe and bypass escaping.\u202f[protocol definition][src/markupsafe/__init__.py:16-17] |\n| `_TPEscape` (protocol) | `def __call__(self, s: Any) -> Markup` | Type protocol for the callable `escape` function.\u202f[definition][src/markupsafe/__init__.py:20-21] |\n\n### Escape Implementation  \n\nThe pure\u2011Python escape routine lives in `markupsafe/_native.py`:\n\n```python\ndef _escape_inner(s: str) -> str:\n    return (\n        s.replace(\"&\", \"&amp;\")\n         .replace(\">\", \"&gt;\")\n         .replace(\"<\", \"&lt;\")\n         .replace(\"'\", \"&#39;\")\n         .replace('\"', \"&#34;\")\n    )\n```\n\nThis function is used by `escape` when the optional compiled extension `_speedups` is unavailable.\u202f[src/markupsafe/_native.py:1-8]  \n\nWhen the C extension is present, the tests verify that the module\u2019s `_escape_inner` differs from the Python version, confirming a multi\u2011phase init and distinct implementation.\u202f[tests/test_ext_init.py]  \n\n### Safety Guarantees  \n\n* All string\u2011producing operations on a `Markup` instance automatically escape their inputs, preventing accidental injection.  \n* Objects exposing a `__html__` method are trusted as safe and are returned unchanged; if such a method raises, the exception propagates (see `tests/test_exception_custom_html.py`).  \n\n---\n\n## Development & Testing  \n\n* **Test suite** \u2013 located in `tests/`, exercised via `pytest` (configured in `pyproject.toml`).  \n* **Thread\u2011safety checks** \u2013 some tests are marked `thread_unsafe` to avoid false positives under parallel execution.  \n* **Memory\u2011leak detection** \u2013 `tests/test_leak.py` ensures that repeated calls to `escape` do not cause unbounded object growth.  \n\nThe CI configuration (GitHub Actions) runs the full matrix of Python versions (3.11\u20113.15, PyPy) and style/type checks as defined in the `tox` and `ruff` sections of `pyproject.toml`.  \n\n---  \n\n*This documentation reflects the current source layout and public symbols as of the inspected repository snapshot. No additional features, commands, or performance claims are asserted beyond the provided evidence.*  ",
+ "scores": {
+  "api_total": 9,
+  "api_covered": 5,
+  "api_coverage": 0.5556,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 1,
+  "env_recall": 1.0,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 9,
+   "citations_valid": 9,
+   "citation_validity": 1.0,
+   "path_mentions": 6,
+   "paths_valid": 5,
+   "path_validity": 0.8333,
+   "unverified_paths": [
+    "markupsafe/_native.py"
+   ],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 969,
+   "headings": 17,
+   "code_blocks": 4,
+   "tables": 3,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

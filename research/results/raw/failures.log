@@ -1,0 +1,26 @@
+{"repo": "pallets/click", "method": "v2", "mode": "readme", "budget": 12000, "error_type": "RateLimitError", "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01khy4py50evwvemyc3cj651nv` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198486, Requested 4133. Please try again in 18m51.408s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_excee"}
+{"repo": "expressjs/express", "method": "baseline", "mode": "readme", "budget": 12000, "error_type": "RateLimitError", "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01khy4py50evwvemyc3cj651nv` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199796, Requested 1770. Please try again in 11m16.512s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_excee"}
+{"repo": "bradtraversy/proshop_mern", "method": "baseline", "mode": "readme", "budget": 12000, "error_type": "RateLimitError", "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01khy4py50evwvemyc3cj651nv` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199578, Requested 1705. Please try again in 9m14.256s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceed"}
+{"repo": "bradtraversy/proshop_mern", "method": "v2", "mode": "readme", "budget": 12000, "error_type": "CallBudgetExceeded", "error": "call cap 90 reached"}
+{"repo": "bradtraversy/proshop_mern", "method": "baseline", "mode": "user_manual", "budget": 12000, "error_type": "CallBudgetExceeded", "error": "call cap 90 reached"}
+{"repo": "bradtraversy/proshop_mern", "method": "v2", "mode": "user_manual", "budget": 12000, "error_type": "CallBudgetExceeded", "error": "call cap 90 reached"}
+{"repo": "bradtraversy/proshop_mern", "method": "v2", "mode": "readme", "budget": 2000, "error_type": "CallBudgetExceeded", "error": "call cap 90 reached"}
+{"repo": "bradtraversy/proshop_mern", "method": "v2", "mode": "readme", "budget": 4000, "error_type": "CallBudgetExceeded", "error": "call cap 90 reached"}
+{"repo": "bradtraversy/proshop_mern", "method": "v2", "mode": "readme", "budget": 8000, "error_type": "CallBudgetExceeded", "error": "call cap 90 reached"}
+{"repo": "axios/axios", "method": "baseline", "mode": "readme", "budget": 12000, "error_type": "CallBudgetExceeded", "error": "call cap 90 reached"}
+{"repo": "axios/axios", "method": "v2", "mode": "readme", "budget": 12000, "error_type": "CallBudgetExceeded", "error": "call cap 90 reached"}
+{"repo": "axios/axios", "method": "baseline", "mode": "user_manual", "budget": 12000, "error_type": "CallBudgetExceeded", "error": "call cap 90 reached"}
+{"repo": "axios/axios", "method": "v2", "mode": "user_manual", "budget": 12000, "error_type": "CallBudgetExceeded", "error": "call cap 90 reached"}
+{"repo": "lukeed/polka", "method": "baseline", "mode": "readme", "budget": 12000, "error_type": "CallBudgetExceeded", "error": "call cap 90 reached"}
+{"repo": "lukeed/polka", "method": "v2", "mode": "readme", "budget": 12000, "error_type": "CallBudgetExceeded", "error": "call cap 90 reached"}
+{"repo": "lukeed/polka", "method": "baseline", "mode": "user_manual", "budget": 12000, "error_type": "CallBudgetExceeded", "error": "call cap 90 reached"}
+{"repo": "lukeed/polka", "method": "v2", "mode": "user_manual", "budget": 12000, "error_type": "CallBudgetExceeded", "error": "call cap 90 reached"}
+{"repo": "pallets/click", "method": "v2", "mode": "user_manual", "budget": 12000, "error_type": "CallBudgetExceeded", "error": "call cap 90 reached"}
+{"repo": "expressjs/express", "method": "v2", "mode": "readme", "budget": 12000, "error_type": "CallBudgetExceeded", "error": "call cap 90 reached"}
+{"repo": "expressjs/express", "method": "baseline", "mode": "user_manual", "budget": 12000, "error_type": "CallBudgetExceeded", "error": "call cap 90 reached"}
+{"repo": "expressjs/express", "method": "v2", "mode": "user_manual", "budget": 12000, "error_type": "CallBudgetExceeded", "error": "call cap 90 reached"}
+{"repo": "expressjs/express", "method": "v2", "mode": "readme", "budget": 2000, "error_type": "CallBudgetExceeded", "error": "call cap 90 reached"}
+{"repo": "expressjs/express", "method": "v2", "mode": "readme", "budget": 4000, "error_type": "CallBudgetExceeded", "error": "call cap 90 reached"}
+{"repo": "expressjs/express", "method": "v2", "mode": "readme", "budget": 8000, "error_type": "CallBudgetExceeded", "error": "call cap 90 reached"}
+{"repo": "lukeed/polka", "method": "v2", "mode": "user_manual", "budget": 12000, "error_type": "CallBudgetExceeded", "error": "call cap 60 reached"}
+{"repo": "expressjs/express", "method": "v2", "mode": "readme", "budget": 12000, "error_type": "CallBudgetExceeded", "error": "call cap 10 reached"}

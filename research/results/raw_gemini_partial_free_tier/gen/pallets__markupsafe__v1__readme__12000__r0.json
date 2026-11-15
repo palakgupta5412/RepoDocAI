@@ -1,0 +1,56 @@
+{
+ "repo": "pallets/markupsafe",
+ "commit": "4e111271b1494995708a9e878a10829b5e10c7ba",
+ "method": "v1",
+ "mode": "readme",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "gemini-2.5-flash",
+ "generation_ms": 17270.035,
+ "selection_ms": 0.723,
+ "input_tokens": 4149,
+ "output_tokens": 3709,
+ "total_tokens": 7858,
+ "context_bytes": 11967,
+ "index_bytes": 0,
+ "selected_units": 24,
+ "available_units": 171,
+ "prompt_version": "grounded-v2",
+ "doc": "# MarkupSafe\n\n## Title and overview\n\nMarkupSafe implements a text object that escapes characters so it is safe to use in HTML and XML. Characters that have special meanings are replaced so that they display as the actual characters. This mitigates injection attacks, meaning untrusted user input can safely be displayed on a page [README.md:8-13]. The project's description is \"Safely add untrusted strings to HTML/XML markup\" [pyproject.toml:3-3].\n\nExamples:\n\n```pycon\n>>> from markupsafe import Markup, escape\n\n>>> # escape replaces special characters and wraps in Markup\n>>> escape(\"<script>alert(document.cookie);</script>\")\nMarkup('&lt;script&gt;alert(document.cookie);&lt;/script&gt;')\n\n>>> # wrap in Markup to mark text \"safe\" and prevent escaping\n>>> Markup(\"<strong>Hello</strong>\")\nMarkup('<strong>hello</strong>')\n\n>>> escape(Markup(\"<strong>Hello</strong>\"))\nMarkup('<strong>hello</strong>')\n\n>>> # Markup is a str subclass\n>>> # methods and operators escape their arguments\n>>> template = Markup(\"Hello <em>{name}</em>\")\n>>> template.format(name='\"World\"')\nMarkup('Hello <em>&#34;World&#34;</em>')\n```\n[README.md:17-33]\n\n## Supported features\n\n*   **HTML/XML Escaping**: Implements a text object that escapes characters to ensure safety for use in HTML and XML [README.md:8-10].\n*   **Injection Attack Mitigation**: Replaces characters with special meanings to display them as actual characters, mitigating injection attacks [README.md:10-12].\n*   **`Markup` Class**: Provides a `Markup` class that wraps text, marking it as \"safe\" and preventing further escaping when already safe [README.md:23-23]. The `Markup` class is a subclass of `str` [README.md:29-29].\n*   **`escape` Function**: Replaces special characters in a string with HTML-safe sequences and wraps the result in a `Markup` object [README.md:17-19, src/markupsafe/__init__.py:25-26].\n*   **`__html__` Protocol**: Supports objects with an `__html__` method, which are assumed to return HTML-safe content [src/markupsafe/__init__.py:33-34].\n*   **Operator Overloading**: `Markup` methods and operators escape their arguments [README.md:30-31].\n\n## Stack\n\nThe project is implemented in Python [pyproject.toml:13-13]. It requires Python version 3.11 or newer [pyproject.toml:17-17].\n\n## Structure\n\n*   **Project Name**: MarkupSafe [pyproject.toml:2-2]\n*   **Version**: 3.1.0.dev [pyproject.toml:3-3]\n*   **Description**: Safely add untrusted strings to HTML/XML markup [pyproject.toml:3-3].\n*   **License**: BSD-3-Clause [pyproject.toml:5-5].\n*   **Maintainers**: Pallets [pyproject.toml:7-7].\n*   **Source Code**: Located in the `src/markupsafe` directory [tool.coverage.paths:1-1, tool.mypy:1-1, tool.ruff:1-1].\n*   **Tests**: Located in the `tests` directory [tool.pytest.ini_options:1-1, tool.mypy:1-1, tool.coverage.run:1-1].\n*   **Documentation**: Located in the `docs` directory [tool.tox.env.docs:1-1].\n*   **Build System**: Uses `setuptools` with `setuptools.build_meta` as the backend [pyproject.toml:43-44]. Requires `setuptools>=77` [pyproject.toml:43-43].\n*   **Development Dependencies**: Managed in dependency groups including `dev`, `docs`, `docs-auto`, `gha-update`, `pre-commit`, `tests`, and `typing` [pyproject.toml:20-41]. Specific tools include `ruff`, `tox`, `tox-uv`, `pallets-sphinx-themes`, `sphinx`, `sphinxcontrib-log-cabinet`, `sphinx-autobuild`, `gha-update`, `pre-commit`, `pre-commit-uv`, `pytest`, `pytest-run-parallel`, `mypy`, and `pyright` [pyproject.toml:21-41].\n\n## Installation and quick start\n\nInstallation instructions are not established from inspected source.\n\nQuick start examples:\n\n```python\nfrom markupsafe import Markup, escape\n\n# Escape a string\nescaped_string = escape(\"<script>alert(document.cookie);</script>\")\n# Result: Markup('&lt;script&gt;alert(document.cookie);&lt;/script&gt;')\n\n# Mark a string as safe\nsafe_string = Markup(\"<strong>Hello</strong>\")\n# Result: Markup('<strong>hello</strong>')\n\n# Format a template with potentially unsafe input\ntemplate = Markup(\"Hello <em>{name}</em>\")\nformatted_template = template.format(name='\"World\"')\n# Result: Markup('Hello <em>&#34;World&#34;</em>')\n```\n[README.md:17-33]\n\n## Public APIs and core logic\n\n*   **`Markup` Class**:\n    *   A subclass of Python's built-in `str` type [README.md:29-29].\n    *   Implements the `__html__` method, which returns `self`, indicating that the content is already HTML-safe [src/markupsafe/__init__.py:133-134].\n*   **`escape(s: t.Any, /) -> Markup` Function**:\n    *   Replaces the characters `&`, `<`, `>`, `'`, and `\"` in the input string `s` with their HTML-safe sequences (`&amp;`, `&lt;`, `&gt;`, `&#39;`, `&#34;`) [src/markupsafe/__init__.py:25-26, src/markupsafe/_native.py:3-8].\n    *   If the input object `s` has an `__html__` method, that method is called, and its return value is assumed to be HTML-safe [src/markupsafe/__init__.py:33-34].\n    *   Returns a `Markup` string containing the escaped text [src/markupsafe/__init__.py:36-36].\n*   **`_escape_inner(s: str, /) -> str` Function**:\n    *   An internal function responsible for the core character replacement logic: `s.replace(\"&\", \"&amp;\").replace(\">\", \"&gt;\").replace(\"<\", \"&lt;\").replace(\"'\", \"&#39;\").replace('\"', \"&#34;\")` [src/markupsafe/_native.py:3-8].\n*   **`_HasHTML` Protocol**:\n    *   A typing protocol defining objects that have an `__html__` method returning a string [src/markupsafe/__init__.py:16-17].\n*   **`_TPEscape` Protocol**:\n    *   A typing protocol defining the callable signature for the `escape` function [src/markupsafe/__init__.py:20-21].\n*   **`BuildFailed` Exception**:\n    *   A custom exception used in `setup.py` to signal failures during the C extension build process [setup.py:15-16].\n*   **`ve_build_ext` Class**:\n    *   A custom `build_ext` command class that wraps the standard `build_ext` to catch and handle specific build errors (e.g., `PlatformError`, `CCompilerError`, `ExecError`, `ValueError`) by raising `BuildFailed` [setup.py:19-37].\n*   **Thread Safety**:\n    *   Some tests are marked with `pytest.mark.thread_unsafe` for operations that might interfere with global state (e.g., `sys.modules` manipulation or `gc.get_objects()`) [tests/test_ext_init.py:13-13, tests/test_leak.py:10-10].\n    *   The test suite includes a check for `sys._is_gil_enabled()` on Python 3.13+ to report on free-threaded status [tests/conftest.py:21-21].",
+ "scores": {
+  "api_total": 9,
+  "api_covered": 4,
+  "api_coverage": 0.4444,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 1,
+  "env_recall": 0.0,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 32,
+   "citations_valid": 31,
+   "citation_validity": 0.9688,
+   "path_mentions": 1,
+   "paths_valid": 1,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": [
+    "tool.tox.env.docs:1-1"
+   ]
+  },
+  "info": {
+   "words": 698,
+   "headings": 13,
+   "code_blocks": 2,
+   "tables": 0,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

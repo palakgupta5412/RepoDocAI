@@ -1,0 +1,10 @@
+{
+ "repo": "pallets/itsdangerous",
+ "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+ "files": 50,
+ "gold_apis": 22,
+ "gold_scripts": 0,
+ "gold_env": 0,
+ "analysis_ms_baseline": 16.009500017389655,
+ "analysis_ms_new": 69.72420000238344
+}

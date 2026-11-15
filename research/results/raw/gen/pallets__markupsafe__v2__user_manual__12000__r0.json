@@ -1,0 +1,55 @@
+{
+ "repo": "pallets/markupsafe",
+ "commit": "4e111271b1494995708a9e878a10829b5e10c7ba",
+ "method": "v2",
+ "mode": "user_manual",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 33078.942,
+ "selection_ms": 1.325,
+ "input_tokens": 3667,
+ "output_tokens": 2443,
+ "total_tokens": 6110,
+ "context_bytes": 11972,
+ "index_bytes": 419,
+ "selected_units": 44,
+ "available_units": 171,
+ "prompt_version": "grounded-v2",
+ "doc": "# MarkupSafe \u2013 Technical Documentation (User Manual)\n\n> **Version**: 3.1.0.dev (as declared in *pyproject.toml*)  \n> **License**: BSD\u20113\u2011Clause (see `LICENSE.txt`)  \n\n---\n\n## 1. Introduction  \n\nMarkupSafe provides a small, well\u2011tested API for escaping text so that it can be safely embedded in HTML or XML. The core public symbols are:\n\n| Symbol | Type | Description |\n|--------|------|-------------|\n| `escape` | function | Escape a string (or any object) and return a `Markup` instance. |\n| `escape_silent` | function | Like `escape` but treats ``None`` as an empty string. |\n| `soft_str` | function | Convert an object to a plain string **unless** it is already a `Markup` instance. |\n| `Markup` | class (sub\u2011class of `str`) | Represents a string that is already safe for HTML; its methods automatically escape arguments. |\n| `EscapeFormatter` | class | A `string.Formatter` that escapes substitution values. |\n\nThese symbols are listed in the public API inventory of the repository\u202f[setup.py:\u202fsymbols] and are implemented in `src/markupsafe/__init__.py`\u202f[src/markupsafe/__init__.py:\u202f24\u201144] etc.\n\n---\n\n## 2. Prerequisites  \n\n| Requirement | Source |\n|-------------|--------|\n| **Python**\u202f\u2265\u202f3.11 | `requires-python = \">=3.11\"` in *pyproject.toml*\u202f[pyproject.toml:\u202f1\u2011226] |\n| **Setuptools**\u202f\u2265\u202f77 (build backend) | `requires = [\"setuptools>=77\"]` in the *[build-system]* table\u202f[pyproject.toml:\u202f1\u2011226] |\n| **C compiler** (optional) \u2013 required only if you want the optional C speed\u2011up extension. If the compiler is missing the build will fall back to a pure\u2011Python implementation, handled by the `ve_build_ext` class in *setup.py*\u202f[setup.py:\u202f19\u201137]. |\n\n---\n\n## 3. Clone the Repository  \n\n```bash\n# Working directory: any location where you want the source\ngit clone https://github.com/pallets/markupsafe.git\ncd markupsafe\n```\n\nThe repository layout is:\n\n```\n.\n\u251c\u2500 src/\n\u2502   \u2514\u2500 markupsafe/          # package source\n\u251c\u2500 tests/                   # test suite\n\u251c\u2500 docs/                    # documentation sources\n\u251c\u2500 pyproject.toml\n\u2514\u2500 setup.py\n```\n\n(Directory layout shown in the evidence\u202f[Directory layout (top level)]).\n\n---\n\n## 4. Environment Variable Names  \n\n| Variable | Purpose |\n|----------|---------|\n| `CIBUILDWHEEL` | When set in a CI environment it influences whether a binary wheel is built. The variable name is defined by the project but **no value** is prescribed here. |\n\n> **Note** \u2013 The variable name is documented in the request; no source file contains a value, and we intentionally omit any default.\n\n---\n\n## 5. Dependency Installation  \n\nThe project uses **UV** (a modern Python package manager) as the default tool, defined in the *[tool.uv]* table\u202f[pyproject.toml:\u202f1\u2011226]. The following commands assume you have UV installed (`pip install uv`).\n\n### 5.1 Install the library for production use  \n\n```bash\n# Working directory: repository root\nuv pip install .\n```\n\n### 5.2 Install development dependencies  \n\n```bash\n# Working directory: repository root\nuv sync --group dev --group pre-commit --group tests --group typing\n```\n\n* `dev` \u2013 linting, tox, etc.  \n* `pre-commit` \u2013 pre\u2011commit hooks.  \n* `tests` \u2013 pytest and related test helpers.  \n* `typing` \u2013 static type checkers.\n\nThese groups are declared in *pyproject.toml*\u202f[pyproject.toml:\u202f1\u2011226].\n\n### 5.3 Optional: Build the optional C extension  \n\nIf you have a working C compiler, the normal `uv pip install .` will attempt to compile the speed\u2011up module. If compilation fails, the `ve_build_ext` class in *setup.py* gracefully degrades to the pure\u2011Python implementation\u202f[setup.py:\u202f19\u201137].\n\n---\n\n## 6. Startup Commands  \n\nBelow are the most common commands you may run from the **repository root**.\n\n| Goal | Command | Explanation |\n|------|---------|-------------|\n| **Run the test suite** (default Python 3.11 environment) | `uv run tox -e py3.11` | Executes the `py3.11` environment defined in the *[tool.tox]* table\u202f[pyproject.toml:\u202f1\u2011226]. |\n| **Run tests on all supported interpreters** | `uv run tox` | Uses the full `env_list` (py3.15, py3.14, \u2026, pypy3.11, style, typing, docs, etc.)\u202f[pyproject.toml:\u202f1\u2011226]. |\n| **Run static type checking** | `uv run tox -e typing` | Invokes `mypy` (and `pyright`) as defined in the `typing` env\u202f[pyproject.toml:\u202f1\u2011226]. |\n| **Run code style / pre\u2011commit hooks** | `uv run tox -e style` | Executes the `pre-commit` hooks\u202f[pyproject.toml:\u202f1\u2011226]. |\n| **Build the HTML documentation** | `uv run tox -e docs` | Calls `sphinx-build -E -W -b dirhtml docs docs/_build/dirhtml` as defined in the `docs` env\u202f[pyproject.toml:\u202f1\u2011226]. |\n| **Continuously rebuild docs with a local server** | `uv run tox -e docs-auto` | Starts `sphinx-autobuild` (requires the `docs-auto` group)\u202f[pyproject.toml:\u202f1\u2011226]. |\n\nAll `tox` commands are executed by the **UV\u2011provided runner** (`uv-venv-lock-runner`) as configured in *[tool.tox.env_run_base]*\u202f[pyproject.toml:\u202f1\u2011226].\n\n---\n\n## 7. Troubleshooting  \n\n| Symptom | Likely Cause | Remedy |\n|---------|--------------|--------|\n| **`ImportError: No module named '_speedups'`** | The optional C extension failed to compile (e.g., missing compiler). | The build system automatically falls back to the pure\u2011Python implementation via the `ve_build_ext` class\u202f[setup.py:\u202f19\u201137]. No further action is required unless you need the speed\u2011up; install a working C compiler. |\n| **`BuildFailed` exception during `setup.py`** | Underlying platform error while building the extension (e.g., `CCompilerError`, `ExecError`, `PlatformError`). | Ensure a compatible compiler toolchain is installed. If you cannot provide one, install the package in \u201cpure\u2011Python\u201d mode: `CIBUILDWHEEL=0 uv pip install .` (the variable name is documented above). |\n| **Tests fail on a specific Python version** | Incompatible code or missing back\u2011ports for that interpreter. | Run the failing environment explicitly (`uv run tox -e py3.15t`) and inspect the traceback. Consider filing an issue upstream. |\n| **Documentation build errors** | Missing Sphinx theme or extension. | Install the `docs` dependency group (`uv sync --group docs`) and retry `uv run tox -e docs`. |\n| **Static type checking reports errors** | Type hints in the source do not satisfy `mypy`/`pyright`. | Review the reported messages; the project enforces `strict` mode in *mypy* (`[tool.mypy] strict = true`\u202f[pyproject.toml:\u202f1\u2011226]). |\n| **`CIBUILDWHEEL` not respected** | Variable not exported in the current shell. | Export it before invoking the install command, e.g., `export CIBUILDWHEEL=1`. The variable name is defined by the project; its value is up to the user. |\n\n---\n\n### Where to Find More Information  \n\n* **Official documentation** \u2013 https://markupsafe.palletsprojects.com/ (declared in *pyproject.toml*\u202f[pyproject.toml:\u202f1\u2011226])  \n* **Source code** \u2013 `src/markupsafe/` (see the public API inventory)  \n* **Change log** \u2013 https://markupsafe.palletsprojects.com/page/changes/  \n\n---  \n\n*All statements above are derived from the inspected repository files. Where a fact could not be directly verified, it is omitted or qualified accordingly.*",
+ "scores": {
+  "api_total": 9,
+  "api_covered": 7,
+  "api_coverage": 0.7778,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 1,
+  "env_recall": 1.0,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 0,
+   "citations_valid": 0,
+   "citation_validity": null,
+   "path_mentions": 4,
+   "paths_valid": 4,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 1031,
+   "headings": 15,
+   "code_blocks": 4,
+   "tables": 5,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

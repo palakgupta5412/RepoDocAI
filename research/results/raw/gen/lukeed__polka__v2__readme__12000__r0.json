@@ -1,0 +1,55 @@
+{
+ "repo": "lukeed/polka",
+ "commit": "c36cf8b5d1a57164e64fdd7d4e0d0f80ab262dc0",
+ "method": "v2",
+ "mode": "readme",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 7935.169,
+ "selection_ms": 1.41,
+ "input_tokens": 3711,
+ "output_tokens": 2609,
+ "total_tokens": 6320,
+ "context_bytes": 11982,
+ "index_bytes": 185,
+ "selected_units": 15,
+ "available_units": 187,
+ "prompt_version": "grounded-v2",
+ "doc": "# Polka \u2013 Minimalist Web Server Framework  \n\n**Polka** is a tiny, fast, and expressive HTTP server for Node.js. It provides an Express\u2011compatible API with a focus on performance and a small footprint. The repository ships a collection of examples that demonstrate how Polka can be combined with a variety of tools and frameworks (Next.js, React, Sapper, Apollo, etc.) while still keeping the core server lightweight.\n\n---\n\n## Overview  \n\nPolka implements a middleware stack, route matching, and sub\u2011application mounting. It can be used as a standalone server or as a middleware layer inside larger frameworks (e.g., Razzle, After.js, Next.js). The examples show typical use\u2011cases such as:\n\n* Async/await request handling \u2013 no compilation required.  \n* Sub\u2011applications mounted under a base path.  \n* HTTPS server integration.  \n* Static asset serving via `serve-static` or `sirv`.  \n* Logging with `morgan`.  \n* GraphQL APIs (Apollo Server, plain `graphql-js`).  \n* Firebase\u2011Admin backed APIs.  \n\n> **Note** \u2013 The benchmark section demonstrates that Polka can handle more requests per second than Express in the same test scenario, but performance gains are not guaranteed for every application.\u202f[bench/readme.md:1-40]\n\n---\n\n## Supported Features  \n\n| Feature | Evidence |\n|---------|----------|\n| **Async / Await** request handlers | [examples/async-json/readme.md:1-29] |\n| **Sub\u2011application mounting** (`/users` example) | [examples/sub-app/readme.md:1-29] |\n| **HTTPS server** (custom SSL keys) | [examples/with-https/readme.md:1-26] |\n| **Morgan logger** as global middleware | [examples/with-morgan/readme.md:1-40] |\n| **Body parsing** via `body-parser` | [examples/with-body-parser/readme.md:1-27] |\n| **Static file serving** (`serve-static`) | [examples/with-serve-static/readme.md:1-18] |\n| **Static file serving** (`sirv`) | [examples/with-sirv/readme.md:1-18] |\n| **Next.js** integration (server\u2011rendered React) | [examples/with-nextjs/readme.md:1-18] |\n| **Sapper** integration (Svelte universal apps) | [examples/with-sapper/readme.md:1-27] |\n| **Apollo GraphQL** server | [examples/with-apollo/readme.md:1-37] |\n| **Plain GraphQL** (`graphql-js`) | [examples/with-graphql/readme.md:1-31] |\n| **Firebase\u2011Admin** API layer + static assets | [examples/with-firebase-admin/readme.md:1-40] |\n| **Razzle + After.js** (SSR React) | [examples/with-afterjs/readme.md:1-30] |\n| **Global middlewares** (e.g., request mutation) | [bench/readme.md:1-40] |\n| **Environment variables** (`PORT`, `RAZZLE_ASSETS_MANIFEST`, `RAZZLE_PUBLIC_DIR`) | (provided in prompt) |\n\n---\n\n## Stack  \n\n| Layer | Technology |\n|-------|------------|\n| **Runtime** | Node.js |\n| **Server framework** | Polka (minimal Express\u2011compatible API) |\n| **Front\u2011end** | React (used in Next.js, After.js examples) |\n| **SSR / Build tools** | Next.js, Razzle, Sapper, Parcel (examples) |\n| **Optional middleware** | `body-parser`, `morgan`, `serve-static`, `sirv`, `node-fetch`, `apollo-server`, `firebase-admin` |\n\n---\n\n## Repository Structure  \n\n```\nroot/\n\u251c\u2500 .github/          (GitHub workflow files)\n\u251c\u2500 bench/            (benchmark scripts & README)\n\u251c\u2500 examples/         (dozens of ready\u2011to\u2011run demos)\n\u2502   \u251c\u2500 async-json/\n\u2502   \u251c\u2500 sub-app/\n\u2502   \u251c\u2500 with-afterjs/\n\u2502   \u251c\u2500 with-apollo/\n\u2502   \u251c\u2500 with-body-parser/\n\u2502   \u251c\u2500 with-firebase-admin/\n\u2502   \u251c\u2500 with-graphql/\n\u2502   \u251c\u2500 with-https/\n\u2502   \u251c\u2500 with-morgan/\n\u2502   \u251c\u2500 with-nextjs/\n\u2502   \u251c\u2500 with-sapper/\n\u2502   \u251c\u2500 with-serve-static/\n\u2502   \u2514\u2500 with-sirv/\n\u251c\u2500 packages/         (library source \u2013 not detailed in evidence)\n\u251c\u2500 tests/            (test suite \u2013 not detailed)\n\u2514\u2500 other top\u2011level files (package.json, README, etc.)\n```\n\nThe **examples** directory is the primary source of documentation; each sub\u2011folder contains a self\u2011contained project with its own `README` and `package.json` (e.g., `examples/async-json/package.json` defines the start script `node index`\u202f[examples/async-json/package.json:3-3]).\n\n---\n\n## Installation & Quick Start  \n\nThe typical workflow for any Polka\u2011based example (and for the core library) is:\n\n```bash\n# Install dependencies\nnpm install\n\n# Development (with hot\u2011reload where applicable)\nnpm start\n\n# Production build (when the example provides one)\nnpm run build   # e.g., Next.js, After.js, Sapper examples\nnpm run start:prod   # start the production server\n```\n\nThese commands are reproduced verbatim in the various example READMEs (e.g., Async, Sub\u2011App, Next.js, etc.).  \n\nThe server listens on the port defined by the `PORT` environment variable (defaulting to `3000` in the examples). When using the Razzle + After.js example, the additional variables `RAZZLE_ASSETS_MANIFEST` and `RAZZLE_PUBLIC_DIR` are consulted by the build system.\n\n---\n\n## Public API & Core Logic  \n\n### Public API  \n\nThe repository does not expose a concrete list of exported symbols in the inspected evidence. Therefore, the exact public API surface cannot be enumerated from the available sources.\n\n> **Not established from inspected source.**\n\n### Core Logic (high\u2011level description)\n\n1. **Middleware Stack** \u2013 Polka maintains an ordered list of middleware functions. Each middleware receives `(req, res, next)` and may mutate `req` (as shown in the benchmark description) before calling `next()`\u202f[bench/readme.md:1-40].\n\n2. **Route Matching** \u2013 Simple path\u2011based routing is provided (`GET /`, `GET /users/:id`, etc.). The examples demonstrate typical handlers returning strings or JSON payloads.\n\n3. **Sub\u2011application Mounting** \u2013 A Polka instance can be attached to a base path, delegating all matching requests to the sub\u2011app (see the Sub\u2011Application example)\u202f[examples/sub-app/readme.md:1-29].\n\n4. **HTTPS Integration** \u2013 Polka can be passed to a native `https.createServer` instance, allowing TLS termination while keeping the same request handling logic\u202f[examples/with-https/readme.md:1-26].\n\n5. **Static Asset Middleware** \u2013 By plugging in `serve-static` or `sirv`, Polka serves files from a configurable `public` directory (examples)\u202f[examples/with-serve-static/readme.md:1-18]\u202f[examples/with-sirv/readme.md:1-18].\n\n6. **Extensibility** \u2013 Any Express\u2011compatible middleware (e.g., `body-parser`, `morgan`, Apollo Server) can be used, enabling JSON body parsing, request logging, and GraphQL endpoints\u202f[examples/with-body-parser/readme.md:1-27]\u202f[examples/with-morgan/readme.md:1-40]\u202f[examples/with-apollo/readme.md:1-37]\u202f[examples/with-graphql/readme.md:1-31].\n\n7. **Framework Integration** \u2013 Polka serves as the underlying HTTP server for higher\u2011level frameworks (Next.js, After.js, Sapper), allowing developers to keep the lightweight core while leveraging SSR and routing features\u202f[examples/with-nextjs/readme.md:1-18]\u202f[examples/with-afterjs/readme.md:1-30]\u202f[examples/with-sapper/readme.md:1-27].\n\n8. **Environment Configuration** \u2013 The server respects `PORT` (listening port) and, when used with Razzle, `RAZZLE_ASSETS_MANIFEST` / `RAZZLE_PUBLIC_DIR` for asset handling.\n\n---\n\n## License & Contribution  \n\n*The repository\u2019s licensing information is not present in the inspected evidence; therefore it cannot be reported here.*  \n\n---  \n\n**Enjoy building fast, minimal Node.js services with Polka!**",
+ "scores": {
+  "api_total": 7,
+  "api_covered": 3,
+  "api_coverage": 0.4286,
+  "script_total": 9,
+  "script_recall": 0.4444,
+  "env_total": 0,
+  "env_recall": null,
+  "command": {
+   "checked": 3,
+   "valid": 3,
+   "rate": 1.0,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 28,
+   "citations_valid": 28,
+   "citation_validity": 1.0,
+   "path_mentions": 2,
+   "paths_valid": 2,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 891,
+   "headings": 13,
+   "code_blocks": 2,
+   "tables": 2,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

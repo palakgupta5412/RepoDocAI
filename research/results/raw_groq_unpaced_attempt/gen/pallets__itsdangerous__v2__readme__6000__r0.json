@@ -1,0 +1,55 @@
+{
+ "repo": "pallets/itsdangerous",
+ "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+ "method": "v2",
+ "mode": "readme",
+ "budget": 6000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 5979.54,
+ "selection_ms": 2.898,
+ "input_tokens": 1766,
+ "output_tokens": 2564,
+ "total_tokens": 4330,
+ "context_bytes": 5979,
+ "index_bytes": 1032,
+ "selected_units": 9,
+ "available_units": 273,
+ "prompt_version": "grounded-v2",
+ "doc": "# ItsDangerous \u2013 Secure Data Signing for Python  \n\n<div align=\"center\"><img src=\"https://raw.githubusercontent.com/pallets/itsdangerous/refs/heads/stable/docs/_static/itsdangerous-name.svg\" alt=\"\" height=\"150\"></div>\n\n## Overview  \n\nItsDangerous provides helpers for **signing data** that will travel through untrusted environments (e.g., cookies, URLs, API payloads).  The signature guarantees that the payload has not been tampered with.  The library also supports optional **compression**, **base\u201164 URL\u2011safe encoding**, and **timestamped signatures** that can be automatically validated on load.  \n\n> \u201cVarious helpers to pass data to untrusted environments and to get it back safe and sound. Data is cryptographically signed to ensure that a token has not been tampered with.\u201d \u2013 README\u202f[1\u201140]  \n\nA minimal usage example (from the README) shows how to create a URL\u2011safe signed token and later verify it:\n\n```python\nfrom itsdangerous import URLSafeSerializer\nauth_s = URLSafeSerializer(\"secret key\", \"auth\")\ntoken = auth_s.dumps({\"id\": 5, \"name\": \"itsdangerous\"})\nprint(token)          # \u2192 eyJpZCI6NSwibmFtZSI6Iml0c2Rhbmdlcm91cyJ9.6YP6T0BaO67XP--9UzTrmurXSmg\n\ndata = auth_s.loads(token)\nprint(data[\"name\"])   # \u2192 itsdangerous\n```\n\n---\n\n## Supported Features  \n\n| Feature | Description | Evidence |\n|---------|-------------|----------|\n| **Basic signing** | Generate and verify a cryptographic signature for arbitrary payloads. | `Signer` class in `signer.py` (public API) |\n| **Timestamped signing** | Attach a creation timestamp and optionally reject expired signatures. | `TimestampSigner` extends `Signer` and adds `get_timestamp` / `unsign` that can raise `SignatureExpired`\u202f[timed.py:22\u201142] |\n| **URL\u2011safe serialization** | Compress (zlib) when beneficial, then base\u201164 encode so the token can be placed in URLs. | `URLSafeSerializerMixin` description\u202f[url_safe.py:15\u201135] |\n| **Custom serializers** | Plug in any object that implements `loads`/`dumps`; default is a compact JSON wrapper. | `_CompactJSON` in `_json.py`\u202f[_json.py:7\u201118] |\n| **Pluggable signing algorithms** | Base class `SigningAlgorithm` with concrete subclasses (`HMACAlgorithm`, `NoneAlgorithm`, etc.) | `SigningAlgorithm` definition\u202f[signer.py:15\u201128] |\n| **Exception hierarchy** | Specific exceptions for bad data, bad signatures, expired timestamps, etc. | `BadData`, `BadSignature`, `SignatureExpired`, \u2026\u202f[exc.py:7\u201119] |\n\n> No performance benchmarks, deployment instructions, or external dependencies are established from the inspected source.\n\n---\n\n## Technology Stack  \n\n| Layer | Technology |\n|-------|------------|\n| Language | **Python** (the entire source tree is pure Python) |\n| Runtime | CPython (no alternative runtimes referenced) |\n| Dependencies | Only the Python standard library (e.g., `hmac`, `hashlib`, `json`, `zlib`, `base64`, `datetime`, `time`). No third\u2011party packages are listed in the evidence. |\n\n---\n\n## Repository Structure  \n\n```\nroot/\n\u251c\u2500 .devcontainer/      # Development container configuration (2 files)\n\u251c\u2500 .github/            # GitHub workflows & templates (8 files)\n\u251c\u2500 docs/               # Documentation sources (16 files)\n\u251c\u2500 src/\n\u2502   \u2514\u2500 itsdangerous/\n\u2502       \u251c\u2500 _json.py                # Compact JSON wrapper\n\u2502       \u251c\u2500 encoding.py             # Byte/encoding helpers (want_bytes, \u2026)   [encoding.py:11\u201117]\n\u2502       \u251c\u2500 exc.py                  # Exception hierarchy (BadData, \u2026)        [exc.py:7\u201119]\n\u2502       \u251c\u2500 serializer.py           # Base `Serializer` class & protocols     [serializer.py:24\u201129]\n\u2502       \u251c\u2500 signer.py               # Core signing logic, algorithms          [signer.py:15\u201128]\n\u2502       \u251c\u2500 timed.py                # TimestampSigner & TimedSerializer        [timed.py:22\u201142]\n\u2502       \u251c\u2500 url_safe.py             # URL\u2011safe mixin & serializers            [url_safe.py:15\u201135]\n\u2502       \u2514\u2500 \u2026 (other helpers)\n\u251c\u2500 tests/               # Test suite (6 files)\n\u2514\u2500 README.md            # Project overview (excerpt shown above)\n```\n\nThe **public API inventory** (extracted from the source) lists the symbols that users are expected to import:\n\n- `want_bytes`, `base64_encode`, `base64_decode`, `int_to_bytes`, `bytes_to_int` \u2013 `encoding.py`\n- `BadData`, `BadSignature`, `BadTimeSignature`, `SignatureExpired`, `BadHeader`, `BadPayload` \u2013 `exc.py`\n- `is_text_serializer`, `Serializer` \u2013 `serializer.py`\n- `SigningAlgorithm`, `NoneAlgorithm`, `HMACAlgorithm`, `Signer` \u2013 `signer.py`\n- `TimestampSigner`, `TimedSerializer` \u2013 `timed.py`\n- `URLSafeSerializerMixin`, `URLSafeSerializer`, `URLSafeTimedSerializer` \u2013 `url_safe.py`\n\n---\n\n## Installation & Quick Start  \n\n*Installation* \u2013 The repository does not contain explicit installation instructions; the standard method for a pure\u2011Python package on PyPI would be `pip install itsdangerous`, but this is **not established from the inspected source**.\n\n*Quick start* \u2013 The README already provides a minimal example (see the code block in the **Overview** section). The same pattern works with the timestamped variant:\n\n```python\nfrom itsdangerous import URLSafeTimedSerializer\nserializer = URLSafeTimedSerializer(\"secret key\")\ntoken = serializer.dumps({\"user_id\": 42})\nprint(token)\n\n# Later, enforce a max age of 3600 seconds (1\u202fhour)\ndata = serializer.loads(token, max_age=3600)\nprint(data)\n```\n\n---\n\n## Public APIs & Core Logic  \n\n### Core Classes & Functions  \n\n| Symbol | Module | Role | Key Methods / Attributes | Evidence |\n|--------|--------|------|--------------------------|----------|\n| `want_bytes` | `encoding.py` | Normalises input to `bytes`. | `def want_bytes(s, encoding='utf-8', errors='strict')` | [encoding.py:11\u201117] |\n| `Signer` | `signer.py` | Base class that creates a signature (`sign`) and validates it (`unsign`). | `sign`, `unsign`, `derive_key`, `make_signer` | Public API list |\n| `SigningAlgorithm` | `signer.py` | Abstract algorithm for generating/verifying signatures. | `get_signature`, `verify_signature` (default uses `hmac.compare_digest`) | [signer.py:15\u201128] |\n| `HMACAlgorithm` | `signer.py` | Concrete `SigningAlgorithm` using HMAC\u2011SHA1 (implementation not shown but implied by name). | Inherits `get_signature` | Public API list |\n| `TimestampSigner` | `timed.py` | Extends `Signer` to embed a timestamp and raise `SignatureExpired` on stale tokens. | `get_timestamp`, `timestamp_to_datetime`, `unsign` (may raise) | [timed.py:22\u201142] |\n| `Serializer` | `serializer.py` | Generic serializer interface; can be subclassed to customise payload handling. | `loads`, `dumps`, `make_signer`, `iter_unsigners` | Public API list |\n| `URLSafeSerializerMixin` | `url_safe.py` | Mixin that adds optional zlib compression and base64 URL\u2011safe encoding to any `Serializer`. | `load_payload`, `dump_payload` (uses `_CompactJSON` by default) | [url_safe.py:15\u201135] |\n| `URLSafeSerializer` | `url_safe.py` | Concrete serializer that combines `Serializer` + `URLSafeSerializerMixin`. | Inherits `dumps`/`loads` with URL\u2011safe handling | Public API list |\n| `URLSafeTimedSerializer` | `url_safe.py` | Same as `URLSafeSerializer` but uses `TimestampSigner` for expiry support. | Inherits timestamp logic | Public API list |\n| Exception hierarchy (`BadData`, `BadSignature`, `SignatureExpired`, \u2026) | `exc.py` | Specific error types raised during loading/verification. | Each subclass of `Exception` with custom `__str__`. | [exc.py:7\u201119] |\n\n### How Signing Works (Simplified Flow)\n\n1. **Key Derivation** \u2013 `Signer` (or a subclass) derives a signing key from the user\u2011provided `secret_key`.  \n2. **Signature Generation** \u2013 The selected `SigningAlgorithm` (`HMACAlgorithm` by default) computes a binary signature via `get_signature(key, value)`.  \n3. **Payload Assembly** \u2013 The payload (often JSON\u2011encoded) is optionally compressed (`URLSafeSerializerMixin`) and base\u201164 URL\u2011safe encoded.  \n4. **Timestamp (optional)** \u2013 `TimestampSigner` appends the current Unix timestamp (`int(time.time())`) to the signed value.  \n5. **Verification** \u2013 `unsign` splits the token, recomputes the expected signature, and uses `hmac.compare_digest` (via `SigningAlgorithm.verify_signature`) to guard against timing attacks. If a timestamp is present, it is converted to a UTC `datetime` (`timestamp_to_datetime`) and compared against a user\u2011supplied `max_age`, raising `SignatureExpired` when appropriate.  \n\nAll cryptographic operations rely on the Python standard library (`hmac`, `hashlib`), ensuring no external native dependencies.\n\n---\n\n### Extensibility Points  \n\n- **Custom Serializers** \u2013 Provide any object with `loads(payload)` / `dumps(obj)` that satisfies the `_PDataSerializer` protocol (see `serializer.py`). The default is `_CompactJSON`, a thin wrapper around `json` that removes whitespace.  \n- **Alternative Signing Algorithms** \u2013 Subclass `SigningAlgorithm` and implement `get_signature`. Register it via `Signer(..., get_signature=MyAlgorithm())`.  \n- **Compression Threshold** \u2013 `URLSafeSerializerMixin` decides whether to compress based on payload size (implementation details not shown).  \n\n---\n\n## License & Contribution  \n\nThe README mentions the Pallets organization and a donation link, but the exact license text is **not established from the inspected source**.  \n\n---\n\n*This documentation is derived solely from the inspected repository contents and does not include any unverified or inferred information.*",
+ "scores": {
+  "api_total": 22,
+  "api_covered": 22,
+  "api_coverage": 1.0,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 0,
+  "env_recall": null,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 0,
+   "citations_valid": 0,
+   "citation_validity": null,
+   "path_mentions": 7,
+   "paths_valid": 7,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 1140,
+   "headings": 12,
+   "code_blocks": 3,
+   "tables": 3,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

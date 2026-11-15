@@ -1,0 +1,57 @@
+{
+ "repo": "miguelgrinberg/microblog",
+ "commit": "a975ef64864354867c88e0ed3a17ba7d17dca752",
+ "method": "v2",
+ "mode": "user_manual",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 6427.412,
+ "selection_ms": 1.334,
+ "input_tokens": 3735,
+ "output_tokens": 2597,
+ "total_tokens": 6332,
+ "context_bytes": 11989,
+ "index_bytes": 3593,
+ "selected_units": 42,
+ "available_units": 301,
+ "prompt_version": "grounded-v2",
+ "doc": "# Microblog \u2013 Quick\u2011Start User Manual  \n\n*Version corresponds to the 2024 edition of Miguel Grinberg\u2019s Flask Mega\u2011Tutorial.*  \n\n---  \n\n## 1. Introduction  \n\nMicroblog is a Flask\u2011based example application that demonstrates a full\u2011stack web app with user authentication, posting, following, searching, and background tasks. The public API surface is defined in the **app** package and includes:\n\n| Module | Exported symbols (exact names) |\n|--------|--------------------------------|\n| `app/__init__.py` | `create_app`, `get_locale` |\n| `app/api/auth.py` | `verify_password`, `basic_auth_error`, `verify_token`, `token_auth_error` |\n| `app/api/errors.py` | `error_response`, `bad_request`, `handle_exception` |\n| `app/api/tokens.py` | `get_token`, `revoke_token` |\n| `app/api/users.py` | `get_user`, `get_users`, `get_followers`, `get_following`, `create_user`, `update_user` |\n| `app/auth/email.py` | `send_password_reset_email` |\n| `app/auth/forms.py` | `LoginForm`, `RegistrationForm`, `ResetPasswordRequestForm`, `ResetPasswordForm` |\n| `app/auth/routes.py` | `login`, `logout`, `register`, `reset_password_request`, `reset_password` |\n| `app/main/forms.py` | `EditProfileForm`, `EmptyForm`, `PostForm`, `SearchForm`, `MessageForm` |\n| `app/main/routes.py` | `index`, `explore`, `user`, `user_popup`, `edit_profile`, `follow`, `unfollow`, `translate_text`, `search`, `send_message`, `messages`, `export_posts`, `notifications` |\n| `app/models.py` | `User`, `Post`, `Message`, `Notification`, `Task`, plus mixins |\n| `app/search.py` | `add_to_index`, `remove_from_index`, `query_index` |\n| `app/tasks.py` | `export_posts` |\n| `app/translate.py` | `translate` |\n| `config.py` | `Config` |\n| `microblog.py` | `make_shell_context` |\n\nThese symbols are referenced throughout the code base (e.g., the token endpoint `get_token` is defined in `app/api/tokens.py`\u202f[app/api/tokens.py:6-11]).\n\n---  \n\n## 2. Prerequisites  \n\n| Requirement | Reason / Evidence |\n|-------------|-------------------|\n| **Docker** (engine \u2265\u202f20) | The repository ships a `Dockerfile` that builds the application image\u202f[Dockerfile:1-16]. |\n| **Git** (to obtain the source) | Needed to clone the repository (standard practice). |\n| **Python\u202f3.11+** (if you prefer to run locally) | The Docker base image is `python:slim`; the same interpreter is required for a native run. |\n| **A supported relational database** (e.g., PostgreSQL) | The app uses SQLAlchemy and includes Alembic migrations, implying a DB backend. |\n| **Redis** (for background jobs) | The `redis` Python package is listed in `requirements.txt`\u202f[requirements.txt:1-54]. |\n| **Elasticsearch** (optional, for full\u2011text search) | The `elasticsearch` package appears in `requirements.txt`\u202f[requirements.txt:1-54]. |\n\n---  \n\n## 3. Clone the Repository  \n\n> **Note:** The exact remote URL is not provided in the inspected source.  \n> **Action:** Use the URL of the repository you have access to.\n\n```\ngit clone <repository\u2011url>\ncd microblog            # work from the repository root\n```\n\n*If the URL is unknown, the step above is **Not established from inspected source**.*\n\n---  \n\n## 4. Environment Variables  \n\nThe application reads the following variables (values are supplied at runtime; **do not** hard\u2011code them in the source).  \n\n| Variable | Purpose |\n|----------|---------|\n| `DATABASE_URL` | SQLAlchemy database connection string |\n| `ELASTICSEARCH_URL` | URL of the Elasticsearch service |\n| `LOG_TO_STDOUT` | Enable logging to stdout when set |\n| `MAIL_PASSWORD` | SMTP password |\n| `MAIL_PORT` | SMTP server port |\n| `MAIL_SERVER` | SMTP server hostname |\n| `MAIL_USERNAME` | SMTP user name |\n| `MAIL_USE_TLS` | Enable TLS for SMTP |\n| `MS_TRANSLATOR_KEY` | Microsoft Translator API key |\n| `REDIS_URL` | Redis connection URL |\n| `SECRET_KEY` | Flask secret key |\n| `SERVER_NAME` | Optional Flask server name |\n\nThese names are defined in the code base (e.g., `config.py` reads them via `os.getenv`)\u202f[config.py:1-1]; the exact list is taken from the **Environment variable names** requirement.\n\n---  \n\n## 5. Dependency Installation  \n\nThe Docker image installs dependencies with the following command (see `Dockerfile`):\n\n```bash\npip install -r requirements.txt\n```\n\n*Citation:* `Dockerfile` copies `requirements.txt` and runs `pip install -r requirements.txt`\u202f[Dockerfile:1-16].  \n\nIf you run the app **outside Docker**, execute the same command from the repository root after creating a virtual environment:\n\n```bash\npython -m venv venv\nsource venv/bin/activate      # on Windows: venv\\Scripts\\activate\npip install -r requirements.txt\n```\n\n---  \n\n## 6. Startup Commands  \n\n### 6.1. Using Docker (recommended)\n\n1. **Build the image** (run from the repository root):\n\n   ```bash\n   docker build -t microblog .\n   ```\n\n   *Citation:* The `Dockerfile` defines the build steps\u202f[Dockerfile:1-16].\n\n2. **Run the container** (exposes Flask on port\u202f5000):\n\n   ```bash\n   docker run -p 5000:5000 \\\n       -e DATABASE_URL=<your\u2011db\u2011url> \\\n       -e SECRET_KEY=<your\u2011secret> \\\n       -e MAIL_SERVER=... \\\n       ... \\\n       microblog\n   ```\n\n   The container\u2019s entrypoint is `boot.sh` (made executable in the Dockerfile)\u202f[Dockerfile:1-16].\n\n### 6.2. Running Locally (without Docker)\n\n> The following steps are inferred from the Dockerfile and typical Flask conventions; they are **Not established from inspected source** but are consistent with the project's layout.\n\n1. **Set the Flask application entry point**  \n\n   ```bash\n   export FLASK_APP=microblog.py\n   ```\n\n   *Citation:* `Dockerfile` sets `ENV FLASK_APP microblog.py`\u202f[Dockerfile:1-16].\n\n2. **Compile translation catalogs** (optional, required for i18n):\n\n   ```bash\n   flask translate compile\n   ```\n\n   *Citation:* The Dockerfile runs this command during image build\u202f[Dockerfile:1-16].\n\n3. **Apply database migrations** (if you have a DB ready):\n\n   ```bash\n   flask db upgrade\n   ```\n\n   *Note:* The `flask db` command is provided by Flask\u2011Migrate, which is listed in `requirements.txt`.\n\n4. **Start the development server**:\n\n   ```bash\n   flask run --host=0.0.0.0 --port=5000\n   ```\n\nAll commands above should be executed from the **repository root** (the directory that contains `app/`, `microblog.py`, `requirements.txt`, etc.).\n\n---  \n\n## 7. Troubleshooting  \n\n| Symptom | Possible Cause | Suggested Fix |\n|---------|----------------|---------------|\n| **`ImportError: No module named flask`** | Dependencies not installed | Re\u2011run `pip install -r requirements.txt` in the active virtual environment or rebuild the Docker image. |\n| **Application fails to start, complaining about missing `DATABASE_URL`** | Required environment variable not set | Export `DATABASE_URL` (e.g., `export DATABASE_URL=postgresql://user:pass@host/dbname`) before running. |\n| **404 errors on API routes** | Blueprint not registered or `FLASK_APP` points to wrong module | Ensure `FLASK_APP=microblog.py` and that `create_app` registers the `api` blueprint (see `app/__init__.py`). |\n| **`OperationalError` from Redis** | `REDIS_URL` missing or Redis server not reachable | Provide a valid `REDIS_URL` and verify the Redis service is running. |\n| **`ConnectionError` to Elasticsearch** | `ELASTICSEARCH_URL` incorrect or service down | Check the URL and that Elasticsearch is reachable. |\n| **`PermissionError` when writing logs** | `LOG_TO_STDOUT` not set and log file path unwritable | Set `LOG_TO_STDOUT=1` to log to stdout, or adjust file permissions. |\n| **`flask translate compile` fails** | Missing `babel` configuration files | Verify that the `translations/` directory exists (part of the tutorial) and that `Babel` is installed (present in `requirements.txt`). |\n| **Docker container exits immediately** | Entry point script `boot.sh` missing executable flag | The Dockerfile already runs `chmod a+x boot.sh`\u202f[Dockerfile:1-16]; if you rebuilt manually, ensure the flag is set. |\n| **Background task (e.g., `export_posts`) never runs** | RQ worker not started | Start an RQ worker in a separate container or terminal: `rq worker` (requires `REDIS_URL`). |\n\nIf a problem is not covered above, consult the Flask Mega\u2011Tutorial documentation or the source code for the relevant module (e.g., `app/api/tokens.py` for token handling\u202f[app/api/tokens.py:6-11]).\n\n---  \n\n**End of manual**.",
+ "scores": {
+  "api_total": 74,
+  "api_covered": 58,
+  "api_coverage": 0.7838,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 12,
+  "env_recall": 1.0,
+  "command": {
+   "checked": 2,
+   "valid": 2,
+   "rate": 1.0,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 5,
+   "citations_valid": 5,
+   "citation_validity": 1.0,
+   "path_mentions": 20,
+   "paths_valid": 19,
+   "path_validity": 0.95,
+   "unverified_paths": [
+    "translations/"
+   ],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 1091,
+   "headings": 10,
+   "code_blocks": 9,
+   "tables": 4,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

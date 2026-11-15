@@ -1,0 +1,55 @@
+{
+ "repo": "expressjs/express",
+ "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+ "method": "v2",
+ "mode": "readme",
+ "budget": 2000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 5701.59,
+ "selection_ms": 3.117,
+ "input_tokens": 824,
+ "output_tokens": 2330,
+ "total_tokens": 3154,
+ "context_bytes": 1957,
+ "index_bytes": 624,
+ "selected_units": 1,
+ "available_units": 539,
+ "prompt_version": "grounded-v2",
+ "doc": "# Express \u2013 Fast, unopinionated, minimalist web framework for **Node.js**\n\n## Overview\nExpress is a lightweight web framework for **Node.js** that provides a thin layer of fundamental web\u2011application features without imposing a heavy structure. The official README begins with the Express logo and the tagline:\n\n> **Fast, unopinionated, minimalist web framework for Node.js**\u3010Readme.md:1-8\u3011  \n\nThe repository also contains a table of contents linking to typical sections such as Installation, Features, Quick Start, and Community resources\u3010Readme.md:9-30\u3011.\n\n---\n\n## Supported Features\nBased on the public symbols exported by the library, Express supports the following core capabilities:\n\n| Feature | Public API (source) |\n|---------|---------------------|\n| **Routing** \u2013 definition of routes and HTTP verbs | `Route`, `Router`, `application`\u3010lib/express.js\u3011 |\n| **Request/Response objects** \u2013 enriched wrappers around Node\u2019s `http.IncomingMessage` and `http.ServerResponse | `request`, `response`\u3010lib/express.js\u3011 |\n| **Built\u2011in middleware** for parsing request bodies | `json`, `raw`, `text`, `urlencoded`\u3010lib/express.js\u3011 |\n| **Static file serving** | `static`\u3010lib/express.js\u3011 |\n| **ETag handling** | `compileETag`, `etag`, `wetag`\u3010lib/utils.js\u3011 |\n| **Query\u2011string parsing** | `compileQueryParser`\u3010lib/utils.js\u3011 |\n| **Trust proxy configuration** | `compileTrust`\u3010lib/utils.js\u3011 |\n| **HTTP method list** | `methods`\u3010lib/utils.js\u3011 |\n| **Content\u2011type normalization** | `normalizeType`, `normalizeTypes`, `setCharset`\u3010lib/utils.js\u3011 |\n| **View rendering helper** | `fn` (from `view.js`)\u3010lib/view.js\u3011 |\n\n*No additional features are documented in the inspected source.*\n\n---\n\n## Technology Stack\n| Layer | Technology |\n|-------|------------|\n| Runtime | **Node.js** (environment variable `NODE_ENV`, `NO_DEPRECATION` are recognized) |\n| Language | JavaScript (CommonJS / ES\u2011modules) |\n| Package manager | npm (standard for Node.js projects) \u2013 *the presence of a `package.json` is implied by the typical Node.js layout but not explicitly shown in the inspected files.* |\n\n---\n\n## Repository Structure\n```\n/                \u2013 10 top\u2011level files (e.g., README, package.json, etc.)\n/.github/        \u2013 6 CI / workflow files\n/examples/       \u2013 80 example applications demonstrating usage\n/lib/            \u2013 6 core source files (express.js, utils.js, view.js, request.js, \u2026)\n/test/           \u2013 114 test suites covering the public API\n```\nThe most important source files for developers are under **`lib/`**:\n\n* `lib/express.js` \u2013 exports the main application factory, router, middleware helpers, and request/response objects.  \n* `lib/utils.js` \u2013 utility functions for ETag, query parsing, trust proxy, etc.  \n* `lib/view.js` \u2013 view\u2011related helper (`fn`).  \n* `lib/request.js` \u2013 request\u2011related getters (e.g., query parser, trust proxy, subdomain offset)\u3010Routes\u3011.\n\n---\n\n## Installation & Quick Start\n\n> **Note:** The exact installation command is not present in the inspected source. The typical approach for a Node.js package is `npm install express`, but this is *not established from the inspected source*.\n\n### Minimal \u201cHello World\u201d example (taken directly from the README)\n\n```js\nimport express from 'express'\n\nconst app = express()\n\n// Define a simple route\napp.get('/', (req, res) => {\n  res.send('Hello World!')\n})\n\n// Start the server\napp.listen(3000, () => {\n  console.log('Server listening on http://localhost:3000')\n})\n```\nThe snippet shows the import of the default export (`express`), creation of an application instance, a basic GET route, and listening on port\u202f3000. This aligns with the public API symbols `application`, `Router`, and `request/response` objects\u3010Readme.md:31-38\u3011.\n\n---\n\n## Public APIs & Core Logic\n\n### Core Export (`express`)\n\n| Export | Description | Source |\n|--------|-------------|--------|\n| `application` | The main Express app object (function that can be invoked as a request handler). | \u3010lib/express.js\u3011 |\n| `Router` | Mini\u2011application used for modular route handling. | \u3010lib/express.js\u3011 |\n| `request` | Prototype augmentation for the incoming request object. | \u3010lib/express.js\u3011 |\n| `response` | Prototype augmentation for the outgoing response object. | \u3010lib/express.js\u3011 |\n| `static` | Middleware to serve static assets from a directory. | \u3010lib/express.js\u3011 |\n| `json` | Middleware that parses incoming JSON payloads. | \u3010lib/express.js\u3011 |\n| `raw` | Middleware that parses raw request bodies. | \u3010lib/express.js\u3011 |\n| `text` | Middleware that parses text bodies. | \u3010lib/express.js\u3011 |\n| `urlencoded` | Middleware that parses URL\u2011encoded form data. | \u3010lib/express.js\u3011 |\n\n### Utility Functions (`lib/utils.js`)\n\n| Function | Role |\n|----------|------|\n| `compileETag` / `etag` / `wetag` | Generate or configure ETag headers. |\n| `compileQueryParser` | Build a query\u2011string parser based on configuration. |\n| `compileTrust` | Create a trust\u2011proxy function from settings. |\n| `methods` | Array of HTTP methods supported by Express. |\n| `normalizeType` / `normalizeTypes` | Normalise MIME types for response handling. |\n| `setCharset` | Append charset information to a MIME type. |\n\n*(All listed in the public API inventory for `lib/utils.js`.)*\n\n### View Helper (`lib/view.js`)\n\n| Export | Purpose |\n|--------|---------|\n| `fn` | Internal helper used when rendering view templates. |\n\n### Request\u2011related Getters (`lib/request.js`)\n\nThe request module defines several getter properties that expose configuration values such as the query parser, trust\u2011proxy status, and subdomain offset. These are part of the public request API\u3010Routes\u3011.\n\n---\n\n## How Express Works (high\u2011level)\n\n1. **Application Factory** \u2013 Calling the default export (`express()`) creates an *application* function that is also a request handler. Internally it composes a stack of middleware functions.\n2. **Router Layer** \u2013 `Router()` creates an isolated middleware/router instance that can be mounted on the main app or other routers, enabling modular route definitions.\n3. **Middleware Execution** \u2013 Each request traverses the middleware stack in the order they were added. Built\u2011in parsers (`json`, `urlencoded`, `raw`, `text`) transform the request body before user\u2011defined handlers run.\n4. **Response Helpers** \u2013 The `response` prototype provides methods such as `send`, `json`, `status`, and `render` (via the view helper) to simplify response construction.\n5. **Utility Configuration** \u2013 Functions in `utils.js` compile configuration options (e.g., ETag generation, query parsing, trust proxy) into efficient runtime helpers that the core request/response logic invokes.\n\nThese components are assembled from the symbols listed above; no additional implementation details are present in the inspected evidence.\n\n---\n\n### Disclaimer\nAll information above is derived solely from the inspected repository files. Where the source does not explicitly provide a fact (e.g., exact npm install command, license text, or performance metrics), the documentation notes that the detail is *not established from inspected source*. No features, commands, or performance claims have been invented beyond what the evidence shows.",
+ "scores": {
+  "api_total": 30,
+  "api_covered": 20,
+  "api_coverage": 0.6667,
+  "script_total": 6,
+  "script_recall": 0.1667,
+  "env_total": 1,
+  "env_recall": 1.0,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 0,
+   "citations_valid": 0,
+   "citation_validity": null,
+   "path_mentions": 8,
+   "paths_valid": 8,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 984,
+   "headings": 14,
+   "code_blocks": 2,
+   "tables": 5,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

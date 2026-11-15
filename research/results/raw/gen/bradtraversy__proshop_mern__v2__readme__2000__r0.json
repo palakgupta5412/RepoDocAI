@@ -1,0 +1,55 @@
+{
+ "repo": "bradtraversy/proshop_mern",
+ "commit": "1d20b5b09e796e2f00779306c390360e9e573276",
+ "method": "v2",
+ "mode": "readme",
+ "budget": 2000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 5616.99,
+ "selection_ms": 1.347,
+ "input_tokens": 780,
+ "output_tokens": 2405,
+ "total_tokens": 3185,
+ "context_bytes": 1932,
+ "index_bytes": 559,
+ "selected_units": 4,
+ "available_units": 210,
+ "prompt_version": "grounded-v2",
+ "doc": "# proshop_mern  \n\n**A full\u2011stack MERN (MongoDB, Express, React, Node) example shop application.**  \n\n---  \n\n## Overview  \n\n`proshop_mern` is a web shop built with the MERN stack. It provides a React front\u2011end for browsing products, managing a shopping cart, and placing orders, while an Express/Node back\u2011end supplies a REST\u2011style API backed by MongoDB.  \n\nKey capabilities that can be seen from the source include:  \n\n| Area | Public symbols / routes |\n|------|--------------------------|\n| **Cart** | `addToCart`, `removeFromCart`, `savePaymentMethod`, `saveShippingAddress` |\n| **Orders** | `createOrder`, `deliverOrder`, `getOrderDetails`, `listMyOrders`, `listOrders`, `payOrder` |\n| **Products** | `createProduct`, `createProductReview`, `deleteProduct`, `listProductDetails`, `listProducts`, `listTopProducts`, `updateProduct` |\n| **Order creation endpoint** | `POST /api/orders` (handled by `addOrderItems`) |\n\nThese symbols are exported from the front\u2011end action modules (e.g., `frontend/src/actions/*.js`) and are used throughout the UI to dispatch Redux actions. The back\u2011end implements the order creation logic in `backend/controllers/orderController.js`\u3010backend/controllers/orderController.js:1-30\u3011.\n\n---  \n\n## Supported Features  \n\n* **Product catalogue** \u2013 list all products, view details, see top\u2011rated items, and create/update/delete products (admin).  \n* **Product reviews** \u2013 submit a review for a product.  \n* **Shopping cart** \u2013 add items, remove items, persist shipping address and selected payment method.  \n* **Order workflow** \u2013 create an order, pay for it, mark it as delivered, and view order history (personal and all orders).  \n* **Persistence** \u2013 data stored in MongoDB; connection handled by `connectDB`.  \n* **Environment\u2011driven configuration** \u2013 JWT secret, MongoDB URI, PayPal client ID, server port, etc., are read from environment variables.  \n\n---  \n\n## Technology Stack  \n\n| Layer | Technology |\n|-------|------------|\n| **Database** | MongoDB (accessed via Mongoose) |\n| **Server** | Node.js + Express.js |\n| **Client** | React (created with `create\u2011react\u2011app`) |\n| **State management** | Redux (action creators listed above) |\n| **Payments** | PayPal (client ID read from `PAYPAL_CLIENT_ID`) |\n| **Authentication** | JSON Web Tokens (`JWT_SECRET`) |\n\n---  \n\n## Project Structure  \n\n```\nproshop_mern/\n\u251c\u2500 backend/          # Express API, models, controllers, config\n\u2502   \u251c\u2500 config/\n\u2502   \u2502   \u2514\u2500 db.js                 # MongoDB connection (see below)\n\u2502   \u251c\u2500 controllers/\n\u2502   \u2502   \u2514\u2500 orderController.js    # Order creation logic\n\u2502   \u2514\u2500 ...                       # other routes, models, middleware\n\u251c\u2500 frontend/         # React UI\n\u2502   \u251c\u2500 src/\n\u2502   \u2502   \u251c\u2500 actions/\n\u2502   \u2502   \u2502   \u251c\u2500 cartActions.js      # addToCart, removeFromCart, \u2026\n\u2502   \u2502   \u2502   \u251c\u2500 orderActions.js     # createOrder, payOrder, \u2026\n\u2502   \u2502   \u2502   \u2514\u2500 productActions.js   # listProducts, createProduct, \u2026\n\u2502   \u2502   \u2514\u2500 ...                     # components, reducers, screens\n\u2502   \u2514\u2500 package.json               # scripts, dependencies\n\u251c\u2500 uploads/           # folder for uploaded files (e.g., product images)\n\u2514\u2500 package.json       # root scripts for starting back\u2011end\n```\n\n* The **backend** contains the API implementation, including the database connector (`backend/config/db.js`).  \n* The **frontend** holds the React application and Redux action creators.  \n* The **uploads** directory is used for storing user\u2011uploaded assets.  \n\n---  \n\n## Installation & Quick Start  \n\n> **Prerequisites** \u2013 Node.js (v14+ recommended) and npm/yarn.  \n\n1. **Clone the repository**  \n\n   ```bash\n   git clone <repo\u2011url>\n   cd proshop_mern\n   ```\n\n2. **Set required environment variables** (example using a `.env` file at the project root):  \n\n   ```env\n   MONGO_URI=your_mongodb_connection_string\n   JWT_SECRET=your_jwt_secret\n   PAYPAL_CLIENT_ID=your_paypal_client_id\n   PORT=5000                # optional, defaults to 5000\n   NODE_ENV=development\n   PUBLIC_URL=          # optional, for front\u2011end asset base path\n   ```\n\n3. **Install back\u2011end dependencies**  \n\n   ```bash\n   cd backend\n   npm install\n   ```\n\n4. **Install front\u2011end dependencies**  \n\n   ```bash\n   cd ../frontend\n   npm install\n   ```\n\n5. **Start the servers**  \n\n   *Back\u2011end* \u2013 the root `package.json` defines a start script that runs the server with Node:  \n\n   ```bash\n   npm start                     # runs `node backend/server`\u3010package.json:8-8\u3011\n   ```\n\n   *Front\u2011end* \u2013 the front\u2011end `package.json` uses `react\u2011scripts start`:  \n\n   ```bash\n   npm start                     # runs `react-scripts start`\u3010frontend/package.json:25-25\u3011\n   ```\n\n   The API will be available at `http://localhost:<PORT>/api/...` (default `5000`) and the React UI at `http://localhost:3000`.\n\n---  \n\n## Public API & Core Logic  \n\n### Front\u2011end Action Creators  \n\n| Module | Exported symbols |\n|--------|-----------------|\n| `frontend/src/actions/cartActions.js` | `addToCart`, `removeFromCart`, `savePaymentMethod`, `saveShippingAddress` |\n| `frontend/src/actions/orderActions.js` | `createOrder`, `deliverOrder`, `getOrderDetails`, `listMyOrders`, `listOrders`, `payOrder` |\n| `frontend/src/actions/productActions.js` | `createProduct`, `createProductReview`, `deleteProduct`, `listProductDetails`, `listProducts`, `listTopProducts`, `updateProduct` |\n\nThese functions are dispatched by UI components to interact with the back\u2011end API.\n\n### Back\u2011end Core Modules  \n\n* **Database connection** \u2013 `backend/config/db.js` creates a Mongoose connection using `process.env.MONGO_URI` and logs the host on success. Errors cause the process to exit.  \n\n  ```js\n  import mongoose from 'mongoose'\n\n  const connectDB = async () => {\n    try {\n      const conn = await mongoose.connect(process.env.MONGO_URI, {\n        useUnifiedTopology: true,\n        useNewUrlParser: true,\n        useCreateIndex: true,\n      })\n      console.log(`MongoDB Connected: ${conn.connection.host}`.cyan.underline)\n    } catch (error) {\n      console.error(`Error: ${error.message}`.red.underline.bold)\n      process.exit(1)\n    }\n  }\n\n  export default connectDB\n  ```  \n  (source:\u3010backend/config/db.js:1-18\u3011)\n\n* **Order creation controller** \u2013 `addOrderItems` validates the request body, constructs a new `Order` document, and saves it. The route is documented as `POST /api/orders` and is protected (private).  \n\n  ```js\n  // @desc    Create new order\n  // @route   POST /api/orders\n  // @access  Private\n  const addOrderItems = asyncHandler(async (req, res) => {\n    const {\n      orderItems,\n      shippingAddress,\n      paymentMethod,\n      itemsPrice,\n      taxPrice,\n      shippingPrice,\n      totalPrice,\n    } = req.body\n\n    if (orderItems && orderItems.length === 0) {\n      res.status(400)\n      throw new Error('No order items')\n      return\n    } else {\n      const order = new Order({\n        orderItems,\n        user: req.user._id,\n        shippingAddress,\n        paymentMethod,\n        itemsPrice,\n        taxPrice,\n        shippingPrice,\n        // \u2026\n  ```  \n  (source:\u3010backend/controllers/orderController.js:1-30\u3011)\n\nThese modules constitute the core business logic for persisting orders and connecting the application to MongoDB.\n\n---  \n\n### Environment Variables  \n\n| Variable | Purpose |\n|----------|---------|\n| `MONGO_URI` | MongoDB connection string (used by `connectDB`). |\n| `JWT_SECRET` | Secret key for signing JSON Web Tokens (authentication). |\n| `PAYPAL_CLIENT_ID` | PayPal client identifier for payment integration. |\n| `PORT` | Port on which the Express server listens. |\n| `NODE_ENV` | Node environment (`development` or `production`). |\n| `PUBLIC_URL` | Base URL for serving static assets (used by the front\u2011end). |\n\n---  \n\n## License  \n\n*Not established from inspected source.*  ",
+ "scores": {
+  "api_total": 127,
+  "api_covered": 17,
+  "api_coverage": 0.1339,
+  "script_total": 10,
+  "script_recall": 0.3,
+  "env_total": 6,
+  "env_recall": 1.0,
+  "command": {
+   "checked": 2,
+   "valid": 2,
+   "rate": 1.0,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 0,
+   "citations_valid": 0,
+   "citation_validity": null,
+   "path_mentions": 6,
+   "paths_valid": 6,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 912,
+   "headings": 11,
+   "code_blocks": 9,
+   "tables": 4,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "repo": "bradtraversy/proshop_mern",
+ "commit": "1d20b5b09e796e2f00779306c390360e9e573276",
+ "method": "v2",
+ "mode": "readme",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 5868.301,
+ "selection_ms": 1.378,
+ "input_tokens": 3131,
+ "output_tokens": 2581,
+ "total_tokens": 5712,
+ "context_bytes": 11986,
+ "index_bytes": 3341,
+ "selected_units": 12,
+ "available_units": 210,
+ "prompt_version": "grounded-v2",
+ "doc": "# ProShop eCommerce Platform  \n\n**Overview**  \nProShop is a full\u2011stack eCommerce application built with the MERN stack (MongoDB, Express, React, Node) and Redux for state management. The repository contains a deprecated version of the project; a newer version is referenced in the original README. The app includes a product catalog, shopping cart, user authentication, order processing, and PayPal/credit\u2011card payment integration.  \n\n> *\u201ceCommerce platform built with the MERN stack & Redux.\u201d* \u2013\u202f[README.md:1-3]  \n\n---\n\n## Supported Features  \n\n| Feature | Description |\n|--------|-------------|\n| Shopping cart | Add, remove items; persist cart state. |\n| Product reviews & ratings | Users can submit reviews for products. |\n| Top products carousel | Endpoint `/top` returns highest\u2011rated items. |\n| Pagination & search | Products list supports `pageNumber` and `keyword` query parameters. |\n| User profile & order history | Authenticated users can view and manage their orders. |\n| Admin product & user management | Admins can create, update, delete products and users. |\n| Order delivery tracking | Admins can mark orders as delivered. |\n| Checkout flow | Shipping address, payment method, order summary. |\n| PayPal / credit\u2011card integration | Client ID exposed via `/api/config/paypal`. |\n| Database seeder | Sample product and user data provided in `backend/data/`. |\n\n(Feature list taken directly from the project README) \u2013\u202f[README.md:7-30]  \n\n---\n\n## Technology Stack  \n\n| Layer | Technology |\n|-------|------------|\n| **Backend** | Express.js, Node.js (ES\u202fModules) |\n| **Database** | MongoDB (via Mongoose) |\n| **Frontend** | React (Create\u2011React\u2011App) |\n| **State Management** | Redux |\n| **Payments** | PayPal SDK |\n| **Authentication** | JSON Web Tokens (JWT) |\n| **Environment Variables** | `JWT_SECRET`, `MONGO_URI`, `NODE_ENV`, `PAYPAL_CLIENT_ID`, `PORT`, `PUBLIC_URL` (as documented) |\n\n---\n\n## Repository Structure  \n\n```\nroot/\n\u2502  README.md\n\u2502  package.json          \u2190 defines start script for backend\n\u2502  ... (5 files total)\n\nbackend/\n\u2502  server.js             \u2190 Express entry point, defines routes\n\u2502  config/\n\u2502     db.js              \u2190 MongoDB connection logic\n\u2502  controllers/\n\u2502     orderController.js\n\u2502     productController.js\n\u2502     userController.js\n\u2502  middleware/\n\u2502     authMiddleware.js\n\u2502  models/\n\u2502     orderModel.js\n\u2502  routes/\n\u2502     productRoutes.js\n\u2502     uploadRoutes.js\n\u2502     userRoutes.js\n\u2502  data/\n\u2502     products.js\n\u2502     users.js\n\u2502  ... (18 files total)\n\nfrontend/\n\u2502  src/\n\u2502     actions/          \u2190 Redux action creators (cart, order, product, user)\n\u2502     constants/        \u2190 Action type constants\n\u2502     reducers/         \u2190 Redux reducers\n\u2502     serviceWorker.js\n\u2502  ... (61 files total)\n\nuploads/                \u2190 Sample screenshots and uploaded assets\n```\n\n(Directory layout extracted from the evidence) \u2013\u202f[Directory layout (top level)]  \n\n---\n\n## Installation & Quick Start  \n\n1. **Clone the repository**  \n   ```bash\n   git clone https://github.com/bradtraversy/proshop_mern.git\n   cd proshop_mern\n   ```\n\n2. **Backend**  \n   *The root `package.json` defines the start script for the backend:*  \n\n   ```bash\n   npm start                # runs `node backend/server`  \u2013\u202f[package.json:8-8]\n   ```\n\n   The server expects the environment variables listed above (e.g., `MONGO_URI`, `JWT_SECRET`).  \n\n   *Database connection logic* is implemented in `backend/config/db.js` and uses `process.env.MONGO_URI` \u2013\u202f[backend/config/db.js:1-18].\n\n3. **Frontend**  \n   The frontend was bootstrapped with Create\u2011React\u2011App. Its start script is defined in `frontend/package.json` as `react\u2011scripts start` \u2013\u202f[frontend/package.json:25-25].\n\n   ```bash\n   cd frontend\n   npm start                # runs `react-scripts start`\n   ```\n\n   The app will be available at `http://localhost:3000` \u2013\u202f[frontend/README.md:1-40].\n\n4. **Running the full stack**  \n   Start the backend (`npm start` from the repository root) and, in a separate terminal, start the frontend (`npm start` inside `frontend`). The React client will proxy API requests to the Express server (default proxy configuration is part of the CRA setup).\n\n> **Note:** The repository is marked as deprecated; a newer version exists elsewhere. No guarantee of continued support. \u2013\u202f[README.md:5-7]  \n\n---\n\n## Public APIs (Backend)  \n\n| HTTP Method | Path | Purpose | Implementation |\n|-------------|------|---------|----------------|\n| **GET** | `/api/config/paypal` | Returns PayPal client ID for the frontend. | Defined in `backend/server.js` \u2013\u202f[backend/server.js: GET /api/config/paypal] |\n| **GET** | `/` | Health\u2011check / default route. | Defined in `backend/server.js` \u2013\u202f[backend/server.js: GET /] |\n| **GET** | `*` | Catch\u2011all route (serves React build in production). | Defined in `backend/server.js` \u2013\u202f[backend/server.js: GET *] |\n| **GET** | `/api/products/top` | Retrieves top\u2011rated products. | Implemented in `backend/routes/productRoutes.js` \u2013\u202f[backend/routes/productRoutes.js: GET /top] |\n| **POST** | `/api/upload` | Handles file uploads (e.g., product images). | Implemented in `backend/routes/uploadRoutes.js` \u2013\u202f[backend/routes/uploadRoutes.js: POST /] |\n| **POST** | `/api/users/login` | Authenticates a user and returns a JWT. | Implemented in `backend/routes/userRoutes.js` \u2013\u202f[backend/routes/userRoutes.js: POST /login] |\n\n### Core Backend Logic  \n\n* **Database Connection** \u2013 `connectDB` establishes a Mongoose connection using `MONGO_URI` and logs the host on success \u2013\u202f[backend/config/db.js:1-18].\n\n* **Authentication** \u2013 `authUser` validates credentials, generates a JWT via `generateToken`, and returns user data \u2013\u202f[backend/controllers/userController.js:1-30].\n\n* **Authorization Middleware** \u2013 `protect` (not shown) and `admin` ensure routes are accessed by authenticated users and admins respectively \u2013\u202f[backend/middleware/authMiddleware.js:31-42].\n\n* **Product Listing** \u2013 `getProducts` supports pagination (`pageSize = 10`) and keyword search (`$regex`) and returns `{ products, page, pages }` \u2013\u202f[backend/controllers/productController.js:1-30].\n\n* **Order Creation** \u2013 `addOrderItems` creates a new `Order` document, linking it to `req.user._id` and validating that `orderItems` is non\u2011empty \u2013\u202f[backend/controllers/orderController.js:1-30].\n\n* **Order Model** \u2013 Mongoose schema defines fields such as `orderItems`, `shippingAddress`, `paymentMethod`, price breakdown, and delivery status (`isDelivered`, `deliveredAt`) \u2013\u202f[backend/models/orderModel.js:61-78].\n\n---\n\n## Public Front\u2011End API (Redux)  \n\nThe frontend exposes a set of Redux action creators and constants that the UI components dispatch. Notable symbols include:\n\n* **Actions** \u2013 `addToCart`, `removeFromCart`, `savePaymentMethod`, `saveShippingAddress` (cart); `createOrder`, `payOrder`, `listMyOrders` (order); `listProducts`, `listTopProducts`, `createProduct`, `deleteProduct`, `updateProduct` (product); `login`, `logout`, `register`, `listUsers`, `deleteUser`, `updateUserProfile` (user) \u2013\u202f[Public API inventory (path: symbols)].\n\n* **Constants** \u2013 `CART_ADD_ITEM`, `ORDER_CREATE_REQUEST`, `PRODUCT_LIST_SUCCESS`, `USER_LOGIN_SUCCESS`, etc. \u2013\u202f[Public API inventory (path: symbols)].\n\n* **Reducers** \u2013 `cartReducer`, `orderCreateReducer`, `productListReducer`, `userLoginReducer`, etc. \u2013\u202f[Public API inventory (path: symbols)].\n\nThese symbols constitute the public interface of the client\u2011side codebase.\n\n---\n\n### Disclaimer  \n\nAll information above is derived directly from the inspected source files and the repository\u2019s README. No additional features, commands, or performance claims have been inferred beyond the provided evidence.",
+ "scores": {
+  "api_total": 127,
+  "api_covered": 26,
+  "api_coverage": 0.2047,
+  "script_total": 10,
+  "script_recall": 0.4,
+  "env_total": 6,
+  "env_recall": 1.0,
+  "command": {
+   "checked": 2,
+   "valid": 2,
+   "rate": 1.0,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 13,
+   "citations_valid": 13,
+   "citation_validity": 1.0,
+   "path_mentions": 8,
+   "paths_valid": 8,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 962,
+   "headings": 9,
+   "code_blocks": 4,
+   "tables": 3,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

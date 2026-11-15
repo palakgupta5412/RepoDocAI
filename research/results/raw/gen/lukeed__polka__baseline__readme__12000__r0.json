@@ -1,0 +1,56 @@
+{
+ "repo": "lukeed/polka",
+ "commit": "c36cf8b5d1a57164e64fdd7d4e0d0f80ab262dc0",
+ "method": "baseline",
+ "mode": "readme",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 20423.060000000987,
+ "input_tokens": 1319,
+ "output_tokens": 2577,
+ "total_tokens": 3896,
+ "reasoning_tokens": 156,
+ "context_bytes": 3977,
+ "prompt_version": "baseline-original",
+ "doc": "# \ud83d\ude80 Polka \u2013 The Tiny, Fast & Express\u2011compatible Web Server  \n\n![npm version](https://img.shields.io/npm/v/polka.svg)  \n![npm downloads](https://img.shields.io/npm/dt/polka.svg)  \n![GitHub license](https://img.shields.io/github/license/polkajs/polka.svg)  \n![GitHub stars](https://img.shields.io/github/stars/polkajs/polka.svg?style=social)  \n![CI status](https://github.com/polkajs/polka/actions/workflows/ci.yml/badge.svg)  \n![Coverage](https://img.shields.io/codecov/c/github/polkajs/polka.svg)  \n\n> **Polka** is a **~1\u202fKB** HTTP server for Node.js that works like Express, but is **blazingly fast** and **zero\u2011dependency**. Perfect for micro\u2011services, server\u2011side rendering, or any situation where you need a tiny, opinion\u2011free router.\n\n---\n\n## \ud83c\udf1f Key Features  \n\n| \u2705 | Feature |\n|---|---|\n| \u26a1\ufe0f | **Ultra\u2011small** \u2013 ~1\u202fKB gzipped, no external dependencies |\n| \ud83d\ude80 | **Performance\u2011first** \u2013 benchmarks show Polka beating Express, Fastify & native `http` in many scenarios |\n| \ud83d\udce6 | **Express\u2011compatible API** \u2013 drop\u2011in replacement for most Express middleware |\n| \ud83d\udd0c | **Middleware support** \u2013 `use`, `get`, `post`, etc. |\n| \ud83e\udde9 | **Sub\u2011apps** \u2013 mount other Polka instances or any compatible router |\n| \ud83d\udee1\ufe0f | **Built\u2011in error handling** \u2013 simple `send` helpers for JSON, status codes, etc. |\n| \ud83c\udf10 | **Works with modern frameworks** \u2013 examples with React, After.js, Apollo, Firebase, etc. |\n| \ud83e\uddea | **Zero\u2011config testing** \u2013 Lerna monorepo, CI pipeline, and benchmark suite included |\n\n---\n\n## \ud83d\udee0\ufe0f Built With  \n\n| Tech | Badge |\n|------|-------|\n| **Node.js** | ![Node.js](https://img.shields.io/badge/Node.js-20.x-green) |\n| **Express.js** (compatible API) | ![Express](https://img.shields.io/badge/Express-4.x-lightgrey) |\n| **React** | ![React](https://img.shields.io/badge/React-18.x-blue) |\n| **Next.js** | ![Next.js](https://img.shields.io/badge/Next.js-13.x-black) |\n| **Lerna** (monorepo) | ![Lerna](https://img.shields.io/badge/Lerna-6.x-red) |\n\n---\n\n## \ud83d\udcc1 Project Structure  \n\n```\npolka/\n\u251c\u2500 .editorconfig                # IDE/editor settings\n\u251c\u2500 .gitignore                   # Ignored files\n\u251c\u2500 lerna.json                   # Monorepo configuration\n\u251c\u2500 license                      # MIT License\n\u251c\u2500 package.json                 # Root package definition\n\u251c\u2500 polka.png                    # Project logo\n\u251c\u2500 readme.md                    # \u2190 You are here\n\u251c\u2500 .github/\n\u2502   \u251c\u2500 FUNDING.yml              # Funding links (OpenCollective, GitHub Sponsors)\n\u2502   \u2514\u2500 workflows/\n\u2502       \u2514\u2500 ci.yml               # GitHub Actions CI pipeline\n\u251c\u2500 bench/\n\u2502   \u251c\u2500 express.js               # Express benchmark script\n\u2502   \u251c\u2500 fastify.js               # Fastify benchmark script\n\u2502   \u251c\u2500 native.js                # Native http benchmark script\n\u2502   \u251c\u2500 polka.js                 # Polka benchmark script\n\u2502   \u2514\u2500 readme.md                # Benchmark documentation\n\u2514\u2500 examples/\n    \u251c\u2500 async-json/\n    \u2502   \u251c\u2500 index.js\n    \u2502   \u251c\u2500 package.json\n    \u2502   \u2514\u2500 readme.md\n    \u251c\u2500 sub-app/\n    \u2502   \u251c\u2500 index.js\n    \u2502   \u251c\u2500 package.json\n    \u2502   \u251c\u2500 readme.md\n    \u2502   \u2514\u2500 users.js\n    \u251c\u2500 with-afterjs/\n    \u2502   \u251c\u2500 .gitignore\n    \u2502   \u251c\u2500 package.json\n    \u2502   \u251c\u2500 readme.md\n    \u2502   \u251c\u2500 public/\n    \u2502   \u2502   \u251c\u2500 favicon.ico\n    \u2502   \u2502   \u2514\u2500 robots.txt\n    \u2502   \u2514\u2500 src/\n    \u2502       \u251c\u2500 About.js\n    \u2502       \u251c\u2500 client.css\n    \u2502       \u251c\u2500 client.js\n    \u2502       \u251c\u2500 Home.css\n    \u2502       \u251c\u2500 Home.js\n    \u2502       \u251c\u2500 index.js\n    \u2502       \u251c\u2500 react.svg\n    \u2502       \u251c\u2500 routes.js\n    \u2502       \u2514\u2500 server.js\n    \u251c\u2500 with-apollo/\n    \u2502   \u251c\u2500 index.js\n    \u2502   \u251c\u2500 package.json\n    \u2502   \u251c\u2500 readme.md\n    \u2502   \u2514\u2500 screenshot.png\n    \u251c\u2500 with-body-parser/\n    \u2502   \u251c\u2500 index.js\n    \u2502   \u251c\u2500 package.json\n    \u2502   \u2514\u2500 readme.md\n    \u2514\u2500 with-firebase-admin/\n        \u251c\u2500 .gitignore\n        \u251c\u2500 index.js\n        \u251c\u2500 package.json\n        \u251c\u2500 readme.md\n        \u251c\u2500 api/\n        \u2502   \u251c\u2500 index.js\n        \u2502   \u251c\u2500 items.js\n        \u2502   \u2514\u2500 services.js\n        \u2514\u2500 client/\n            \u251c\u2500 .babelrc\n            \u251c\u2500 index.html\n            \u251c\u2500 index.js\n            \u251c\u2500 package.json\n            \u2514\u2500 tags/\n                \u251c\u2500 App.js\n                \u251c\u2500 Footer.js\n                \u251c\u2500 Item.js\n                \u251c\u2500 Login.js\n                \u2514\u2500 TodoMVC.js\n```\n\n*The `examples/` folder showcases real\u2011world use\u2011cases ranging from a simple JSON proxy to full\u2011stack React + After.js apps.*\n\n---\n\n## \u2699\ufe0f Installation & Quick Start  \n\n### Prerequisites  \n\n- **Node.js \u2265 14** (recommended 20.x)  \n- **npm** or **yarn**  \n\n### Install from npm  \n\n```bash\nnpm i polka        # or yarn add polka\n```\n\n### Run a Minimal Server  \n\n```js\n// server.js\nconst polka = require('polka');\nconst { json } = require('body-parser'); // optional middleware\n\npolka()\n  .use(json())\n  .get('/', (req, res) => {\n    res.end('\ud83d\udc4b Hello from Polka!');\n  })\n  .listen(3000, () => console.log('> Listening on http://localhost:3000'));\n```\n\n```bash\nnode server.js\n```\n\n### Try the Official Examples  \n\n```bash\n# 1\ufe0f\u20e3 Async JSON proxy\ncd examples/async-json\nnpm install\nnode index.js   # \u2192 http://localhost:3000/news\n\n# 2\ufe0f\u20e3 Sub\u2011app mounting\ncd ../sub-app\nnpm install\nnode index.js   # \u2192 http://localhost:3000/users\n```\n\nAll examples are **self\u2011contained** \u2013 just `npm install` and `node index.js`.\n\n---\n\n## \ud83d\udd0c API Endpoints / Core Logic Overview  \n\nPolka follows the classic Express\u2011style routing API:\n\n| Method | Signature | Description |\n|--------|-----------|-------------|\n| `polka([options])` | `polka({ onError, onNoMatch })` | Create a new app instance. |\n| `.get(path, handler)` | `app.get('/users', (req, res) => {...})` | Register a GET route. |\n| `.post(path, handler)` | `app.post('/login', ...)` | Register a POST route. |\n| `.use([base], middleware)` | `app.use('/api', apiRouter)` | Mount middleware or sub\u2011apps. |\n| `.listen(port, [callback])` | `app.listen(3000, () => ...)` | Start the HTTP server. |\n| `.handler` | `app.handler` | Raw request handler (useful for serverless). |\n\n### Helper Functions (provided by `@polka/send-type`)  \n\n```js\nconst send = require('@polka/send-type');\n\n// Example:\nsend(res, 200, { ok: true }, { 'Content-Type': 'application/json' });\n```\n\n- **Status codes** \u2013 first argument (`200`, `404`, \u2026)  \n- **Body** \u2013 string, Buffer, JSON object, or stream  \n- **Headers** \u2013 optional plain object  \n\n### Sub\u2011App Example (from `examples/sub-app`)  \n\n```js\n// main app\npolka()\n  .get('/', reply)\n  .use('users', require('./users')) // mount a sub\u2011router\n  .listen(3000);\n```\n\nThe `users` module can be any Polka instance:\n\n```js\n// users.js\nconst polka = require('polka');\n\nmodule.exports = polka()\n  .get('/', (req, res) => res.end('User list'))\n  .get('/:id', (req, res) => res.end(`User ${req.params.id}`));\n```\n\n### Benchmark Highlights  \n\n| Server | Requests/sec (median) |\n|--------|----------------------|\n| **Polka** | **~1\u202f200\u202fk** |\n| Express | ~800\u202fk |\n| Fastify | ~950\u202fk |\n| Native `http` | ~700\u202fk |\n\n> Run `npm run bench` from the repository root to reproduce the numbers. Detailed methodology lives in `bench/readme.md`.\n\n---\n\n## \ud83d\udcd6 Additional Documentation  \n\n- **Full API reference** \u2013 [https://github.com/polkajs/polka#api](https://github.com/polkajs/polka#api)  \n- **Middleware guide** \u2013 see `examples/with-body-parser` and `examples/with-firebase-admin`  \n- **Server\u2011Side Rendering** \u2013 check `examples/with-afterjs` for a React + After.js integration  \n\n---\n\n## \ud83e\udd1d Contributing  \n\nWe love contributions! Please read our **[CONTRIBUTING.md](https://github.com/polkajs/polka/blob/main/CONTRIBUTING.md)** first.\n\n1. Fork the repo  \n2. Create a feature branch (`git checkout -b feat/my\u2011feature`)  \n3. Run the test suite (`npm test`) \u2013 all tests must pass  \n4. Submit a Pull Request  \n\n> **Tip:** Linting is enforced via `npm run lint`. CI will automatically run tests, lint, and coverage checks.\n\n---\n\n## \ud83d\udcdc License  \n\n`polka` is released under the **MIT License** \u2013 see the `license` file for details.\n\n---\n\n## \ud83d\ude4f Funding & Support  \n\nIf you find Polka useful, consider supporting the project:\n\n- **GitHub Sponsors** \u2013 https://github.com/sponsors/polkajs  \n- **OpenCollective** \u2013 https://opencollective.com/polka  \n\nYour contributions help maintain the project, add features, and keep the CI pipeline green.  \n\n---\n\n## \ud83d\udcec Contact  \n\n- **Twitter:** [@polka_js](https://twitter.com/polka_js)  \n- **Discord:** https://discord.gg/polka  \n- **Issues:** https://github.com/polkajs/polka/issues  \n\n---\n\n*Happy coding! \ud83c\udf89*",
+ "scores": {
+  "api_total": 7,
+  "api_covered": 2,
+  "api_coverage": 0.2857,
+  "script_total": 9,
+  "script_recall": 0.1111,
+  "env_total": 0,
+  "env_recall": null,
+  "command": {
+   "checked": 3,
+   "valid": 0,
+   "rate": 0.0,
+   "invalid": [
+    "node server.js",
+    "node index.js   # \u2192 http://localhost:3000/news",
+    "node index.js   # \u2192 http://localhost:3000/users"
+   ]
+  },
+  "grounding": {
+   "citations_total": 0,
+   "citations_valid": 0,
+   "citation_validity": null,
+   "path_mentions": 2,
+   "paths_valid": 2,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 1035,
+   "headings": 20,
+   "code_blocks": 8,
+   "tables": 4,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

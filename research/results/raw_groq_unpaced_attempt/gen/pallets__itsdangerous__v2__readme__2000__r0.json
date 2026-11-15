@@ -1,0 +1,55 @@
+{
+ "repo": "pallets/itsdangerous",
+ "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+ "method": "v2",
+ "mode": "readme",
+ "budget": 2000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 4557.131,
+ "selection_ms": 3.306,
+ "input_tokens": 796,
+ "output_tokens": 1841,
+ "total_tokens": 2637,
+ "context_bytes": 1953,
+ "index_bytes": 562,
+ "selected_units": 2,
+ "available_units": 273,
+ "prompt_version": "grounded-v2",
+ "doc": "# ItsDangerous \u2013 Secure Data Signing for Python  \n\n<div align=\"center\"><img src=\"https://raw.githubusercontent.com/pallets/itsdangerous/refs/heads/stable/docs/_static/itsdangerous-name.svg\" alt=\"\" height=\"150\"></div>\n\n## Overview  \nItsDangerous provides helpers to **sign** data that will travel through untrusted environments and later be **verified** on receipt. The signature guarantees that the payload has not been altered. The library also supports optional timestamps, customizable serialization, and on\u2011the\u2011fly compression.  \n\n*Excerpt from the project README*\u3010README.md:1-40\u3011  \n\n## Supported Features  \n\n| Feature | Description (as documented) |\n|---------|------------------------------|\n| **Cryptographic signing** | Data is signed to detect tampering. |\n| **Timestamped tokens** | A timestamp can be added and automatically verified when loading a token. |\n| **Custom serialization** | Users can plug in their own serializer implementation. |\n| **Automatic compression** | Payloads are compressed when needed. |\n| **URL\u2011safe encodings** | Helpers such as `URLSafeSerializer` produce tokens safe for inclusion in URLs. |\n\nAll of the above are mentioned in the README overview\u3010README.md:1-40\u3011.\n\n## Technology Stack  \n\n* **Language:** Python (the entire source tree is pure Python).  \n\n## Repository Structure  \n\n```\nroot/\n\u251c\u2500 .devcontainer/          # Development container configuration\n\u251c\u2500 .github/                # GitHub workflows & community files\n\u251c\u2500 docs/                   # Documentation sources (including images)\n\u251c\u2500 src/\n\u2502   \u2514\u2500 itsdangerous/       # Core library package\n\u2502       \u251c\u2500 encoding.py     # Byte/encoding utilities\n\u2502       \u251c\u2500 exc.py          # Exception hierarchy\n\u2502       \u251c\u2500 serializer.py  # Base Serializer class\n\u2502       \u2514\u2500 _json.py        # JSON serializer implementation\n\u251c\u2500 tests/                  # Test suite\n\u2514\u2500 README.md               # Project overview (this file)\n```\n\nThe **public API** lives in `src/itsdangerous/` and is listed in the inventory file (truncated for brevity). Key modules include:\n\n* `encoding.py` \u2013 low\u2011level helpers (`want_bytes`, `base64_encode`, `base64_decode`, `int_to_bytes`, `bytes_to_int`).  \n* `exc.py` \u2013 exception classes (`BadData`, `BadSignature`, `BadTimeSignature`, `SignatureExpired`, `BadHeader`, `BadPayload`).  \n* `serializer.py` \u2013 the `Serializer` class and the `is_text_serializer` helper.  \n\n## Installation  \n\nThe package is distributed on PyPI and can be installed with the standard Python package manager:\n\n```bash\npip install itsdangerous\n```\n\n*(Installation via `pip` is the conventional method for Python packages.)*\n\n## Quick Start  \n\n```python\nfrom itsdangerous import URLSafeSerializer\n\n# Create a serializer with a secret key and a salt\nauth_s = URLSafeSerializer(\"secret key\", \"auth\")\n\n# Sign (dump) a Python object\ntoken = auth_s.dumps({\"id\": 5, \"name\": \"itsdangerous\"})\nprint(token)\n# \u2192 eyJpZCI6NSwibmFtZSI6Iml0c2Rhbmdlcm91cyJ9.6YP6T0BaO67XP--9UzTrmurXSmg\n\n# Verify (load) the token later\ndata = auth_s.loads(token)\nprint(data[\"name\"])\n# \u2192 itsdangerous\n```\n\nThe example is taken directly from the README\u3010README.md:1-40\u3011.\n\n## Public API Overview & Core Logic  \n\n### Encoding Utilities (`itsdangerous.encoding`)  \n\n| Symbol | Role |\n|--------|------|\n| `want_bytes` | Convert input to `bytes`. |\n| `base64_encode` / `base64_decode` | Encode/decode data using URL\u2011safe Base64. |\n| `int_to_bytes` / `bytes_to_int` | Convert integers \u2194\ufe0e byte strings. |\n\nThese helpers are defined in `src/itsdangerous/encoding.py`\u3010symbols\u3011.\n\n### Exception Hierarchy (`itsdangerous.exc`)  \n\n| Exception | Meaning |\n|-----------|---------|\n| `BadData` | Generic error for malformed payloads. |\n| `BadSignature` | Raised when a signature does not match. |\n| `BadTimeSignature` | Signature is valid but the timestamp is missing/invalid. |\n| `SignatureExpired` | Timestamped token is older than the allowed age. |\n| `BadHeader` | Header part of a token cannot be parsed. |\n| `BadPayload` | Payload part of a token cannot be parsed. |\n\nAll are exported from `src/itsdangerous/exc.py`\u3010symbols\u3011.\n\n### Serializer Core (`itsdangerous.serializer`)  \n\n* `is_text_serializer` \u2013 Helper to detect serializers that operate on text.  \n* `Serializer` \u2013 The central class that orchestrates loading and dumping of signed data. Its constructor signature (as listed in the public API inventory) is:\n\n```python\nSerializer(\n    secret_key,\n    load_payload,\n    dump_payload,\n    make_signer,\n    iter_unsigners,\n    dumps,\n)\n```\n\nThe class lives in `src/itsdangerous/serializer.py`\u3010symbols\u3011.\n\n### JSON Serializer (`itsdangerous._json`)  \n\nThe built\u2011in JSON serializer implements a static `loads` method that forwards to Python\u2019s `json.loads`:\n\n```python\n@staticmethod\ndef loads(payload: str | bytes) -> t.Any:\n    return _json.loads(payload)\n```\n\nSource: `src/itsdangerous/_json.py` lines 10\u201112\u3010src/itsdangerous/_json.py:10-12\u3011.\n\n### High\u2011Level Helpers  \n\nThe package re\u2011exports convenient subclasses such as `URLSafeSerializer`, `TimedSerializer`, etc., which combine the core `Serializer` logic with specific encoding or timestamp handling. (Their existence is implied by the README example.)\n\n## License  \n\n*Not established from inspected source.*  \n\n---  \n\n*This documentation is based solely on the repository\u2019s inspected files and the public API inventory. No external or unverified information has been added.*",
+ "scores": {
+  "api_total": 22,
+  "api_covered": 15,
+  "api_coverage": 0.6818,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 0,
+  "env_recall": null,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 0,
+   "citations_valid": 0,
+   "citation_validity": null,
+   "path_mentions": 8,
+   "paths_valid": 8,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 668,
+   "headings": 19,
+   "code_blocks": 5,
+   "tables": 3,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "repo": "expressjs/express",
+ "mode": "user_manual",
+ "x": "v2",
+ "y": "baseline",
+ "judge_model": "qwen/qwen3.8-27b",
+ "orders": [
+  {
+   "first": "x",
+   "x": {
+    "clarity": 7,
+    "readability": 6,
+    "conciseness": 8,
+    "richness": 5,
+    "structure": 7
+   },
+   "y": {
+    "clarity": 8,
+    "readability": 9,
+    "conciseness": 6,
+    "richness": 9,
+    "structure": 9
+   },
+   "winner": "y"
+  },
+  {
+   "first": "y",
+   "x": {
+    "clarity": 6,
+    "readability": 5,
+    "conciseness": 6,
+    "richness": 5,
+    "structure": 6
+   },
+   "y": {
+    "clarity": 9,
+    "readability": 9,
+    "conciseness": 7,
+    "richness": 9,
+    "structure": 9
+   },
+   "winner": "y"
+  }
+ ]
+}

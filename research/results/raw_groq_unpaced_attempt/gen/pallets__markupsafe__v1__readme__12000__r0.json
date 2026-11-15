@@ -1,0 +1,55 @@
+{
+ "repo": "pallets/markupsafe",
+ "commit": "4e111271b1494995708a9e878a10829b5e10c7ba",
+ "method": "v1",
+ "mode": "readme",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 5237.188,
+ "selection_ms": 0.893,
+ "input_tokens": 3609,
+ "output_tokens": 2050,
+ "total_tokens": 5659,
+ "context_bytes": 11967,
+ "index_bytes": 0,
+ "selected_units": 24,
+ "available_units": 171,
+ "prompt_version": "grounded-v2",
+ "doc": "# MarkupSafe \u2013 Overview  \n\nMarkupSafe provides a **text object** that automatically escapes characters with special meaning in HTML and XML, turning them into safe representations. This prevents injection attacks by ensuring that untrusted input can be displayed without being interpreted as markup.  \n\n> \u201cMarkupSafe implements a text object that escapes characters so it is safe to use in HTML and XML \u2026 This mitigates injection attacks, meaning untrusted user input can safely be displayed on a page.\u201d\u202f[README.md:1-40]  \n\n---\n\n## Supported Features  \n\n| Feature | Description | Evidence |\n|--------|-------------|----------|\n| **HTML/XML escaping** | Replaces `&`, `<`, `>`, `'`, `\"` with their safe entity equivalents. | [_escape_inner_ implementation]([src/markupsafe/_native.py:1-8]) |\n| **`Markup` class** | Sub\u2011class of `str` that marks a string as already safe; operations on it preserve safety. | Example usage in README\u202f[README.md:1-40] |\n| **`escape` helper** | Public API that escapes a value or returns the result of an object's `__html__` method. | Function definition\u202f[src/markupsafe/__init__.py:24-44] |\n| **`__html__` protocol** | Objects implementing `__html__()` are considered safe and are not escaped further. | Protocol definition\u202f[src/markupsafe/__init__.py:16-17] |\n| **C speed\u2011up module** | Optional compiled extension (`_speedups`) providing a faster version of `_escape_inner`. Tests verify that the extension is used when available. | Test for extension init\u202f[tests/test_ext_init.py:13-28] |\n| **Thread\u2011safety checks** | Tests marked as `thread_unsafe` to detect issues with the GIL\u2011free builds. | Tests\u202f[tests/test_leak.py:10-28] |\n| **Typed API** | Type hints throughout the public API (`Markup`, `escape`, protocols). | `pyproject.toml` classifiers include \u201cTyping :: Typed\u201d\u202f[pyproject.toml:1-226] |\n\n---\n\n## Stack  \n\n| Layer | Technology |\n|-------|------------|\n| **Language** | Python\u202f\u2265\u202f3.11\u202f[pyproject.toml:1-226] |\n| **Build system** | `setuptools` (>=\u202f77)\u202f[pyproject.toml:1-226] |\n| **Optional C extension** | Compiled with the standard Python build toolchain (see `setup.py`). |\n| **Environment variable** | `CIBUILDWHEEL` \u2013 used by CI pipelines to control wheel building (documented in the repository metadata). |\n\n---\n\n## Repository Structure  \n\n```\n/ (project root)\n\u251c\u2500 pyproject.toml          # build metadata, dependencies, classifiers\n\u251c\u2500 setup.py                # legacy setup script with optional C extension handling\n\u251c\u2500 src/\n\u2502   \u2514\u2500 markupsafe/\n\u2502       \u251c\u2500 __init__.py     # public API (escape, Markup, protocols)\n\u2502       \u2514\u2500 _native.py     # pure\u2011Python escape implementation\n\u251c\u2500 tests/                  # test suite (escape, markup, threading, etc.)\n\u251c\u2500 docs/                   # Sphinx documentation source\n\u251c\u2500 bench.py                # tiny benchmark helper (imports subprocess)\n\u2514\u2500 README.md               # project overview and examples\n```\n\n* The core package lives under `src/markupsafe`.  \n* Tests exercise both the pure\u2011Python and optional C implementations.  \n* Documentation is built with Sphinx (see `docs/` and related `tox` env).  \n\n---\n\n## Installation & Quick Start  \n\n### Installation  \n\n```bash\npip install MarkupSafe\n```\n\n* Requires Python\u202f\u2265\u202f3.11\u202f[pyproject.toml:1-226].  \n* The wheel may include the optional C speed\u2011up; if compilation fails the pure\u2011Python fallback is used (see `setup.py` handling of build failures).  \n\n### Quick Start  \n\n```python\nfrom markupsafe import Markup, escape\n\n# Escape a raw string \u2013 returns a Markup instance\nsafe = escape(\"<script>alert('x');</script>\")\nprint(safe)                     # Markup('&lt;script&gt;alert(&#39;x&#39;);&lt;/script&gt;')\n\n# Mark a string as already safe \u2013 no further escaping\nhtml = Markup(\"<strong>Hello</strong>\")\nprint(html)                     # Markup('<strong>Hello</strong>')\n\n# Mixing safe and unsafe fragments\nresult = escape(\"User input: \") + html\nprint(result)                   # Markup('User input: &lt;strong&gt;Hello&lt;/strong&gt;')\n```\n\nThe examples above are taken directly from the project README\u202f[README.md:1-40].\n\n---\n\n## Public APIs & Core Logic  \n\n### 1. `escape(s: Any) -> Markup`  \n\n* **Purpose** \u2013 Convert *any* object to a safe HTML string.  \n* **Logic** (simplified):  \n\n  ```python\n  def escape(s):\n      if type(s) is str:                     # fast path for plain strings\n          return Markup(_escape_inner(s))    # [_escape_inner]([src/markupsafe/_native.py:1-8])\n      if hasattr(s, \"__html__\"):             # object provides its own safe markup\n          return Markup(s.__html__())\n      # fallback: convert to str then escape\n      return Markup(_escape_inner(str(s)))\n  ```\n\n  The actual implementation is in `src/markupsafe/__init__.py`\u202f[src/markupsafe/__init__.py:24-44].\n\n### 2. `Markup` class  \n\n* Subclass of `str` that signals \u201calready safe\u201d.  \n* Implements `__html__` returning itself, allowing nested calls to `escape` to treat it as safe\u202f[src/markupsafe/__init__.py:133-134].  \n* All standard string operations (`+`, `%`, `.format()`, etc.) preserve safety by automatically escaping arguments (demonstrated in the README examples).  \n\n### 3. `_escape_inner(s: str) -> str` (private)  \n\n* Pure\u2011Python implementation of the character replacement table.  \n* Used by `escape` when the optional C extension is unavailable.  \n* Source code:\u202f[src/markupsafe/_native.py:1-8].\n\n### 4. Protocols  \n\n| Protocol | Role |\n|----------|------|\n| `_HasHTML` | Declares the `__html__()` method used by `escape` to detect pre\u2011escaped objects\u202f[src/markupsafe/__init__.py:16-17]. |\n| `_TPEscape` | Callable type hint for the `escape` function\u202f[src/markupsafe/__init__.py:20-21]. |\n\nThese protocols are only for static type checking; they do not affect runtime behavior.\n\n---\n\n### Core Design Principles  \n\n1. **Safety First** \u2013 Anything that reaches the output is escaped unless explicitly marked safe via `Markup` or `__html__`.  \n2. **Performance Flexibility** \u2013 A fast C implementation (`_speedups._escape_inner`) is used when available; otherwise the pure\u2011Python fallback guarantees correctness.  \n3. **Pythonic API** \u2013 `Markup` behaves like a regular string, making it easy to integrate with existing codebases while preserving safety.  \n\n---  \n\n*All statements above are derived from the repository\u2019s source files and documentation; no external or unverified claims are made.*",
+ "scores": {
+  "api_total": 9,
+  "api_covered": 2,
+  "api_coverage": 0.2222,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 1,
+  "env_recall": 1.0,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 18,
+   "citations_valid": 18,
+   "citation_validity": 1.0,
+   "path_mentions": 4,
+   "paths_valid": 4,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 819,
+   "headings": 16,
+   "code_blocks": 4,
+   "tables": 3,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

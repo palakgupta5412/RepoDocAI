@@ -1,0 +1,56 @@
+{
+ "repo": "pallets/click",
+ "commit": "e38188e9e205005d5af5f9e59df51904c984586a",
+ "method": "v2",
+ "mode": "readme",
+ "budget": 4000,
+ "rep": 0,
+ "success": true,
+ "model": "gemini-2.5-flash",
+ "generation_ms": 14278.594,
+ "selection_ms": 10.391,
+ "input_tokens": 1555,
+ "output_tokens": 3141,
+ "total_tokens": 4696,
+ "context_bytes": 3989,
+ "index_bytes": 1092,
+ "selected_units": 7,
+ "available_units": 2310,
+ "prompt_version": "grounded-v2",
+ "doc": "# Click\n\nClick is a Python package for creating command line interfaces in a composable way with as little code as necessary [README.md:8-10]. It is described as the \"Command Line Interface Creation Kit\" [README.md:10]. The project aims to make the process of writing command line tools quick and enjoyable, while preventing frustration from implementing CLI APIs [README.md:14-16].\n\n## Supported Features\n\nClick supports the following features [README.md:18-21]:\n\n*   Arbitrary nesting of commands\n*   Automatic help page generation\n*   Supports lazy loading of subcommands at runtime\n\n## Stack\n\nClick is implemented in Python [examples/aliases/pyproject.toml:6].\n\n**Dependencies (for example projects):**\n*   `click>=8.1` [examples/aliases/pyproject.toml:7]\n\n**Build System (for example projects):**\n*   `flit_core<4` [examples/aliases/pyproject.toml:13]\n*   `flit_core.buildapi` as the build backend [examples/aliases/pyproject.toml:14]\n\n**Environment Variables:**\nThe project interacts with the following environment variables: `APP_DEBUG`, `COMP_CWORD`, `COMP_WORDS`, `LESS`, `PAGER`, `TERM`, `TEST_CLICK_ENV`, `XDG_CONFIG_HOME`.\n\n## Structure\n\nThe top-level directory layout is as follows:\n\n*   `root` (9 files)\n*   `.devcontainer/` (2 files)\n*   `.github/` (10 files)\n*   `docs/` (42 files)\n*   `examples/` (39 files)\n*   `src/` (18 files)\n*   `tests/` (59 files)\n\n## Installation and Quick Start\n\nDirect installation instructions for the Click package itself are not established from inspected source. However, example projects declare `click>=8.1` as a dependency [examples/aliases/pyproject.toml:7].\n\nA simple example demonstrating Click's usage:\n\n```python\nimport click\n\n@click.command()\n@click.option(\"--count\", default=1, help=\"Number of greetings.\")\n@click.option(\"--name\", prompt=\"Your name\", help=\"The person to greet.\")\ndef hello(count, name):\n    \"\"\"Simple program that greets NAME for a total of COUNT times.\"\"\"\n    for _ in range(count):\n        click.echo(f\"Hello, {name}!\")\n\nif __name__ == '__main__':\n    hello()\n```\n[README.md:25-34]\n\nExample execution:\n\n```\n$ python hello.py --count=3\nYour name: Click\nHello, Click!\nHello, Click!\nHello, Click!\n```\n[README.md:37-39]\n\n## Public APIs and Core Logic\n\nClick provides a set of public APIs for building command-line interfaces. Important symbols include:\n\n*   **Decorators for defining commands and options** [src/click/decorators.py]:\n    *   `command`: Marks a function as a command.\n    *   `group`: Marks a function as a command group, allowing arbitrary nesting.\n    *   `argument`: Attaches an argument to a command.\n    *   `option`: Attaches an option to a command.\n    *   `confirmation_option`: An option that asks for confirmation.\n    *   `password_option`: An option for password input.\n    *   `version_option`: An option to display the version.\n    *   `custom_version_option`: A customizable version option.\n    *   `help_option`: An option to display help information.\n    *   `pass_context`, `pass_obj`, `make_pass_decorator`, `pass_meta_key`: Decorators for passing context or objects.\n\n*   **Terminal User Interface (TUI) and I/O utilities** [src/click/_termui_impl.py, src/click/_compat.py, src/click/_winconsole.py]:\n    *   `ProgressBar`: A class for rendering progress bars, with methods like `render_finish`, `pct`, `time_per_iteration`, `eta`, `format_eta`, `format_pos`.\n    *   `Editor`: A class for opening files in an editor, with methods like `get_editor`, `edit_files`, `edit`.\n    *   `open_url`: Opens a URL.\n    *   `strip_ansi`: Removes ANSI escape codes from a string.\n    *   `should_strip_ansi`: Determines if ANSI escape codes should be stripped.\n    *   `term_len`: Calculates the length of a string, accounting for ANSI codes.\n    *   `isatty`: Checks if a stream is a TTY.\n    *   `ConsoleStream`: A class for console I/O on Windows, with methods like `name`, `write`, `writelines`, `isatty`.\n\n*   **Text formatting** [src/click/_textwrap.py]:\n    *   `TextWrapper`: A class for wrapping text, with attributes like `extra_indent`, `indent_only`.\n\n*   **Utilities** [src/click/_utils.py]:\n    *   `Sentinel`: A utility class.\n\nCore logic in Click is demonstrated through its declarative approach to defining command-line interfaces. Functions are decorated with `@click.command()` to register them as CLI commands, and `@click.option()` or `@click.argument()` are used to define their parameters [README.md:25-28]. Output is typically handled using `click.echo()` [README.md:33]. Example projects define console scripts in their `pyproject.toml` files, pointing to a `cli` entry point within a module, such as `aliases = \"aliases:cli\"` [examples/aliases/pyproject.toml:10]. This structure indicates that Click applications are typically exposed as executable scripts.",
+ "scores": {
+  "api_total": 126,
+  "api_covered": 27,
+  "api_coverage": 0.2143,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 6,
+  "env_recall": 1.0,
+  "command": {
+   "checked": 1,
+   "valid": 0,
+   "rate": 0.0,
+   "invalid": [
+    "python hello.py --count=3"
+   ]
+  },
+  "grounding": {
+   "citations_total": 14,
+   "citations_valid": 14,
+   "citation_validity": 1.0,
+   "path_mentions": 7,
+   "paths_valid": 7,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 584,
+   "headings": 6,
+   "code_blocks": 2,
+   "tables": 0,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

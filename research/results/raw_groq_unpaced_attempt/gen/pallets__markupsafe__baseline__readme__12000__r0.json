@@ -1,0 +1,52 @@
+{
+ "repo": "pallets/markupsafe",
+ "commit": "4e111271b1494995708a9e878a10829b5e10c7ba",
+ "method": "baseline",
+ "mode": "readme",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 5471.666500001447,
+ "input_tokens": 549,
+ "output_tokens": 2263,
+ "total_tokens": 2812,
+ "reasoning_tokens": 82,
+ "context_bytes": 1052,
+ "prompt_version": "baseline-original",
+ "doc": "# \ud83d\udce6 **MarkupSafe** \u2013 Safe String Handling for Python  \n\n[![PyPI version](https://img.shields.io/pypi/v/MarkupSafe.svg?logo=pypi&logoColor=white)](https://pypi.org/project/MarkupSafe/)\n[![Python Versions](https://img.shields.io/pypi/pyversions/MarkupSafe.svg?logo=python&logoColor=white)](https://pypi.org/project/MarkupSafe/)\n[![Tests](https://github.com/pallets/markupsafe/actions/workflows/tests.yaml/badge.svg)](https://github.com/pallets/markupsafe/actions/workflows/tests.yaml)\n[![Docs](https://readthedocs.org/projects/markupsafe/badge/?version=latest)](https://markupsafe.readthedocs.io/en/latest/)\n[![License: BSD-3-Clause](https://img.shields.io/badge/License-BSD%203--Clause-blue.svg)](https://github.com/pallets/markupsafe/blob/main/LICENSE.txt)\n[![Coverage](https://img.shields.io/codecov/c/github/pallets/markupsafe?logo=codecov&logoColor=white)](https://app.codecov.io/gh/pallets/markupsafe)\n\n> **MarkupSafe** provides a fast, reliable way to escape strings for **HTML**, **XML**, and other markup languages. It\u2019s the tiny, battle\u2011tested library that powers Jinja2, Flask, and many other Python web frameworks.\n\n---\n\n## \ud83d\ude80 Project Overview  \n\nMarkupSafe makes it impossible to accidentally inject unsafe characters into markup. It wraps a string in a lightweight object that knows whether it\u2019s already escaped, and it automatically escapes on concatenation, formatting, or rendering. The library is written in pure Python with optional C speed\u2011ups for maximum performance.\n\n---\n\n## \ud83c\udf1f Key Features  \n\n| \u2705 | Feature |\n|---|---------|\n| \ud83d\udd10 | **Automatic escaping** \u2013 strings are escaped on the fly, preventing XSS bugs. |\n| \u26a1 | **C speedups** \u2013 optional compiled module (`_speedups.c`) gives a ~2\u00d7 boost. |\n| \ud83e\udde9 | **Transparent integration** \u2013 works with `str`, `format`, `%`\u2011formatting, and f\u2011strings. |\n| \ud83d\udce6 | **Zero runtime dependencies** \u2013 pure\u2011Python core, optional C extension only. |\n| \ud83d\udc0d | **Python 3.8+** \u2013 type\u2011annotated (`py.typed`) for static type checking. |\n| \ud83d\udcda | **Full documentation** \u2013 hosted on Read the Docs with examples and API reference. |\n| \ud83e\uddea | **Extensive test suite** \u2013 >200 unit tests covering edge\u2011cases and security regressions. |\n\n---\n\n## \ud83d\udee0\ufe0f Built With  \n\n| Technology | Badge |\n|------------|-------|\n| **Python** | ![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white) |\n| **C Extension** | ![C](https://img.shields.io/badge/C-11-00599C?logo=c&logoColor=white) |\n| **Pytest** | ![Pytest](https://img.shields.io/badge/Testing-Pytest-0A9EDC?logo=pytest&logoColor=white) |\n| **Pre\u2011commit** | ![pre\u2011commit](https://img.shields.io/badge/Pre--commit-2.21.0-FFDC00?logo=pre-commit&logoColor=black) |\n| **GitHub Actions** | ![GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=github-actions&logoColor=white) |\n| **Read the Docs** | ![Read the Docs](https://img.shields.io/badge/Docs-Read%20the%20Docs-8CA1AF?logo=readthedocs&logoColor=white) |\n\n---\n\n## \ud83d\udcc1 Project Structure  \n\n```\n.\n\u251c\u2500\u2500 .github/                     # CI & issue templates\n\u2502   \u251c\u2500\u2500 workflows/               # GitHub Actions pipelines\n\u2502   \u2514\u2500\u2500 ISSUE_TEMPLATE/          # Bug/feature request templates\n\u251c\u2500\u2500 .devcontainer/               # VS Code devcontainer config\n\u251c\u2500\u2500 docs/                        # Sphinx documentation source\n\u2502   \u251c\u2500\u2500 _static/                 # Logos & SVG assets\n\u2502   \u2514\u2500\u2500 *.rst                    # ReST docs (index, formatting, etc.)\n\u251c\u2500\u2500 src/markupsafe/              # Core library\n\u2502   \u251c\u2500\u2500 __init__.py              # Public API (escape, Markup, etc.)\n\u2502   \u251c\u2500\u2500 _native.py               # Pure\u2011Python fallback implementation\n\u2502   \u251c\u2500\u2500 _speedups.c              # Optional C speed\u2011up module\n\u2502   \u251c\u2500\u2500 _speedups.pyi            # Stub file for type checking\n\u2502   \u2514\u2500\u2500 py.typed                 # Marks the package as typed\n\u251c\u2500\u2500 tests/                       # Pytest suite\n\u2502   \u251c\u2500\u2500 test_*.py                # Unit tests covering all edge cases\n\u2502   \u2514\u2500\u2500 conftest.py              # Fixtures & helpers\n\u251c\u2500\u2500 bench.py                     # Simple benchmark script\n\u251c\u2500\u2500 CHANGES.rst                  # Human\u2011readable changelog\n\u251c\u2500\u2500 LICENSE.txt                  # BSD\u20113\u2011Clause license\n\u251c\u2500\u2500 pyproject.toml               # Build system (PEP 517/518)\n\u251c\u2500\u2500 setup.py                     # Legacy setuptools entry point\n\u2514\u2500\u2500 README.md                    # \u2190 You are here!\n```\n\n*All source code lives under `src/markupsafe/` to keep the import namespace clean.*  \n\n---\n\n## \u2699\ufe0f Installation & Quick Start  \n\n### \ud83d\udce6 Install from PyPI  \n\n```bash\n# Using pip (recommended)\npip install MarkupSafe\n\n# Or, with poetry / pipenv\npoetry add MarkupSafe\n# or\npipenv install MarkupSafe\n```\n\n### \ud83d\udee0\ufe0f Build from source (optional C speedups)  \n\n```bash\n# Clone the repo\ngit clone https://github.com/pallets/markupsafe.git\ncd markupsafe\n\n# Install build dependencies\npython -m pip install -r requirements.txt  # (if you have a requirements file)\npython -m pip install -e .[dev]           # installs test & docs extras\n\n# Build the C extension (requires a C compiler)\npython -m pip install .  # triggers the build via pyproject.toml\n```\n\n> **Tip:** If a compiler isn\u2019t available, the pure\u2011Python fallback (`_native.py`) is used automatically.\n\n### \ud83d\ude80 Quick usage  \n\n```python\nfrom markupsafe import escape, Markup\n\n# Escape a raw string (HTML\u2011safe)\nraw = \"<script>alert('xss')</script>\"\nsafe = escape(raw)\nprint(safe)               # &lt;script&gt;alert(&#39;xss&#39;)&lt;/script&gt;\n\n# Mark a string as already safe\nhtml = Markup(\"<strong>Bold</strong>\")\nprint(html + \" & \" + safe)   # <strong>Bold</strong> & &lt;script&gt;...\n```\n\nThe `Markup` class behaves like a normal string but **won\u2019t be escaped again**, making templating engines both safe and fast.\n\n---\n\n## \ud83d\udd0c Core API Overview  \n\n| Symbol | Description | Example |\n|--------|-------------|---------|\n| `escape(s: str) -> Markup` | Escape *s* for HTML/XML. Returns a `Markup` object. | `escape(\"<b>\")` \u2192 `&lt;b&gt;` |\n| `Markup(s: str)` | Wrap a string that is **already** safe. Prevents double\u2011escaping. | `Markup(\"<i>ok</i>\")` |\n| `Markup.__html__(self) -> str` | Returns the underlying safe string (used by Jinja2). | `m.__html__()` |\n| `Markup.__add__(self, other)` | Concatenates safely, escaping *other* if needed. | `Markup(\"a\") + \"<b>\"` \u2192 `a&lt;b&gt;` |\n| `Markup.format(self, *args, **kwargs)` | Safe `str.format` \u2013 arguments are escaped unless they are `Markup`. | `Markup(\"{name}\").format(name=\"<script>\")` |\n| `Markup.__repr__` / `__str__` | Human\u2011readable representation; `str()` returns the escaped text. | `str(Markup(\"<p>\"))` \u2192 `<p>` |\n\n### Internals  \n\n* **`_speedups.c`** \u2013 Implements `escape` in C for a ~2\u00d7 speed boost.  \n* **`_native.py`** \u2013 Pure\u2011Python fallback used when the extension cannot be compiled.  \n* **`py.typed`** \u2013 Signals that the package provides type hints; `Markup` is fully typed (`src/markupsafe/_speedups.pyi`).  \n\nThe public API is deliberately tiny, keeping the surface area small and the security guarantees easy to audit.\n\n---\n\n## \ud83e\udd1d Contributing  \n\n1. **Fork** the repository.  \n2. **Create a feature branch** (`git checkout -b feat/my\u2011feature`).  \n3. **Write tests** (`pytest -q`).  \n4. **Run the full CI locally** (`pre-commit run --all-files`).  \n5. **Open a Pull Request** \u2013 fill out the PR template in `.github/pull_request_template.md`.\n\nPlease read the full [CONTRIBUTING guide](https://github.com/pallets/markupsafe/blob/main/CONTRIBUTING.md) for coding standards, commit message conventions, and release workflow.\n\n---\n\n## \ud83d\udcdc License  \n\n`MarkupSafe` is released under the **BSD\u20113\u2011Clause** license \u2013 see the bundled `LICENSE.txt` for details.\n\n---\n\n## \ud83d\udcde Contact & Community  \n\n* **GitHub Issues** \u2013 for bugs, feature requests, or questions.  \n* **Discord** \u2013 join the `#pallets` channel for real\u2011time help.  \n* **Twitter** \u2013 follow @palletsproject for announcements.\n\n---\n\n*Happy escaping!* \ud83c\udf89",
+ "scores": {
+  "api_total": 9,
+  "api_covered": 2,
+  "api_coverage": 0.2222,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 1,
+  "env_recall": 0.0,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 0,
+   "citations_valid": 0,
+   "citation_validity": null,
+   "path_mentions": 4,
+   "paths_valid": 4,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 918,
+   "headings": 22,
+   "code_blocks": 4,
+   "tables": 3,
+   "diagrams": 0,
+   "looks_truncated": true
+  }
+ }
+}

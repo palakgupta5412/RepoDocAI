@@ -1,0 +1,16 @@
+{
+ "repo": "miguelgrinberg/microblog",
+ "mode": "user_manual",
+ "x": "v2",
+ "y": "baseline",
+ "orders": [
+  {
+   "first": "x",
+   "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
+   "first": "y",
+   "error": "[Errno 11001] getaddrinfo failed"
+  }
+ ]
+}

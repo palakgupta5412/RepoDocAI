@@ -1,0 +1,54 @@
+{
+ "repo": "miguelgrinberg/microblog",
+ "commit": "a975ef64864354867c88e0ed3a17ba7d17dca752",
+ "method": "v2",
+ "mode": "user_manual",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "gemini-2.5-flash",
+ "generation_ms": 26218.562,
+ "selection_ms": 1.793,
+ "input_tokens": 4555,
+ "output_tokens": 5505,
+ "total_tokens": 10060,
+ "context_bytes": 11989,
+ "index_bytes": 3593,
+ "selected_units": 42,
+ "available_units": 301,
+ "prompt_version": "grounded-v2",
+ "doc": "This document provides technical documentation for the Microblog application, focusing on setup and operation.\n\n## Introduction\n\nMicroblog is an example application built with Flask and Python. It serves as a microblogging platform, allowing users to register, post messages, follow other users, and interact with posts. The application integrates features such as user authentication, profile management, post translation, search functionality, and private messaging.\n\nKey public symbols and routes include:\n\n*   **Application Core**: `create_app` (app/__init__.py) for application factory.\n*   **API Endpoints**:\n    *   `get_token`, `revoke_token` (app/api/tokens.py) for managing API authentication tokens.\n    *   `get_user`, `get_users`, `create_user`, `update_user`, `get_followers`, `get_following` (app/api/users.py) for managing user data via API.\n    *   Routes: `/tokens` (POST, DELETE) [app/api/tokens.py:6-11, app/api/tokens.py:14-19], `/users`, `/users/<int:id>`, `/users/<int:id>/followers`, `/users/<int:id>/following` (GET, POST, PUT) [app/api/users.py:10-13, app/api/users.py:16-22, app/api/users.py:25-32, app/api/users.py:35-42, app/api/users.py:64-81].\n*   **Web Authentication**:\n    *   `login`, `logout`, `register`, `reset_password_request`, `reset_password` (app/auth/routes.py) for user authentication and password management.\n    *   Routes: `/login`, `/logout`, `/register`, `/reset_password_request`, `/reset_password/<token>` [app/auth/routes.py:14-30].\n*   **Main Web Features**:\n    *   `index`, `explore`, `user`, `edit_profile`, `follow`, `unfollow`, `translate_text`, `search`, `send_message`, `messages`, `export_posts`, `notifications` (app/main/routes.py) for core microblogging functionalities.\n    *   Routes: `/`, `/index`, `/explore`, `/user/<username>`, `/user/<username>/popup` [app/main/routes.py:25-45].\n*   **Command-Line Interface (CLI)**: `translate`, `init`, `update`, `compile` (app/cli.py) for administrative tasks.\n*   **Database Models**: `User`, `Post`, `Message`, `Notification`, `Task` (app/models.py) representing the application's data structure.\n\n## Prerequisites\n\nTo run the Microblog application, the following components are required:\n\n*   **Python**: The application is built with Python. The `Dockerfile` uses `python:slim` [Dockerfile:1-1].\n*   **Database**: A database is required. The application's dependencies include `pymysql` and `psycopg2-binary` [requirements.txt:30-30, requirements.txt:39-39], suggesting support for MySQL and PostgreSQL. The `DATABASE_URL` environment variable is used for configuration.\n*   **Elasticsearch**: For search functionality, an Elasticsearch instance is required. The `ELASTICSEARCH_URL` environment variable is used for configuration, and `elasticsearch` is a dependency [requirements.txt:14-14].\n*   **Redis**: For background tasks and caching, a Redis instance is required. The `REDIS_URL` environment variable is used for configuration, and `redis` is a dependency [requirements.txt:43-43].\n*   **Mail Server**: For email functionalities (e.g., password resets), an SMTP mail server is required. Configuration is done via `MAIL_SERVER` and related environment variables, and `Flask-Mail` is a dependency [requirements.txt:19-19].\n*   **Microsoft Translator API**: For post translation features, access to the Microsoft Translator API is required. The `MS_TRANSLATOR_KEY` environment variable is used for configuration.\n\n## Clone\n\nThe exact repository URL is Not established from inspected source. Assuming a standard Git repository setup, you would clone the repository using a command similar to:\n\n```bash\ngit clone <repository-url>\n```\n\n## Environment Variable Names\n\nThe application uses the following environment variables for configuration:\n\n*   `DATABASE_URL`\n*   `ELASTICSEARCH_URL`\n*   `LOG_TO_STDOUT`\n*   `MAIL_PASSWORD`\n*   `MAIL_PORT`\n*   `MAIL_SERVER`\n*   `MAIL_USERNAME`\n*   `MAIL_USE_TLS`\n*   `MS_TRANSLATOR_KEY`\n*   `REDIS_URL`\n*   `SECRET_KEY`\n*   `SERVER_NAME`\n\n## Dependency Installation\n\nAll Python dependencies are listed in `requirements.txt` [requirements.txt:1-54]. Additional packages are installed separately.\n\n1.  **Navigate to the root of the repository**:\n    ```bash\n    cd microblog/ # Or the name of your cloned repository directory\n    ```\n2.  **Install Python dependencies**:\n    ```bash\n    pip install -r requirements.txt # [Dockerfile:3-3]\n    pip install gunicorn pymysql cryptography # [Dockerfile:4-4]\n    ```\n\n## Startup Commands\n\nThe application is designed to be run using `gunicorn` and includes Flask CLI commands for setup and maintenance.\n\n1.  **Set the Flask application environment variable**:\n    This tells Flask where to find the application instance.\n    ```bash\n    export FLASK_APP=microblog.py # [Dockerfile:12-12]\n    ```\n    (Working directory: Root of the repository)\n\n2.  **Compile translation files**:\n    This step is performed during the Docker image build process.\n    ```bash\n    flask translate compile # [Dockerfile:13-13]\n    ```\n    (Working directory: Root of the repository)\n\n3.  **Available Flask CLI commands**:\n    The application provides custom CLI commands for various tasks:\n    *   `flask translate`\n    *   `flask init`\n    *   `flask update`\n    *   `flask compile`\n    (Working directory: Root of the repository)\n\n    The specific usage and functionality of `flask init`, `flask update`, and `flask compile` are Not established from inspected source. Database initialization and migration steps are typically handled by `Flask-Migrate` (a dependency [requirements.txt:20-20] with migration scripts in `migrations/versions/`), but the exact commands are Not established from inspected source.\n\n4.  **Start the application**:\n    The `Dockerfile` specifies `./boot.sh` as the entry point [Dockerfile:15-15]. The content of `boot.sh` is Not established from inspected source, but `gunicorn` is installed [Dockerfile:4-4], indicating it is likely used to serve the Flask application.\n    (Working directory: Root of the repository)\n\n## Troubleshooting\n\nSpecific troubleshooting steps are Not established from inspected source. Common issues for applications of this type often involve:\n\n*   **Missing Environment Variables**: Ensure all required environment variables (listed above) are correctly set before starting the application.\n*   **Database Connection**: Verify that the `DATABASE_URL` is correct and the database server is accessible.\n*   **Dependency Issues**: Confirm all Python dependencies are installed correctly.\n*   **Service Availability**: Ensure Elasticsearch, Redis, and the mail server are running and accessible if their features are used.",
+ "scores": {
+  "api_total": 74,
+  "api_covered": 35,
+  "api_coverage": 0.473,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 12,
+  "env_recall": 1.0,
+  "command": {
+   "checked": 1,
+   "valid": 1,
+   "rate": 1.0,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 7,
+   "citations_valid": 7,
+   "citation_validity": 1.0,
+   "path_mentions": 3,
+   "paths_valid": 3,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 766,
+   "headings": 7,
+   "code_blocks": 5,
+   "tables": 0,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

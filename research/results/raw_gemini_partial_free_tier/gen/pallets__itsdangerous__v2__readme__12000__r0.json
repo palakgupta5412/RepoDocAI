@@ -1,0 +1,54 @@
+{
+ "repo": "pallets/itsdangerous",
+ "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+ "method": "v2",
+ "mode": "readme",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "gemini-2.5-flash",
+ "generation_ms": 17496.993,
+ "selection_ms": 2.48,
+ "input_tokens": 4028,
+ "output_tokens": 3563,
+ "total_tokens": 7591,
+ "context_bytes": 11999,
+ "index_bytes": 1032,
+ "selected_units": 20,
+ "available_units": 273,
+ "prompt_version": "grounded-v2",
+ "doc": "# itsdangerous\n\n## Title and Overview\n\nItsDangerous is a Python library that provides various helpers for securely passing data to untrusted environments and retrieving it safely. It ensures data integrity by cryptographically signing tokens to prevent tampering [README.md:1-40].\n\nThe library allows for customization of data serialization and includes automatic data compression when needed. It also supports adding and verifying timestamps to tokens, enabling automatic expiration [README.md:1-40].\n\nThe project name is \"itsdangerous\" [pyproject.toml:1-205].\n\n## Supported Features\n\n*   **Cryptographic Signing**: Data is cryptographically signed to ensure that a token has not been tampered with [README.md:1-40]. This functionality is provided by classes such as `Signer` and `SigningAlgorithm` [src/itsdangerous/signer.py:15-28].\n*   **Customizable Serialization**: The library allows customization of how data is serialized [README.md:1-40]. The `Serializer` class provides the base for this [src/itsdangerous/serializer.py:24-29].\n*   **Data Compression**: Data is compressed as needed to make it shorter. For example, `URLSafeSerializerMixin` attempts to use zlib compression [README.md:1-40, src/itsdangerous/url_safe.py:15-35].\n*   **URL-Safe Encoding**: Tokens can be base64 encoded to be safely placed in URLs, a feature leveraged by `URLSafeSerializerMixin` [src/itsdangerous/url_safe.py:15-35].\n*   **Timestamp-based Expiration**: A timestamp can be added and automatically verified when loading a token, allowing for expiration. The `TimestampSigner` class facilitates this [README.md:1-40, src/itsdangerous/timed.py:22-42].\n*   **Comprehensive Error Handling**: The library defines a hierarchy of exceptions for various error conditions, including `BadData` (base exception), `BadSignature`, `BadTimeSignature`, `SignatureExpired`, `BadHeader`, and `BadPayload` [src/itsdangerous/exc.py:7-19].\n\n## Stack\n\nItsDangerous is developed in **Python** [pyproject.toml:1-205].\nIt requires Python version `3.10` or newer [pyproject.toml:1-205].\nThe build system uses `flit_core` [pyproject.toml:1-205].\nNo specific runtime dependencies are declared in the project manifest.\n\n## Structure\n\nThe top-level directory layout includes:\n*   `root`: Contains core project files.\n*   `.devcontainer/`: Development container configuration.\n*   `.github/`: GitHub Actions workflows and other GitHub-related files.\n*   `docs/`: Documentation source files.\n*   `src/`: The primary source code for the `itsdangerous` library.\n*   `tests/`: Unit and integration tests.\n\nThe main library code resides within `src/itsdangerous/`, which includes modules like `encoding.py`, `exc.py`, `serializer.py`, `signer.py`, `timed.py`, and `url_safe.py` [Directory layout (top level)].\n\n## Installation and Quick Start\n\nThe package name for installation is `itsdangerous` [pyproject.toml:1-205].\n\nHere's a quick example demonstrating how to generate and load a signed token using `URLSafeSerializer` [README.md:1-40]:\n\n```python\nfrom itsdangerous import URLSafeSerializer\nauth_s = URLSafeSerializer(\"secret key\", \"auth\")\ntoken = auth_s.dumps({\"id\": 5, \"name\": \"itsdangerous\"})\n\nprint(token)\n# eyJpZCI6NSwibmFtZSI6Iml0c2Rhbmdlcm91cyJ9.6YP6T0BaO67XP--9UzTrmurXSmg\n\ndata = auth_s.loads(token)\nprint(data[\"name\"])\n# itsdangerous\n```\n\n## Public APIs and Core Logic\n\nThe `itsdangerous` library exposes several important public APIs:\n\n*   **`Serializer`**: A base class for implementing custom serialization and deserialization logic for data payloads [src/itsdangerous/serializer.py:24-29].\n*   **`Signer`**: Manages the cryptographic signing and verification of data. It uses a `SigningAlgorithm` to generate and verify signatures [src/itsdangerous/signer.py:15-28].\n*   **`TimestampSigner`**: Extends `Signer` to include a timestamp in the signed data, allowing for time-based expiration. Key methods include `get_timestamp` to retrieve the current time and `timestamp_to_datetime` to convert timestamps to datetime objects [src/itsdangerous/timed.py:22-42].\n*   **`URLSafeSerializer`**: A concrete implementation of `Serializer` that handles URL-safe base64 encoding and optional zlib compression of the serialized data [src/itsdangerous/url_safe.py:15-35].\n*   **`URLSafeTimedSerializer`**: Combines the features of `URLSafeSerializer` with timestamping and expiration capabilities, similar to `TimestampSigner` [Public API inventory].\n*   **`SigningAlgorithm`**: An abstract base class that defines the interface for signature generation (`get_signature`) and verification (`verify_signature`). `HMACAlgorithm` is a concrete implementation [src/itsdangerous/signer.py:15-28].\n*   **`BadData`**: The base exception for all errors encountered by ItsDangerous. Other specific exceptions like `BadSignature`, `BadTimeSignature`, and `SignatureExpired` inherit from it [src/itsdangerous/exc.py:7-19].\n*   **`SignatureExpired`**: A specific exception raised when an unsigning operation fails because the signature has expired [src/itsdangerous/timed.py:22-42].\n*   **`want_bytes`**: A utility function that ensures an input string or bytes object is converted to bytes, using a specified encoding if necessary [src/itsdangerous/encoding.py:11-17].\n*   **`base64_encode`**: A utility function to perform URL-safe base64 encoding on bytes or text, stripping padding characters [src/itsdangerous/encoding.py:20-25].\n*   **`_CompactJSON`**: An internal class used by `URLSafeSerializerMixin` as its `default_serializer` to handle JSON serialization, ensuring compact output by stripping whitespace [src/itsdangerous/url_safe.py:15-35, src/itsdangerous/_json.py:7-18].",
+ "scores": {
+  "api_total": 22,
+  "api_covered": 16,
+  "api_coverage": 0.7273,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 0,
+  "env_recall": null,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 23,
+   "citations_valid": 23,
+   "citation_validity": 1.0,
+   "path_mentions": 12,
+   "paths_valid": 12,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 628,
+   "headings": 9,
+   "code_blocks": 1,
+   "tables": 0,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

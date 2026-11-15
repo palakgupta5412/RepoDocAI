@@ -1,0 +1,55 @@
+{
+ "repo": "pallets/markupsafe",
+ "commit": "4e111271b1494995708a9e878a10829b5e10c7ba",
+ "method": "v2",
+ "mode": "user_manual",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 7019.027,
+ "selection_ms": 1.634,
+ "input_tokens": 3667,
+ "output_tokens": 2758,
+ "total_tokens": 6425,
+ "context_bytes": 11972,
+ "index_bytes": 419,
+ "selected_units": 44,
+ "available_units": 171,
+ "prompt_version": "grounded-v2",
+ "doc": "# MarkupSafe \u2013 Technical Documentation (User Manual)\n\n> **Version:** 3.1.0.dev  \n> **License:** BSD\u20113\u2011Clause  \n> **Maintainer:** Pallets (contact@palletsprojects.com)  \n\n---\n\n## Introduction\n\nMarkupSafe provides a **`Markup`** string subclass and helper functions that safely escape characters for HTML/XML output. The core public API (see the *Public API inventory*) includes:\n\n| Symbol | Description |\n|--------|-------------|\n| `escape` | Escape a string (or any object) to a safe `Markup` value. |\n| `escape_silent` | Like `escape` but treats `None` as an empty string. |\n| `soft_str` | Convert to `str` while preserving an existing `Markup` object. |\n| `Markup` | Subclass of `str` that marks text as safe and prevents double\u2011escaping. |\n| `EscapeFormatter` | Formatter that escapes fields automatically. |\n| `BuildFailed` | Exception raised when building the optional C extension fails. |\n| `ve_build_ext` | Custom `build_ext` command that converts build errors into `BuildFailed`. |\n| `run_setup` | Helper that runs `setuptools.setup` with optional binary extension. |\n| `show_message` | Utility to display a boxed message on the console. |\n\n*Sources:* `src/markupsafe/__init__.py` defines `escape`, `escape_silent`, `soft_str`, `Markup`, `EscapeFormatter`\u3010src/markupsafe/__init__.py:24-44\u3011; `setup.py` defines `BuildFailed`, `ve_build_ext`, `run_setup`, `show_message`\u3010setup.py:15-16\u3011\u3010setup.py:19-37\u3011\u3010setup.py:40-44\u3011\u3010setup.py:47-51\u3011.\n\n---\n\n## Prerequisites\n\n| Requirement | Minimum version |\n|-------------|-----------------|\n| Python | 3.11\u202for newer (declared in `pyproject.toml`)\u3010pyproject.toml:1-226\u3011 |\n| Build system | `setuptools`\u202f\u2265\u202f77 (required by the *build\u2011system* section)\u3010pyproject.toml:1-226\u3011 |\n| Optional C compiler | Needed only if you want the native speed\u2011up extension; otherwise the pure\u2011Python implementation works. |\n\nNo runtime third\u2011party dependencies are listed; the package is self\u2011contained.\n\n---\n\n## Clone the Repository\n\n```bash\ngit clone https://github.com/pallets/markupsafe.git\ncd markupsafe\n```\n\nThe source URL is provided in the project metadata\u3010pyproject.toml:1-226\u3011.\n\n---\n\n## Environment Variable Names\n\n| Variable | Purpose (no value disclosed) |\n|----------|------------------------------|\n| `CIBUILDWHEEL` | Used by CI pipelines to control wheel building behavior. |\n\n> **Note:** The documentation never reveals the value of `CIBUILDWHEEL`; only the name is documented.\n\n---\n\n## Dependency Installation\n\n### 1. Install the build\u2011time requirements\n\n```bash\npython -m pip install --upgrade pip setuptools wheel\n```\n\n*Rationale:* `setuptools`\u202f\u2265\u202f77 is required by the build system\u3010pyproject.toml:1-226\u3011.\n\n### 2. Install the package (editable for development)\n\n```bash\n# Editable install (recommended for development)\npython -m pip install -e .\n```\n\nThe command installs the pure\u2011Python implementation. If a C compiler is present, the optional native extension will be built automatically; otherwise the fallback implementation in `_native.py` is used\u3010src/markupsafe/_native.py:1-8\u3011.\n\n### 3. Install optional development dependencies\n\nThe `pyproject.toml` defines *dependency groups* that can be installed with `pip` (or `uv`) using the `-G`/`--extra` syntax. Example with `uv` (the tool referenced in the configuration):\n\n```bash\nuv pip install -e .[dev,tests,typing,docs]\n```\n\n*Groups defined:* `dev`, `tests`, `typing`, `docs`, `pre-commit`, etc. (see the `[dependency-groups]` table in `pyproject.toml`)\u3010pyproject.toml:1-226\u3011.\n\n---\n\n## Startup Commands\n\nAll commands should be run from the repository root (the directory containing `pyproject.toml` and `setup.py`).\n\n| Goal | Command | Working Directory |\n|------|---------|-------------------|\n| Run the test suite | `tox -e py3.11` | repository root |\n| Run the full test matrix (multiple Python versions) | `tox` | repository root |\n| Run tests with parallel execution (Python\u202f3.15\u202ft) | `tox -e parallel` | repository root |\n| Run static type checking | `tox -e typing` | repository root |\n| Run code format / lint checks (pre\u2011commit) | `tox -e style` | repository root |\n| Build the documentation | `tox -e docs` | repository root |\n| Continuously rebuild docs with a local server | `tox -e docs-auto` | repository root |\n\n*Evidence:* The `tool.tox` configuration in `pyproject.toml` defines these environments and the exact commands they invoke (e.g., `pytest \u2026` for test envs, `mypy` for typing, `pre-commit run \u2026` for style, `sphinx-build \u2026` for docs)\u3010pyproject.toml:1-226\u3011.\n\n---\n\n## Troubleshooting\n\n| Symptom | Likely Cause | Suggested Remedy |\n|---------|--------------|------------------|\n| **`BuildFailed` exception during `python setup.py build`** | The optional C extension could not be compiled (missing compiler, incompatible platform). | Ensure a working C compiler is installed, or simply ignore the error \u2013 the pure\u2011Python fallback will be used. The `ve_build_ext` class converts low\u2011level build errors into `BuildFailed`\u3010setup.py:19-37\u3011. |\n| **Tests fail on a specific Python version** | Incompatible code or missing back\u2011ports. | Run the test suite for that version explicitly (`tox -e py3.14`, etc.) and inspect the failure output. |\n| **`ImportError: cannot import name '_escape_inner'`** | The compiled speed\u2011up module (`_speedups`) is not available. | The package automatically falls back to the pure\u2011Python implementation in `_native.py`\u3010src/markupsafe/__init__.py:8-10\u3011. No action needed unless performance is critical. |\n| **Documentation build fails** | Missing Sphinx theme or extensions. | Install the `docs` dependency group (`uv pip install -e .[docs]`) and re\u2011run `tox -e docs`. |\n| **Pre\u2011commit hooks report failures** | Code style violations. | Run `tox -e style` locally and fix the reported issues, or let the CI auto\u2011fix with `pre-commit run --all-files`. |\n| **Environment variable `CIBUILDWHEEL` not set** | CI pipelines may skip building wheels. | Set `CIBUILDWHEEL=1` (or the appropriate value required by your CI) before invoking the build step. The variable name is documented, but its value is not disclosed. |\n\n---\n\n### Where to Find More Information\n\n- **Official documentation:** <https://markupsafe.palletsprojects.com/>  \n- **Source repository:** <https://github.com/pallets/markupsafe/> (see the `README.md` for usage examples)\u3010README.md:1-40\u3011.  \n- **Change log:** <https://markupsafe.palletsprojects.com/page/changes/>  \n\n--- \n\n*All statements above are derived directly from the inspected repository files. Where a fact could not be located, it is omitted rather than inferred.*",
+ "scores": {
+  "api_total": 9,
+  "api_covered": 9,
+  "api_coverage": 1.0,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 1,
+  "env_recall": 1.0,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 0,
+   "citations_valid": 0,
+   "citation_validity": null,
+   "path_mentions": 5,
+   "paths_valid": 5,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 883,
+   "headings": 13,
+   "code_blocks": 4,
+   "tables": 5,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

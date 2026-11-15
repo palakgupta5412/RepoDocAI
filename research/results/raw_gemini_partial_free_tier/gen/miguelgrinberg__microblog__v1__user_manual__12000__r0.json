@@ -1,0 +1,54 @@
+{
+ "repo": "miguelgrinberg/microblog",
+ "commit": "a975ef64864354867c88e0ed3a17ba7d17dca752",
+ "method": "v1",
+ "mode": "user_manual",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "gemini-2.5-flash",
+ "generation_ms": 12828.573,
+ "selection_ms": 1.392,
+ "input_tokens": 4411,
+ "output_tokens": 2597,
+ "total_tokens": 7008,
+ "context_bytes": 11967,
+ "index_bytes": 0,
+ "selected_units": 50,
+ "available_units": 301,
+ "prompt_version": "grounded-v2",
+ "doc": "This document provides technical instructions for the Microblog application.\n\n## Introduction\n\nMicroblog is an example application featured in the Flask Mega-Tutorial [README.md:1-5]. It is a microblogging platform built with Flask and Python.\n\nKey functionalities include:\n*   User registration and authentication [app/auth/routes.py:14-30, app/auth/routes.py:39-52].\n*   Posting messages [app/main/routes.py:25-45].\n*   Following and unfollowing other users [app/api/users.py:25-32, app/api/users.py:35-42].\n*   Password reset functionality [app/auth/routes.py:55-69, app/auth/routes.py:72-85].\n*   API endpoints for user management, token generation, and revocation [app/api/users.py:10-13, app/api/users.py:16-22, app/api/users.py:45-61, app/api/users.py:64-81, app/api/tokens.py:6-11, app/api/tokens.py:14-19].\n*   Text translation capabilities [app/main/routes.py:156-162].\n\n## Prerequisites\n\nTo run Microblog, the following prerequisites are established:\n\n*   **Python**: The application is built on Python. The Dockerfile uses `python:slim` [Dockerfile:1-16], indicating a modern Python 3.x environment.\n*   **Git**: Required to clone the repository.\n\n## Clone\n\nTo obtain the Microblog source code, clone the repository using Git:\n\n```bash\ngit clone <repository_url>\ncd microblog\n```\n\n**Working Directory:** The root of the cloned repository.\n\n## Environment Variable Names\n\nThe application utilizes the following environment variables for configuration:\n\n*   `DATABASE_URL`\n*   `ELASTICSEARCH_URL`\n*   `LOG_TO_STDOUT`\n*   `MAIL_PASSWORD`\n*   `MAIL_PORT`\n*   `MAIL_SERVER`\n*   `MAIL_USERNAME`\n*   `MAIL_USE_TLS`\n*   `MS_TRANSLATOR_KEY`\n*   `REDIS_URL`\n*   `SECRET_KEY`\n*   `SERVER_NAME`\n\n## Dependency Installation\n\nThe Python dependencies for Microblog are listed in `requirements.txt` [requirements.txt:1-54] and additional packages are installed during the Docker build process [Dockerfile:1-16].\n\nTo install the dependencies:\n\n1.  Navigate to the root of the repository.\n2.  Install the packages from `requirements.txt`:\n    ```bash\n    pip install -r requirements.txt\n    ```\n    [Dockerfile:1-16]\n3.  Install additional required packages:\n    ```bash\n    pip install gunicorn pymysql cryptography\n    ```\n    [Dockerfile:1-16]\n\n**Working Directory:** The root of the repository.\n\n## Startup Commands\n\nThe application is configured to run using a `boot.sh` script as its entry point in the Docker environment [Dockerfile:1-16]. Before execution, the `boot.sh` script is made executable [Dockerfile:1-16]. The `FLASK_APP` environment variable is set to `microblog.py` [Dockerfile:1-16], and Flask translation files are compiled [Dockerfile:1-16]. The `gunicorn` package is installed [requirements.txt:1-54, Dockerfile:1-16], suggesting it is used to serve the application.\n\nTo prepare and start the application:\n\n1.  Navigate to the root of the repository.\n2.  Make the startup script executable:\n    ```bash\n    chmod a+x boot.sh\n    ```\n    [Dockerfile:1-16]\n3.  Set the Flask application entry point:\n    ```bash\n    export FLASK_APP=microblog.py\n    ```\n    [Dockerfile:1-16]\n4.  Compile Flask translation files:\n    ```bash\n    flask translate compile\n    ```\n    [Dockerfile:1-16]\n5.  Execute the startup script:\n    ```bash\n    ./boot.sh\n    ```\n    [Dockerfile:1-16]\n\n**Working Directory:** The root of the repository.\n\n## Troubleshooting\n\nSpecific troubleshooting steps or common issues are not established from inspected source.",
+ "scores": {
+  "api_total": 74,
+  "api_covered": 5,
+  "api_coverage": 0.0676,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 12,
+  "env_recall": 1.0,
+  "command": {
+   "checked": 1,
+   "valid": 1,
+   "rate": 1.0,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 4,
+   "citations_valid": 4,
+   "citation_validity": 1.0,
+   "path_mentions": 3,
+   "paths_valid": 3,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 392,
+   "headings": 7,
+   "code_blocks": 7,
+   "tables": 0,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

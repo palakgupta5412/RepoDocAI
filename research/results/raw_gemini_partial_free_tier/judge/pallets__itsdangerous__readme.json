@@ -1,0 +1,30 @@
+{
+ "repo": "pallets/itsdangerous",
+ "mode": "readme",
+ "x": "v2",
+ "y": "baseline",
+ "orders": [
+  {
+   "first": "x",
+   "x": {
+    "clarity": 5,
+    "readability": 4,
+    "conciseness": 6,
+    "richness": 3,
+    "structure": 5
+   },
+   "y": {
+    "clarity": 9,
+    "readability": 9,
+    "conciseness": 8,
+    "richness": 9,
+    "structure": 9
+   },
+   "winner": "y"
+  },
+  {
+   "first": "y",
+   "error": "[Errno 11001] getaddrinfo failed"
+  }
+ ]
+}

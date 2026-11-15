@@ -1,0 +1,58 @@
+{
+ "repo": "lukeed/polka",
+ "commit": "c36cf8b5d1a57164e64fdd7d4e0d0f80ab262dc0",
+ "method": "v2",
+ "mode": "user_manual",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 6418.304,
+ "selection_ms": 0.419,
+ "input_tokens": 3738,
+ "output_tokens": 2552,
+ "total_tokens": 6290,
+ "context_bytes": 11983,
+ "index_bytes": 185,
+ "selected_units": 35,
+ "available_units": 187,
+ "prompt_version": "grounded-v2",
+ "doc": "# Polka \u2013 Minimalist Web Server Framework  \n\n> **Polka** is a tiny, fast, and expressive HTTP server library for Node.js. It provides a thin wrapper around the built\u2011in `http` module, routing, and middleware support while keeping the bundle size under 1\u202fKB. The repository contains the core library (`packages/polka`) and a collection of runnable examples.\n\n---\n\n## 1. Introduction  \n\nPolka\u2019s design goal is to be **unopinionated** and **lightweight**. It ships only two runtime dependencies:\n\n| Dependency | Version range |\n|------------|----------------|\n| `@polka/url` | `^0.5.0` |\n| `trouter`    | `^2.0.1` |\n\nThese are declared in the core package manifest\u202f[packages/polka/package.json:1-19]\u200b. The library can be used directly in a Node.js project or as the HTTP layer for larger frameworks (e.g., Razzle\u202f+\u202fAfter.js, Next.js, etc.) as demonstrated by the many examples in the repository.\n\n---\n\n## 2. Prerequisites  \n\n| Requirement | Details |\n|-------------|---------|\n| **Node.js** | Node\u202f7.4\u202for later is required for the async/await example\u202f[examples/async-json/readme.md:1-29]. All other examples run on any recent LTS version. |\n| **npm** | Used for installing dependencies and running scripts. |\n| **Git** | To clone the repository. |\n| **Optional \u2013 SSL keys** | Required for the HTTPS example\u202f[examples/with-https/readme.md:1-26] (generate with `openssl`). |\n| **Optional \u2013 Firebase credentials** | Needed for the Firebase\u2011Admin example\u202f[examples/with-firebase-admin/readme.md:1-40]. |\n\n---\n\n## 3. Clone the Repository  \n\n```bash\ngit clone https://github.com/<owner>/polka.git\ncd polka\n```\n\nThe top\u2011level layout is:\n\n```\nroot/\n\u251c\u2500 .github/\n\u251c\u2500 bench/\n\u251c\u2500 examples/\n\u251c\u2500 packages/\n\u2514\u2500 tests/\n```\n\n(Directory layout shown in the evidence\u202f[Directory layout (top level)]).\n\n---\n\n## 4. Environment Variable Names  \n\nPolka itself does not prescribe any environment variables, but the repository\u2019s examples reference the following names (values are **not** provided here, as they are context\u2011specific):\n\n| Variable | Purpose (as used in examples) |\n|----------|------------------------------|\n| `PORT` | Port on which the server listens (e.g., `localhost:3000`). |\n| `RAZZLE_ASSETS_MANIFEST` | Used by the Razzle\u202f+\u202fAfter.js example to locate the assets manifest. |\n| `RAZZLE_PUBLIC_DIR` | Used by the same example to locate the public directory. |\n\n*The existence of these variables is mentioned in the prompt; they are not explicitly listed in the inspected source, so no citation is available.*  \n*Not established from inspected source.*\n\n---\n\n## 5. Dependency Installation  \n\n### 5.1 Install the core library (optional)\n\nIf you only need the core `polka` package:\n\n```bash\ncd packages/polka\nnpm install          # installs @polka/url and trouter\n```\n\nThe manifest for the core package is at\u202f[packages/polka/package.json:1-19].\n\n### 5.2 Install an example\n\nEach example lives under `examples/<name>` and contains its own `package.json`. The generic installation steps are:\n\n```bash\ncd examples/<example-name>\nnpm install\n```\n\nThe readme of every example shows the same pattern, e.g.:\n\n* Async example\u202f[examples/async-json/readme.md:1-29]  \n* Sub\u2011application example\u202f[examples/sub-app/readme.md:1-29]  \n* Apollo example\u202f[examples/with-apollo/readme.md:1-37]  \n\n---\n\n## 6. Startup Commands  \n\nThe repository defines **npm scripts** for each example. Below is a non\u2011exhaustive list of the most common commands (the exact script name and command are taken from the public API inventory).\n\n| Example | Working Directory | npm script | Command executed |\n|---------|-------------------|------------|------------------|\n| Async JSON | `examples/async-json` | `start` | `node index`\u202f[examples/async-json/package.json:3-3] |\n| Sub\u2011application | `examples/sub-app` | `start` | `node index`\u202f[examples/sub-app/package.json:3-3] |\n| After.js (Razzle) | `examples/with-afterjs` | `start` | `razzle start`\u202f[examples/with-afterjs/package.json:3-3] |\n| Apollo GraphQL | `examples/with-apollo` | `start` | `node index`\u202f[examples/with-apollo/package.json:3-3] |\n| Body\u2011Parser | `examples/with-body-parser` | `start` | `node index`\u202f[examples/with-body-parser/package.json:3-3] |\n| Firebase\u2011Admin | `examples/with-firebase-admin` | `start` | `node index`\u202f[examples/with-firebase-admin/package.json:3-3] |\n| GraphQL | `examples/with-graphql` | `start` | `node index`\u202f[examples/with-graphql/package.json:3-3] |\n| HTTPS | `examples/with-https` | `start` | `node index`\u202f[examples/with-https/package.json:3-3] |\n| Morgan logger | `examples/with-morgan` | `start` | `node index`\u202f[examples/with-morgan/package.json:3-3] |\n| Next.js | `examples/with-nextjs` | `dev` | `node index.js`\u202f[examples/with-nextjs/package.json:3-3] |\n| Nuxt.js | `examples/with-nuxtjs` | `build` | `nuxt build`\u202f[examples/with-nuxtjs/package.json:3-3] |\n| Sapper | `examples/with-sapper` | `build` | `sapper build`\u202f[examples/with-sapper/package.json:3-3] |\n| Serve\u2011static | `examples/with-serve-static` | `start` | `node index`\u202f[examples/with-serve-static/package.json:3-3] |\n| Server\u2011Sent Events | `examples/with-server-sent-events` | `start` | `node index`\u202f[examples/with-server-sent-events/package.json:3-3] |\n| Sirv | `examples/with-sirv` | `start` | `node index`\u202f[examples/with-sirv/package.json:3-3] |\n| Socket.io | `examples/with-socketio` | `start` | `node index`\u202f[examples/with-socketio/package.json:3-3] |\n| uWebSockets.js | `examples/with-uws` | `start` | `node index`\u202f[examples/with-uws/package.json:3-3] |\n\n**General pattern**\n\n```bash\n# From the repository root\nnpm run pretest   # bootstraps the monorepo (lerna) \u2013 see root package.json\u202f[package.json:9-9]\n```\n\n> The `pretest` script runs `lerna bootstrap` to link the workspace packages together.\n\n---\n\n## 7. Troubleshooting  \n\n| Symptom | Likely Cause | Suggested Fix |\n|---------|--------------|---------------|\n| **`(501) Not Implemented`** when `GET /` is called (Body\u2011Parser example) | The route only implements `POST /`. | Use `POST` as shown in the README\u202f[examples/with-body-parser/readme.md:1-27]. |\n| **`(404) Not Found`** for any path other than the documented ones (Async example) | Only a limited set of routes is defined. | Use one of the supported paths (`/`, `/news`, `/newest`, `/jobs`, `/ask`, `/show`)\u202f[examples/async-json/readme.md:1-29]. |\n| **Node version error** (async/await not supported) | Running on Node\u202f<\u202f7.4. | Upgrade Node to at least 7.4\u202for use a newer LTS version. |\n| **HTTPS server shows \u201cNot Secure\u201d** | Self\u2011signed certificate generated for the demo. | Accept the warning in the browser or replace the cert with a trusted one. |\n| **Firebase\u2011Admin example fails to start** | Missing `secret.json` or `firebase.json`. | Follow the setup steps in the example README\u202f[examples/with-firebase-admin/readme.md:1-40] to create the required files. |\n| **Port already in use** | Another process is listening on the default `3000`. | Set a different port via the `PORT` environment variable (e.g., `PORT=4000 npm start`). |\n| **Missing `node_modules` after cloning** | Dependencies have not been installed. | Run `npm install` in the appropriate directory (root or example). |\n| **`npm start` does nothing** | The example\u2019s `package.json` may not define a `start` script. | Verify the script exists in the `package.json` (see the public API inventory entries). |\n| **Performance seems low** | Benchmarks show Polka is faster than Express, but actual app code dominates\u202f[bench/readme.md:1-40]. | Profile your own handlers; Polka\u2019s overhead is minimal. |\n\nIf you encounter an issue not covered here, consult the specific example\u2019s README for more context or open an issue on the repository.\n\n---  \n\n**End of manual**.",
+ "scores": {
+  "api_total": 7,
+  "api_covered": 3,
+  "api_coverage": 0.4286,
+  "script_total": 9,
+  "script_recall": 0.4444,
+  "env_total": 0,
+  "env_recall": null,
+  "command": {
+   "checked": 1,
+   "valid": 1,
+   "rate": 1.0,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 30,
+   "citations_valid": 30,
+   "citation_validity": 1.0,
+   "path_mentions": 3,
+   "paths_valid": 1,
+   "path_validity": 0.3333,
+   "unverified_paths": [
+    "firebase.json",
+    "secret.json"
+   ],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 1031,
+   "headings": 11,
+   "code_blocks": 5,
+   "tables": 5,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

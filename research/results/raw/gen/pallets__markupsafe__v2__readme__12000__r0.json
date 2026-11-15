@@ -1,0 +1,55 @@
+{
+ "repo": "pallets/markupsafe",
+ "commit": "4e111271b1494995708a9e878a10829b5e10c7ba",
+ "method": "v2",
+ "mode": "readme",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 29919.413,
+ "selection_ms": 0.363,
+ "input_tokens": 3648,
+ "output_tokens": 2238,
+ "total_tokens": 5886,
+ "context_bytes": 11994,
+ "index_bytes": 419,
+ "selected_units": 24,
+ "available_units": 171,
+ "prompt_version": "grounded-v2",
+ "doc": "# MarkupSafe \u2013 Safe HTML/XML Text Handling  \n\n**MarkupSafe** provides a thin wrapper around Python strings that automatically escapes characters with special meaning in HTML and XML. By converting unsafe characters to their entity equivalents it prevents injection attacks while still allowing trusted markup to be rendered unchanged.\n\n> \u201cMarkupSafe implements a text object that escapes characters so it is safe to use in HTML and XML.\u201d \u2013\u202fREADME overview\u3010README.md:1-40\u3011  \n\n---\n\n## Supported Features  \n\n| Feature | Description | Public API |\n|---------|-------------|------------|\n| **HTML/XML escaping** | Replaces `&`, `<`, `>`, `'`, `\"` with safe entity references. | `escape`, `escape_silent` |\n| **Markup wrapper** | `Markup` is a `str` subclass that marks a string as already safe; operations on it keep the content escaped only when necessary. | `Markup` (class) |\n| **String\u2011like helpers** | `Markup` implements common string methods that preserve safety: `join`, `split`, `rsplit`, `splitlines`, `unescape`, `striptags`. | `Markup` methods |\n| **Silent escaping** | Treats `None` as an empty string instead of the literal `\"None\"` (useful for optional values). | `escape_silent` |\n| **Formatting safety** | `EscapeFormatter` formats strings while escaping interpolated values. | `EscapeFormatter.format_field` |\n| **Soft conversion** | `soft_str` converts objects to a string without triggering escaping (used internally). | `soft_str` |\n| **C speed\u2011up module** | An optional compiled extension (`_speedups`) provides a faster implementation of the core escape routine. Tests verify that the extension is correctly initialized. | `_speedups._escape_inner` (referenced in tests) |\n\n---\n\n## Stack  \n\n| Layer | Technology |\n|-------|------------|\n| **Language** | Python (requires **\u2265\u202f3.11**)\u3010pyproject.toml:1-226\u3011 |\n| **Build system** | `setuptools` (\u2265\u202f77)\u3010pyproject.toml:1-226\u3011 |\n| **Optional C extension** | Compiled with the standard Python build toolchain (see `setup.py`). |\n| **Testing** | `pytest` (configured in `pyproject.toml` and `tests/`). |\n| **Documentation** | Sphinx with Pallets theme (declared in `pyproject.toml`). |\n\n---\n\n## Repository Structure  \n\n```\nroot/\n\u251c\u2500 .devcontainer/          # VS Code dev\u2011container configuration\n\u251c\u2500 .github/                # GitHub workflow files\n\u251c\u2500 docs/                   # Documentation source (Sphinx)\n\u251c\u2500 src/\n\u2502   \u2514\u2500 markupsafe/\n\u2502       \u251c\u2500 __init__.py     # Public API definitions\n\u2502       \u251c\u2500 _native.py      # Pure\u2011Python escape implementation\n\u2502       \u2514\u2500 _speedups.*     # Optional compiled speed\u2011up (not shown)\n\u251c\u2500 tests/                  # Test suite\n\u251c\u2500 pyproject.toml          # Build metadata, dependencies, classifiers\n\u2514\u2500 setup.py                # Legacy setuptools script (handles optional C build)\n```\n\n* The **public API** lives in `src/markupsafe/__init__.py` and includes `escape`, `escape_silent`, `soft_str`, `Markup`, and `EscapeFormatter`\u3010src/markupsafe/__init__.py:\u2026\u3011.  \n* The core escaping logic is implemented in `src/markupsafe/_native.py` as `_escape_inner`, which performs a series of `str.replace` calls\u3010src/markupsafe/_native.py:1-8\u3011.  \n* Tests under `tests/` verify correct escaping, thread\u2011safety, and that the optional C extension behaves as expected (e.g., `tests/test_ext_init.py` checks multi\u2011phase init)\u3010tests/test_ext_init.py:13-28\u3011.\n\n---\n\n## Installation & Quick Start  \n\n### Installation  \n\n```bash\npip install MarkupSafe\n```\n\nThe package name and metadata are defined in `pyproject.toml`\u3010pyproject.toml:1-226\u3011.\n\n### Quick Start  \n\n```python\nfrom markupsafe import Markup, escape\n\n# Escape unsafe HTML\nsafe = escape(\"<script>alert('x');</script>\")\nprint(safe)          # Markup('&lt;script&gt;alert(&#39;x&#39;);&lt;/script&gt;')\n\n# Mark a string as already safe \u2013 no further escaping occurs\ntrusted = Markup(\"<strong>Hello</strong>\")\nprint(trusted)       # Markup('<strong>Hello</strong>')\n\n# Mixing safe and unsafe values\ntemplate = Markup(\"Hello <em>{name}</em>\")\nresult = template.format(name='\"World\"')\nprint(result)        # Markup('Hello <em>&#34;World&#34;</em>')\n```\n\nThese examples are taken directly from the README\u3010README.md:1-40\u3011.\n\n---\n\n## Public APIs & Core Logic  \n\n### 1. `escape(s: Any) -> Markup`  \n\n*Escapes* a value (converting it to a string if necessary) and returns a `Markup` object. The underlying implementation delegates to `_escape_inner` for the actual character replacement.\n\n* Core escape routine (pure\u2011Python fallback):  \n\n  ```python\n  def _escape_inner(s: str) -> str:\n      return (\n          s.replace(\"&\", \"&amp;\")\n           .replace(\">\", \"&gt;\")\n           .replace(\"<\", \"&lt;\")\n           .replace(\"'\", \"&#39;\")\n           .replace('\"', \"&#34;\")\n      )\n  ```  \n\n  \u3010src/markupsafe/_native.py:1-8\u3011\n\n### 2. `escape_silent(s: Any | None) -> Markup`  \n\nWorks like `escape` but treats `None` as an empty string, avoiding the literal `\"None\"` output.  \n\n```python\ndef escape_silent(s):\n    if s is None:\n        return Markup()\n    return escape(s)\n```  \n\n\u3010src/markupsafe/__init__.py:48-61\u3011\n\n### 3. `Markup` (subclass of `str`)  \n\n* Represents a string that is already safe for HTML/XML.  \n* Implements many standard string methods (`join`, `split`, `rsplit`, `splitlines`, `unescape`, `striptags`) that return new `Markup` instances, preserving safety.  \n* Overloads operators (`+`, `%`, `format`, etc.) to escape any non\u2011Markup arguments automatically.  \n\nPublic constructor signature (as listed in the API inventory): `Markup(join, split, rsplit, splitlines, unescape, striptags)`\u3010src/markupsafe/__init__.py:\u2026\u3011.\n\n### 4. `EscapeFormatter`  \n\nA `string.Formatter` subclass whose `format_field` method escapes interpolated values before insertion, ensuring formatted strings remain safe.  \n\nPublic method: `EscapeFormatter.format_field`\u3010src/markupsafe/__init__.py:\u2026\u3011.\n\n### 5. `soft_str`  \n\nConverts an object to a plain string without invoking the escaping machinery. Used internally when a raw string representation is needed.  \n\nPublic symbol: `soft_str`\u3010src/markupsafe/__init__.py:\u2026\u3011.\n\n### 6. Optional C Extension (`_speedups`)  \n\nWhen available, the compiled module provides a faster version of `_escape_inner`. Tests confirm that the module is correctly re\u2011initialized on import and that its implementation differs from the pure\u2011Python fallback\u3010tests/test_ext_init.py:13-28\u3011.\n\n---\n\n### Core Logic Flow (high\u2011level)\n\n1. **Input** \u2192 `escape` (or `escape_silent`) receives any Python object.  \n2. **String conversion** \u2192 `soft_str` (or `str()`) turns the object into a `str`.  \n3. **Escaping** \u2192 `_escape_inner` (Python fallback) or `_speedups._escape_inner` (C speed\u2011up) replaces unsafe characters.  \n4. **Markup creation** \u2192 The escaped string is wrapped in a `Markup` instance, which behaves like a normal string but guarantees safety for further operations.  \n\n---\n\n## License  \n\nThe project is distributed under the **BSD\u20113\u2011Clause** license, as declared in `pyproject.toml`\u3010pyproject.toml:1-226\u3011.  \n\n---  \n\n*All statements above are derived from the inspected repository files; no external assumptions have been introduced.*",
+ "scores": {
+  "api_total": 9,
+  "api_covered": 5,
+  "api_coverage": 0.5556,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 1,
+  "env_recall": 0.0,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 0,
+   "citations_valid": 0,
+   "citation_validity": null,
+   "path_mentions": 6,
+   "paths_valid": 6,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 865,
+   "headings": 19,
+   "code_blocks": 5,
+   "tables": 2,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

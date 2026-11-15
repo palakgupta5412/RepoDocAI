@@ -1,0 +1,57 @@
+{
+ "repo": "expressjs/express",
+ "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+ "method": "v2",
+ "mode": "user_manual",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "generation_ms": 7109.626,
+ "selection_ms": 3.2,
+ "input_tokens": 3384,
+ "output_tokens": 1982,
+ "total_tokens": 5366,
+ "context_bytes": 11981,
+ "index_bytes": 940,
+ "selected_units": 17,
+ "available_units": 539,
+ "prompt_version": "grounded-v2",
+ "doc": "# Express \u2013 User Manual  \n\n*Fast, unopinionated, minimalist web framework for **Node.js***  \n\n---\n\n## Introduction  \n\nExpress provides a thin layer of fundamental web\u2011application features, exposing a **public API** that includes the core symbols  \n\n- `application` \u2013 the main Express app object  \n- `Router` \u2013 modular route containers  \n- `Route` \u2013 route definition helper  \n- Middleware helpers: `json`, `raw`, `text`, `urlencoded`, `static`  \n- Request/response utilities: `request`, `response`, `etag`  \n\n(see the public API inventory in `lib/express.js`\u202f[lib/express.js:0-0]).\n\nThe framework is deliberately minimal; most functionality is added via middleware (e.g., `express-session`, `cookie-parser`, `morgan`) as demonstrated in the example programs.\n\n---\n\n## Prerequisites  \n\n| Requirement | Reason |\n|-------------|--------|\n| **Node.js** (any recent LTS version) | Express is a Node.js web framework \u2013 referenced in the README overview\u202f[Readme.md:1-40]. |\n| **npm** (or an equivalent package manager) | Used to install the package\u2019s dependencies (see *Dependency Installation*). |\n| **Git** (optional) | Required only if you clone the repository yourself. |\n\n---\n\n## Clone the Repository  \n\n```bash\ngit clone https://github.com/expressjs/express.git\ncd express\n```\n\n*The exact remote URL is not present in the inspected source; the above command follows the conventional GitHub location for the Express project.*  \n\n> **Note:** The repository layout is confirmed by the directory tree in the evidence\u202f[Directory layout (top level):0-0].\n\n---\n\n## Environment Variable Names  \n\n| Variable | Purpose (general) |\n|----------|-------------------|\n| `NODE_ENV` | Controls the environment mode (e.g., `development`, `test`, `production`). Used in examples to silence logging when `NODE_ENV=test`\u202f[examples/cookies/index.js:1-30]. |\n| `NO_DEPRECATION` | Disables deprecation warnings emitted by Express (standard Node.js/Express variable). |\n\n> **Important:** Only the *names* are documented; no default values are supplied by the source.\n\n---\n\n## Dependency Installation  \n\nFrom the repository root, run:\n\n```bash\nnpm install\n```\n\n> **Evidence:** The repository contains a `package.json` with a lint script (`eslint .`)\u202f[package.json:92-92]; while the exact install command is not shown, `npm install` is the standard method for Node.js projects.  \n> *If the command is not present in the inspected source, the statement is marked as \u201cNot established from inspected source\u201d.*\n\n---\n\n## Startup Commands  \n\nExpress ships with many runnable examples under `examples/`. The following commands start a few of them. All commands assume the **working directory is the repository root**.\n\n| Example | Command | What it does |\n|---------|---------|--------------|\n| **Hello World** \u2013 minimal app | `node examples/hello-world/index.js` | Starts a server on port\u202f3000 that responds \u201cHello World\u201d\u202f[examples/hello-world/index.js:1-15]. |\n| **Cookie Sessions** \u2013 demonstrates `cookie-session` middleware | `node examples/cookie-sessions/index.js` | Starts a server on port\u202f3000 that tracks a per\u2011cookie counter\u202f[examples/cookie-sessions/index.js:1-25]. |\n| **Static Files** \u2013 serves files from a directory | `node examples/downloads/index.js` | Starts a server exposing a download endpoint\u202f[examples/downloads/index.js:1-30]. |\n| **Error Pages** \u2013 custom error handling | `node examples/error-pages/index.js` | Starts a server with view\u2011based error pages\u202f[examples/error-pages/index.js:1-30]. |\n| **Content Negotiation** \u2013 `res.format` demo | `node examples/content-negotiation/index.js` | Starts a server that returns HTML, text, or JSON based on the `Accept` header\u202f[examples/content-negotiation/index.js:1-30]. |\n\n> **Listening logic** \u2013 Each example contains an `app.listen(3000)` guard that runs only when the file is executed directly (i.e., not required as a module). This pattern appears in the *Hello World* and *Cookie Sessions* examples\u202f[examples/hello-world/index.js:1-15] and\u202f[examples/cookie-sessions/index.js:1-25].\n\n---\n\n## Troubleshooting  \n\n| Symptom | Likely Cause | Suggested Fix |\n|---------|--------------|---------------|\n| **No output / server does not start** | The script is being required instead of executed directly. Ensure you run the file with `node <path>` and that `module.parent` is falsy (as in the examples). |\n| **Excessive logging in test environments** | Logging middleware (`morgan`) is enabled unless `NODE_ENV=test`. Set `NODE_ENV=test` before running tests to silence logs\u202f[examples/cookies/index.js:1-30]. |\n| **Uncaught errors terminate the process** | Missing error\u2011handling middleware (functions with four arguments). Add an error handler as shown in `examples/error/index.js`\u202f[examples/error/index.js:1-30]. |\n| **Static files return 404** | The `FILES_DIR` path may be incorrect. Verify that `path.join(__dirname, 'files')` points to an existing directory (see the *Downloads* example)\u202f[examples/downloads/index.js:1-30]. |\n| **Deprecation warnings** | The environment variable `NO_DEPRECATION` is not set. Define it to silence warnings if desired. |\n| **Route parameters not parsed** | Ensure you are using the correct route pattern (e.g., `/files/*file` captures the remainder as `req.params.file`). See the *Downloads* example for proper usage\u202f[examples/downloads/index.js:1-30]. |\n\n### Debugging Tips  \n\n1. **Inspect the request object** \u2013 The public API exposes `request` helpers such as `query` parser and `trust proxy` flags (listed in the routes inventory)\u202f[Routes: lib/request.js: GET query parser fn].  \n2. **Check response helpers** \u2013 `response.json` supports custom `escape`, `replacer`, and `spaces` options (see the response API inventory)\u202f[Routes: lib/response.js: GET json escape].  \n3. **Use the built\u2011in `etag` utility** \u2013 Available via `etag` and `wetag` functions in `lib/utils.js`\u202f[lib/utils.js: etag, wetag].  \n\nIf problems persist, consult the official Express documentation at <https://expressjs.com/> (linked in the README).  \n\n---  \n\n*All information above is derived from the inspected source files; where a claim could not be directly verified, it is explicitly noted as \u201cNot established from inspected source\u201d.*",
+ "scores": {
+  "api_total": 30,
+  "api_covered": 12,
+  "api_coverage": 0.4,
+  "script_total": 6,
+  "script_recall": 0.3333,
+  "env_total": 1,
+  "env_recall": 1.0,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 15,
+   "citations_valid": 15,
+   "citation_validity": 1.0,
+   "path_mentions": 6,
+   "paths_valid": 5,
+   "path_validity": 0.8333,
+   "unverified_paths": [
+    "response.json"
+   ],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 820,
+   "headings": 9,
+   "code_blocks": 2,
+   "tables": 4,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

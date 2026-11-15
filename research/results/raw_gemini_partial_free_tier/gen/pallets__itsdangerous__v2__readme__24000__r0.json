@@ -1,0 +1,54 @@
+{
+ "repo": "pallets/itsdangerous",
+ "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+ "method": "v2",
+ "mode": "readme",
+ "budget": 24000,
+ "rep": 0,
+ "success": true,
+ "model": "gemini-2.5-flash",
+ "generation_ms": 20151.23,
+ "selection_ms": 1.586,
+ "input_tokens": 7605,
+ "output_tokens": 4340,
+ "total_tokens": 11945,
+ "context_bytes": 23975,
+ "index_bytes": 1032,
+ "selected_units": 46,
+ "available_units": 273,
+ "prompt_version": "grounded-v2",
+ "doc": "# ItsDangerous\n\n## Title and Overview\n\nItsDangerous is a Python library that provides various helpers to securely pass data to untrusted environments and retrieve it safely. It achieves this by cryptographically signing data to ensure that a token has not been tampered with [README.md:5-6]. The library allows customization of data serialization, includes data compression as needed, and can add and automatically verify timestamps when loading a token [README.md:9-11].\n\nThe project name is \"itsdangerous\" [pyproject.toml:3] and its description is \"Safely pass data to untrusted environments and back.\" [pyproject.toml:5].\n\n## Supported Features\n\n*   **Cryptographic Signing**: Data is cryptographically signed to ensure integrity and prevent tampering [README.md:5-6].\n*   **Customizable Serialization**: Supports customization of how data is serialized [README.md:9].\n*   **Data Compression**: Data is compressed as needed to optimize size [README.md:9-10].\n*   **Timestamp Verification**: Tokens can include a timestamp that is automatically verified upon loading, allowing for expiration [README.md:10-11].\n*   **Key Rotation**: Supports a list of secret keys, from oldest to newest, to facilitate key rotation. The newest key is used for signing, while older keys are used for verification [src/itsdangerous/serializer.py:200-203].\n*   **URL-Safe Encoding**: Provides utilities for URL-safe base64 encoding and decoding [src/itsdangerous/encoding.py:20-25, src/itsdangerous/encoding.py:28-38].\n\n## Stack\n\nItsDangerous is developed in **Python** [pyproject.toml:12]. It requires Python version `3.10` or newer [pyproject.toml:17].\n\n## Structure\n\nThe top-level directory layout of the repository is:\n*   `root` (9 files)\n*   `.devcontainer/` (2 files)\n*   `.github/` (8 files)\n*   `docs/` (16 files)\n*   `src/` (9 files)\n*   `tests/` (6 files)\n\nKey modules within `src/itsdangerous/` include:\n*   `encoding.py`: Contains utilities for encoding and decoding, such as `want_bytes`, `base64_encode`, `base64_decode`, `int_to_bytes`, and `bytes_to_int` [path: symbols].\n*   `exc.py`: Defines custom exception classes like `BadData`, `BadSignature`, `BadTimeSignature`, `SignatureExpired`, `BadHeader`, and `BadPayload` [path: symbols].\n*   `serializer.py`: Implements the core `Serializer` class for data serialization and signing, including methods like `dumps` and `loads` [path: symbols].\n*   `signer.py`: Provides signing algorithms and the `Signer` class for cryptographic signing, including `SigningAlgorithm`, `NoneAlgorithm`, and `HMACAlgorithm` [path: symbols].\n*   `timed.py`: Extends signing capabilities with time-based features through the `TimestampSigner` and `TimedSerializer` classes [path: symbols].\n*   `url_safe.py`: Offers URL-safe serialization with `URLSafeSerializerMixin`, `URLSafeSerializer`, and `URLSafeTimedSerializer` [path: symbols].\n\n## Installation and Quick Start\n\nTo install ItsDangerous, use a Python package manager. The package name is `itsdangerous` [pyproject.toml:3].\n\n```bash\npip install itsdangerous\n```\n\nHere's a quick example demonstrating how to generate and load a token for transmitting user data:\n\n```python\nfrom itsdangerous import URLSafeSerializer\nauth_s = URLSafeSerializer(\"secret key\", \"auth\")\ntoken = auth_s.dumps({\"id\": 5, \"name\": \"itsdangerous\"})\n\nprint(token)\n# eyJpZCI6NSwibmFtZSI6Iml0c2Rhbmdlcm91cyJ9.6YP6T0BaO67XP--9UzTrmurXSmg\n\ndata = auth_s.loads(token)\nprint(data[\"name\"])\n# itsdangerous\n```\n[README.md:15-26]\n\n## Public APIs and Core Logic\n\nThe ItsDangerous library provides several important public APIs for secure data handling:\n\n### Serializers\n*   `Serializer(secret_key, salt, serializer, serializer_kwargs, signer, signer_kwargs, fallback_signers)`: A generic class that wraps a `Signer` to serialize and securely sign data. It provides `dumps` and `loads` methods, similar to `json`, and uses `json` internally by default. The `secret_key` should be random bytes and can be a list for key rotation, with the newest key used for signing [src/itsdangerous/serializer.py:40-60, src/itsdangerous/serializer.py:200-203].\n    *   `dumps(obj)`: Serializes and signs an object [src/itsdangerous/serializer.py:29-29].\n    *   `loads(payload)`: Unsigns and deserializes a payload [src/itsdangerous/serializer.py:25-25].\n    *   `secret_key`: Property returning the newest (last) entry in the `secret_keys` list [src/itsdangerous/serializer.py:236-241].\n    *   `dump_payload(obj)`: Dumps the encoded object, always returning bytes. If the internal serializer returns text, it's encoded as UTF-8 [src/itsdangerous/serializer.py:271-276].\n*   `URLSafeSerializer`: A `Serializer` that compresses the string if necessary and base64 encodes it to be safely placed in a URL [src/itsdangerous/url_safe.py:15-35].\n*   `URLSafeTimedSerializer`: Not established from inspected source, but its name suggests a URL-safe serializer with time-based features.\n*   `TimedSerializer`: Not established from inspected source, but its name suggests a serializer with time-based features.\n\n### Signers and Algorithms\n*   `Signer(secret_key, salt, sep, key_derivation, digest_method, algorithm)`: The base class for signing data. Not established from inspected source if this specific constructor is public.\n    *   `sign`: Not established from inspected source.\n    *   `unsign`: Not established from inspected source.\n*   `TimestampSigner`: Works like the regular `Signer` but also records the time of signing and can expire signatures. Its `unsign` method can raise `SignatureExpired` [src/itsdangerous/timed.py:22-42].\n    *   `get_timestamp()`: Returns the current timestamp as an integer [src/itsdangerous/timed.py:33-36].\n    *   `timestamp_to_datetime(ts)`: Converts a timestamp into a timezone-aware `datetime.datetime` in UTC [src/itsdangerous/timed.py:38-42].\n*   `SigningAlgorithm`: An abstract base class for signature generation. Subclasses must implement `get_signature` [src/itsdangerous/signer.py:15-28].\n    *   `get_signature(key, value)`: Returns the signature for the given key and value [src/itsdangerous/signer.py:22-23].\n    *   `verify_signature(key, value, sig)`: Verifies if the given signature matches the expected signature [src/itsdangerous/signer.py:25-28].\n*   `HMACAlgorithm`: Not established from inspected source, but its name suggests an implementation of `SigningAlgorithm` using HMAC.\n*   `NoneAlgorithm`: An implementation of `SigningAlgorithm` where `get_signature` returns an empty bytes string [src/itsdangerous/signer.py:36-37].\n\n### Exceptions\n*   `BadData(message)`: Base exception for all errors defined by ItsDangerous [src/itsdangerous/exc.py:7-19].\n*   `BadSignature(message, payload)`: Raised if a signature does not match. The `payload` attribute holds the data that failed the signature test [src/itsdangerous/exc.py:22-33].\n*   `BadTimeSignature(message, payload, date_signed)`: Raised if a time-based signature is invalid. It is a subclass of `BadSignature`. The `date_signed` attribute exposes the creation date of the signature if available [src/itsdangerous/exc.py:36-56].\n*   `SignatureExpired`: Raised if a signature timestamp is older than `max_age`. It is a subclass of `BadTimeSignature` [src/itsdangerous/exc.py:60-63].\n*   `BadHeader(message, payload, header, original_error)`: Raised if a signed header is invalid. This applies to serializers that use a header with the signature. The `header` attribute may store the malformed header, and `original_error` the underlying exception [src/itsdangerous/exc.py:66-86].\n*   `BadPayload(message, original_error)`: Raised if a payload is invalid, potentially due to an invalid signature or a serializer/deserializer mismatch. The `original_error` attribute holds the exception that occurred during loading [src/itsdangerous/exc.py:92-106].\n\n### Encoding Utilities\n*   `want_bytes(s, encoding, errors)`: Ensures that the input `s` is a `bytes` object, encoding it from a string if necessary [src/itsdangerous/encoding.py:11-17].\n*   `base64_encode(string)`: Base64 encodes a string of bytes or text using a URL-safe alphabet. The resulting bytes are safe for URLs [src/itsdangerous/encoding.py:20-25].\n*   `base64_decode(string)`: Base64 decodes a URL-safe string of bytes or text. The result is always bytes, and it can raise `BadData` for invalid input [src/itsdangerous/encoding.py:28-38].\n*   `int_to_bytes(num)`: Converts an integer to bytes [src/itsdangerous/encoding.py:49-50].\n*   `bytes_to_int(bytestr)`: Converts bytes to an integer [src/itsdangerous/encoding.py:53-54].\n\n### Other Utilities\n*   `is_text_serializer(serializer)`: Checks whether a given serializer generates text or binary output [src/itsdangerous/serializer.py:33-37].",
+ "scores": {
+  "api_total": 22,
+  "api_covered": 22,
+  "api_coverage": 1.0,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 0,
+  "env_recall": null,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 37,
+   "citations_valid": 37,
+   "citation_validity": 1.0,
+   "path_mentions": 12,
+   "paths_valid": 12,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 1010,
+   "headings": 14,
+   "code_blocks": 2,
+   "tables": 0,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}

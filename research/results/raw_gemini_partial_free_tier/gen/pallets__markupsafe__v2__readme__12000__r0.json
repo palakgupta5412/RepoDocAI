@@ -1,0 +1,54 @@
+{
+ "repo": "pallets/markupsafe",
+ "commit": "4e111271b1494995708a9e878a10829b5e10c7ba",
+ "method": "v2",
+ "mode": "readme",
+ "budget": 12000,
+ "rep": 0,
+ "success": true,
+ "model": "gemini-2.5-flash",
+ "generation_ms": 16180.789,
+ "selection_ms": 1.373,
+ "input_tokens": 4205,
+ "output_tokens": 3314,
+ "total_tokens": 7519,
+ "context_bytes": 11994,
+ "index_bytes": 419,
+ "selected_units": 24,
+ "available_units": 171,
+ "prompt_version": "grounded-v2",
+ "doc": "# MarkupSafe\n\n<div align=\"center\"><img src=\"https://raw.githubusercontent.com/pallets/markupsafe/refs/heads/stable/docs/_static/markupsafe-name.svg\" alt=\"\" height=\"150\"></div>\n\n## Title and Overview\n\nMarkupSafe implements a text object that escapes characters so it is safe to use in HTML and XML. Characters that have special meanings are replaced so that they display as the actual characters. This mitigates injection attacks, meaning untrusted user input can safely be displayed on a page [README.md:6-11]. The project's description is \"Safely add untrusted strings to HTML/XML markup\" [pyproject.toml:3].\n\n## Supported Features\n\n*   **HTML/XML Escaping**: Implements a text object that escapes characters for safe use in HTML and XML, replacing special characters to mitigate injection attacks [README.md:6-11].\n*   **`Markup` Class**: Provides a `Markup` class that wraps text to mark it as \"safe,\" preventing further escaping. `Markup` is a subclass of `str`, and its methods and operators are designed to escape their arguments [README.md:20-28].\n*   **`escape_silent` Function**: Offers an `escape_silent` function that behaves like `escape` but treats `None` values as an empty string, which is useful for optional values [src/markupsafe/__init__.py:48-61].\n*   **C Extension Speedups**: The library can utilize C extensions for performance enhancements, specifically for the `_escape_inner` function [tests/test_ext_init.py:15-16].\n*   **Graceful Build Failure**: The `ve_build_ext` class allows C extension building to fail without halting the entire build process, catching various compilation and platform errors [setup.py:19-37].\n\n## Stack\n\nMarkupSafe is developed using **Python** and requires Python versions `>=3.11` [pyproject.toml:13]. The build system relies on `setuptools>=77` [pyproject.toml:47].\n\nDevelopment dependencies include `ruff`, `tox`, `tox-uv`, `pytest`, `mypy`, and `pyright` [pyproject.toml:50-75]. Documentation is built using `sphinx` and `pallets-sphinx-themes` [pyproject.toml:54-56].\n\n## Structure\n\nThe repository has the following top-level directory structure:\n*   `root`: Contains core project files like `README.md`, `pyproject.toml`, `setup.py`.\n*   `.devcontainer/`: Not established from inspected source.\n*   `.github/`: Not established from inspected source.\n*   `docs/`: Contains documentation source files.\n*   `src/`: Holds the main source code for the `markupsafe` package.\n*   `tests/`: Contains unit and integration tests for the project.\n\nThe primary Python package source is located in `src/markupsafe/`. Build configurations are defined in `pyproject.toml` and `setup.py`.\n\n## Installation and Quick Start\n\nSpecific installation commands (e.g., `pip install markupsafe`) are not established from inspected source, but the project is configured to be built as a wheel package [tool.tox.env_run_base:package].\n\nA quick start demonstrating core functionality:\n\n```python\n>>> from markupsafe import Markup, escape\n\n>>> # escape replaces special characters and wraps in Markup\n>>> escape(\"<script>alert(document.cookie);</script>\")\nMarkup('&lt;script&gt;alert(document.cookie);&lt;/script&gt;') [README.md:15-17]\n\n>>> # wrap in Markup to mark text \"safe\" and prevent escaping\n>>> Markup(\"<strong>Hello</strong>\")\nMarkup('<strong>hello</strong>') [README.md:20-21]\n\n>>> # Markup is a str subclass\n>>> # methods and operators escape their arguments\n>>> template = Markup(\"Hello <em>{name}</em>\")\n>>> template.format(name='\"World\"')\nMarkup('Hello <em>&#34;World&#34;</em>') [README.md:25-28]\n\n>>> # escape_silent treats None as an empty string\n>>> from markupsafe import escape_silent\n>>> escape_silent(None)\nMarkup('') [src/markupsafe/__init__.py:58-61]\n```\n\n## Public APIs and Core Logic\n\nThe following are important public symbols and their core logic:\n\n*   **`escape(s: t.Any, /) -> Markup`**: This function replaces special characters in a string (`&`, `>`, `<`, `'`, `\"`) with their HTML entity equivalents and wraps the result in a `Markup` object. The internal escaping logic, `_escape_inner`, performs these replacements [src/markupsafe/_native.py:1-8].\n*   **`escape_silent(s: t.Any | None, /) -> Markup`**: Similar to `escape`, but if the input `s` is `None`, it returns an empty `Markup` object instead of the string `'None'` [src/markupsafe/__init__.py:48-61].\n*   **`soft_str(s: t.Any, /) -> str`**: Not established from inspected source.\n*   **`Markup` Class**:\n    *   A subclass of Python's built-in `str` [README.md:25].\n    *   Its primary purpose is to mark a string as \"safe,\" indicating that it does not need further escaping when rendered in HTML/XML [README.md:20-21].\n    *   Implements an `__html__` method that returns itself, signifying its safe status [src/markupsafe/__init__.py:133-134].\n    *   Methods like `join`, `split`, `rsplit`, `splitlines`, `unescape`, `striptags`, and `capitalize` are available. For example, `capitalize` returns a new `Markup` instance after capitalizing [src/markupsafe/__init__.py:255-256].\n*   **`EscapeFormatter` Class**:\n    *   Includes a `format_field` method [src/markupsafe/__init__.py:symbols]. Not established from inspected source.\n*   **`BuildFailed` Exception**: A custom exception class used in `setup.py` to indicate that a C extension build has failed [setup.py:15-16].\n*   **`ve_build_ext` Class**:\n    *   A custom `build_ext` command for `setuptools` that allows C extension compilation to fail gracefully.\n    *   `run()`: Overrides the default `run` method to catch `PlatformError` during the build process [setup.py:22-26].\n    *   `build_extension(self, ext)`: Overrides the default `build_extension` method to catch `CCompilerError`, `ExecError`, `PlatformError`, and specific `ValueError` exceptions that may occur during extension compilation [setup.py:28-37].\n*   **`run_setup(with_binary)`**: A function in `setup.py` that configures and runs the `setuptools.setup` function, conditionally including C extension modules based on the `with_binary` argument [setup.py:40-44].\n*   **`show_message(*lines)`**: A utility function in `setup.py` to print formatted messages to the console [setup.py:47-51].\n\nThe core escaping mechanism involves replacing five specific characters: `&` becomes `&amp;`, `>` becomes `&gt;`, `<` becomes `&lt;`, `'` becomes `&#39;`, and `\"` becomes `&#34;` [src/markupsafe/_native.py:1-8]. This process can be accelerated by a C extension module, `_speedups`, which provides an optimized `_escape_inner` implementation [tests/test_ext_init.py:15-16].",
+ "scores": {
+  "api_total": 9,
+  "api_covered": 9,
+  "api_coverage": 1.0,
+  "script_total": 0,
+  "script_recall": null,
+  "env_total": 1,
+  "env_recall": 0.0,
+  "command": {
+   "checked": 0,
+   "valid": 0,
+   "rate": null,
+   "invalid": []
+  },
+  "grounding": {
+   "citations_total": 28,
+   "citations_valid": 28,
+   "citation_validity": 1.0,
+   "path_mentions": 9,
+   "paths_valid": 9,
+   "path_validity": 1.0,
+   "unverified_paths": [],
+   "invalid_citations": []
+  },
+  "info": {
+   "words": 786,
+   "headings": 7,
+   "code_blocks": 1,
+   "tables": 0,
+   "diagrams": 0,
+   "looks_truncated": false
+  }
+ }
+}
