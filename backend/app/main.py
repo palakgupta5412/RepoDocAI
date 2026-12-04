@@ -42,7 +42,8 @@ def generate_docs(payload: RepoRequest):
         analysis, cache_hit = cached_analysis(temp_dir, repo_url, commit)
         analysis_ms = (perf_counter() - stage) * 1000
         content, metrics = generate_docs_with_metrics(repo_name, analysis, payload.mode,
-                                                      payload.user_feedback, payload.context_budget_bytes)
+                                                      payload.user_feedback, payload.context_budget_bytes,
+                                                      style='rich')
         cleanup_repo(temp_dir)
         temp_dir = None
         metrics.update({'run_id': run_id, 'clone_ms': round(clone_ms, 3),
