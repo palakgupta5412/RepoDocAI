@@ -9,6 +9,7 @@ const sharp = require('sharp');
 const fa = require('react-icons/fa');
 const { applyTheme } = require(process.env.APPLY_THEME || 'apply_theme.js');
 
+const BG = path.join(__dirname, 'bg');
 const DATA = JSON.parse(fs.readFileSync(path.join(__dirname, 'deck_data.json'), 'utf8'));
 const OUT = path.join(__dirname, 'RepoDocAI_Presentation.pptx');
 
@@ -28,7 +29,10 @@ pres.author = 'Palak Gupta';
 const C = pres.SchemeColor;
 
 pres.defineSlideMaster({
-  title: 'COVER', background: { color: HEX.navy }, objects: [],
+  title: 'COVER', background: { path: path.join(BG, 'cover_bg.png') }, objects: [],
+});
+pres.defineSlideMaster({
+  title: 'CLOSING', background: { path: path.join(BG, 'closing_bg.png') }, objects: [],
 });
 pres.defineSlideMaster({
   title: 'CONTENT', background: { color: HEX.white },
@@ -39,12 +43,12 @@ pres.defineSlideMaster({
   margin: [0.3, 0.5, 0.5, 0.5],
 });
 pres.defineSlideMaster({
-  title: 'CONTENT_TITLE', background: { color: HEX.white },
+  title: 'CONTENT_TITLE', background: { path: path.join(BG, 'content_bg.png') },
   objects: [
-    { text: { text: 'RepoDoc AI  |  Minor Project  |  MSIT', options: { x: 0.5, y: 5.2, w: 6, h: 0.3, fontSize: 10, color: C.accent3, margin: 0 } } },
-    { placeholder: { options: { name: 'title', type: 'title', x: 0.5, y: 0.3, w: 9, h: 0.75, fontSize: 32, bold: true, color: C.text2, margin: 0, valign: 'middle' }, text: '' } },
+    { text: { text: 'repodoc-ai :: minor_project :: msit', options: { x: 0.5, y: 5.2, w: 6, h: 0.3, fontSize: 9, fontFace: 'Consolas', color: C.accent3, margin: 0 } } },
+    { placeholder: { options: { name: 'title', type: 'title', x: 0.5, y: 0.45, w: 8.0, h: 0.7, fontSize: 32, bold: true, color: C.text2, margin: 0, valign: 'middle', align: 'left' }, text: '' } },
   ],
-  slideNumber: { x: 9.0, y: 5.2, w: 0.5, h: 0.3, fontSize: 10, color: C.accent3, align: 'right' },
+  slideNumber: { x: 9.0, y: 5.2, w: 0.5, h: 0.3, fontSize: 9, fontFace: 'Consolas', color: C.accent3, align: 'right' },
 });
 
 // ---------- helpers ----------
@@ -60,8 +64,11 @@ async function iconCircle(slide, name, x, y, d, fill, objectName) {
   slide.addImage({ data: await icon(name), x: x + (d - s) / 2, y: y + (d - s) / 2, w: s, h: s, altText: name, objectName: objectName + ' icon' });
 }
 const T = (slide, text, o) => slide.addText(text, { isTextBox: true, margin: 0, fontFace: 'Calibri', color: HEX.ink, ...o });
+let slideCounter = 1;
 function titleSlide(title, section, notes) {
   const s = pres.addSlide({ masterName: 'CONTENT_TITLE', sectionTitle: section });
+  slideCounter += 1;
+  s.addText(String(slideCounter).padStart(2, '0') + ' // ' + section.toUpperCase(), { isTextBox: true, x: 0.5, y: 0.2, w: 6, h: 0.25, margin: 0, fontSize: 11, bold: true, fontFace: 'Consolas', color: HEX.orange, objectName: 'Section tag' });
   s.addText(title, { placeholder: 'title' });
   if (notes) s.addNotes(notes);
   return s;
@@ -74,17 +81,20 @@ const tableBase = { fontFace: 'Calibri', border: { type: 'solid', pt: 0.5, color
   // ================= 1. COVER =================
   pres.addSection({ title: 'Introduction' });
   let s = pres.addSlide({ masterName: 'COVER', sectionTitle: 'Introduction' });
-  T(s, 'MINOR PROJECT  |  7TH SEMESTER  |  B.TECH INFORMATION TECHNOLOGY', { x: 0.6, y: 0.55, w: 8.8, h: 0.3, fontSize: 12, bold: true, color: 'F2B134', charSpacing: 2, objectName: 'Cover label' });
-  T(s, 'RepoDoc AI', { x: 0.6, y: 1.05, w: 5.4, h: 1.0, fontSize: 54, bold: true, color: HEX.white, objectName: 'Cover title' });
-  T(s, 'Repository intelligence: grounded README, user-manual and maintenance-audit generation from any public GitHub repository', { x: 0.6, y: 2.1, w: 5.2, h: 1.1, fontSize: 18, color: 'CBD5E1', valign: 'top', objectName: 'Cover subtitle' });
-  T(s, 'Palak Gupta', { x: 0.6, y: 3.55, w: 5.4, h: 0.4, fontSize: 22, bold: true, color: HEX.white, objectName: 'Author name' });
-  T(s, 'Enrollment No.: [enter enrollment number]', { x: 0.6, y: 3.97, w: 5.4, h: 0.3, fontSize: 15, color: 'F2B134', objectName: 'Enrollment number' });
-  T(s, 'Maharaja Surajmal Institute of Technology, New Delhi', { x: 0.6, y: 4.35, w: 5.6, h: 0.28, fontSize: 13, color: 'CBD5E1', objectName: 'Institute' });
-  T(s, 'Project guide: [guide name]', { x: 0.6, y: 4.65, w: 5.4, h: 0.28, fontSize: 13, color: 'CBD5E1', objectName: 'Guide' });
+  T(s, 'MINOR PROJECT  |  7TH SEMESTER  |  B.TECH INFORMATION TECHNOLOGY', { x: 0.6, y: 0.5, w: 8.8, h: 0.3, fontSize: 12, bold: true, color: 'F2B134', charSpacing: 2, objectName: 'Cover label' });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 0.98, w: 5.3, h: 0.38, rectRadius: 0.06, fill: { color: '0A1424', transparency: 10 }, line: { color: '1F5F8B', width: 1 }, objectName: 'Terminal chip' });
+  [['FF5F56', 0.74], ['FFBD2E', 0.87], ['27C93F', 1.0]].forEach(([col, dx], k) => s.addShape(pres.shapes.OVAL, { x: dx, y: 1.12, w: 0.1, h: 0.1, fill: { color: col }, line: { color: col }, objectName: 'Terminal dot ' + (k + 1) }));
+  T(s, '$ repodoc analyze github.com/<owner>/<repo>', { x: 1.2, y: 0.98, w: 4.6, h: 0.38, fontSize: 12, fontFace: 'Consolas', color: '38BDF8', valign: 'middle', objectName: 'Terminal command' });
+  T(s, 'RepoDoc AI', { x: 0.6, y: 1.5, w: 5.4, h: 1.0, fontSize: 54, bold: true, color: HEX.white, objectName: 'Cover title' });
+  T(s, 'Repository intelligence: grounded README, user-manual and maintenance-audit generation from any public GitHub repository', { x: 0.6, y: 2.55, w: 5.2, h: 1.05, fontSize: 18, color: 'CBD5E1', valign: 'top', objectName: 'Cover subtitle' });
+  T(s, 'Palak Gupta', { x: 0.6, y: 3.72, w: 5.4, h: 0.4, fontSize: 22, bold: true, color: HEX.white, objectName: 'Author name' });
+  T(s, 'Enrollment No.: [enter enrollment number]', { x: 0.6, y: 4.12, w: 5.4, h: 0.3, fontSize: 15, color: 'F2B134', objectName: 'Enrollment number' });
+  T(s, 'Maharaja Surajmal Institute of Technology, New Delhi', { x: 0.6, y: 4.47, w: 5.6, h: 0.28, fontSize: 13, color: 'CBD5E1', objectName: 'Institute' });
+  T(s, 'Project guide: [guide name]', { x: 0.6, y: 4.77, w: 5.4, h: 0.28, fontSize: 13, color: 'CBD5E1', objectName: 'Guide' });
   const outs = [['FaFileAlt', 'README', 'what it is, how it is built'], ['FaTools', 'User manual', 'setup and run, step by step'], ['FaClipboardCheck', 'Maintenance audit', 'what the repo is missing']];
   for (let i = 0; i < 3; i++) {
     const y = 1.0 + i * 1.3;
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 6.45, y, w: 3.0, h: 1.1, rectRadius: 0.1, fill: { color: '1B2B42' }, line: { color: '2C4160', width: 1 }, objectName: `Output card ${i + 1}` });
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 6.45, y, w: 3.0, h: 1.1, rectRadius: 0.1, fill: { color: '0F2036', transparency: 12 }, line: { color: '1F5F8B', width: 1 }, objectName: `Output card ${i + 1}` });
     await iconCircle(s, outs[i][0], 6.62, y + 0.27, 0.56, HEX.orange, `Output ${i + 1}`);
     T(s, outs[i][1], { x: 7.32, y: y + 0.22, w: 2.0, h: 0.35, fontSize: 16, bold: true, color: HEX.white });
     T(s, outs[i][2], { x: 7.32, y: y + 0.58, w: 2.05, h: 0.4, fontSize: 12, color: 'CBD5E1', valign: 'top' });
@@ -167,8 +177,9 @@ const tableBase = { fontFace: 'Calibri', border: { type: 'solid', pt: 0.5, color
   steps.forEach((st, i) => {
     const x = 0.5 + pos[i][0] * (bw + bgap), y = by[pos[i][1]];
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: bw, h: bh, rectRadius: 0.08, fill: { color: st[2] }, line: { color: 'C9D0D8', width: 0.75 }, objectName: `Pipeline step ${i + 1}` });
-    T(s, st[0], { x: x + 0.1, y: y + 0.12, w: bw - 0.2, h: 0.35, fontSize: 14, bold: true, color: HEX.navy, align: 'center' });
-    T(s, st[1], { x: x + 0.1, y: y + 0.5, w: bw - 0.2, h: 0.62, fontSize: 12, color: HEX.mid, align: 'center', valign: 'top' });
+    T(s, String(i + 1).padStart(2, '0'), { x: x + 0.1, y: y + 0.07, w: 0.5, h: 0.2, fontSize: 10, bold: true, fontFace: 'Consolas', color: HEX.orange, objectName: 'Step number ' + (i + 1) });
+    T(s, st[0], { x: x + 0.1, y: y + 0.24, w: bw - 0.2, h: 0.35, fontSize: 14, bold: true, color: HEX.navy, align: 'center' });
+    T(s, st[1], { x: x + 0.1, y: y + 0.6, w: bw - 0.2, h: 0.6, fontSize: 12, color: HEX.mid, align: 'center', valign: 'top' });
   });
   const arrow = { line: { color: HEX.navy, width: 1.5, endArrowType: 'triangle' } };
   for (let i = 0; i < 3; i++) { const x = 0.5 + (i + 1) * bw + i * bgap; s.addShape(pres.shapes.LINE, { x: x + 0.02, y: by[0] + bh / 2, w: bgap - 0.04, h: 0, ...arrow, objectName: `Arrow ${i + 1}` }); }
@@ -224,12 +235,14 @@ const tableBase = { fontFace: 'Calibri', border: { type: 'solid', pt: 0.5, color
     ['32% → 100%', 'Manual env-var recall', '+68.1 pp, 95% CI 37.5 to 93.1 (6 repos with env vars)'],
     ['2.6 → 0.8', 'Invented paths per manual', 'fewer invented file paths; interval still touches zero'],
   ];
+  const statKeys = ['readme.api_coverage', 'manual.api_coverage', 'manual.env_recall', 'manual.invalid_paths'];
   stats.forEach((k, i) => {
     const x = 0.5 + (i % 2) * 4.6, y = 1.3 + Math.floor(i / 2) * 1.65;
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: 4.4, h: 1.5, rectRadius: 0.08, fill: { color: HEX.light }, line: { color: HEX.light }, shadow: shadow(), objectName: `Stat card ${i + 1}` });
-    T(s, k[0], { x: x + 0.2, y: y + 0.1, w: 4.0, h: 0.65, fontSize: 36, bold: true, color: HEX.orange, valign: 'middle' });
-    T(s, k[1], { x: x + 0.2, y: y + 0.77, w: 4.0, h: 0.3, fontSize: 15, bold: true, color: HEX.navy });
-    T(s, k[2], { x: x + 0.2, y: y + 1.07, w: 4.0, h: 0.4, fontSize: 12, color: HEX.mid, valign: 'top' });
+    T(s, statKeys[i], { x: x + 0.2, y: y + 0.1, w: 3.0, h: 0.2, fontSize: 10, fontFace: 'Consolas', color: HEX.gray, objectName: 'Stat key ' + (i + 1) });
+    T(s, k[0], { x: x + 0.2, y: y + 0.28, w: 4.0, h: 0.6, fontSize: 36, bold: true, color: HEX.orange, valign: 'middle' });
+    T(s, k[1], { x: x + 0.2, y: y + 0.88, w: 4.0, h: 0.28, fontSize: 15, bold: true, color: HEX.navy });
+    T(s, k[2], { x: x + 0.2, y: y + 1.16, w: 4.0, h: 0.3, fontSize: 12, color: HEX.mid, valign: 'top' });
   });
   T(s, 'Cost per document is unchanged at about $0.01: input tokens rise (about 1K to 3.5K) but output tokens, which dominate price, stay the same.', { x: 0.5, y: 4.62, w: 9.0, h: 0.5, fontSize: 13, color: HEX.ink, italic: true, valign: 'middle' });
 
@@ -323,18 +336,18 @@ const tableBase = { fontFace: 'Calibri', border: { type: 'solid', pt: 0.5, color
   });
 
   // ================= 15. CLOSING =================
-  s = pres.addSlide({ masterName: 'COVER', sectionTitle: 'Conclusion' });
+  s = pres.addSlide({ masterName: 'CLOSING', sectionTitle: 'Conclusion' });
   T(s, 'Conclusion', { x: 0.6, y: 0.5, w: 8.8, h: 0.7, fontSize: 36, bold: true, color: HEX.white, objectName: 'Closing title' });
   const wins = [['+35 pp', 'README API coverage from a names-only API inventory'], ['100%', 'env-var recall in manuals, with fewer invented paths'], ['~$0.01', 'per document, unchanged cost; trade-off: plainer writing']];
   wins.forEach((w, i) => {
     const x = 0.6 + i * 3.05;
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.5, w: 2.85, h: 1.9, rectRadius: 0.1, fill: { color: '1B2B42' }, line: { color: '2C4160', width: 1 }, objectName: `Closing card ${i + 1}` });
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.5, w: 2.85, h: 1.9, rectRadius: 0.1, fill: { color: '0F2036', transparency: 12 }, line: { color: '1F5F8B', width: 1 }, objectName: `Closing card ${i + 1}` });
     T(s, w[0], { x: x + 0.2, y: 1.65, w: 2.45, h: 0.8, fontSize: 38, bold: true, color: 'F2B134', valign: 'middle' });
     T(s, w[1], { x: x + 0.2, y: 2.5, w: 2.45, h: 0.8, fontSize: 14, color: 'E5E7EB', valign: 'top' });
   });
-  T(s, 'Grounded evidence beats guessing: a complete API inventory makes a single-call generator measurably more complete at the same cost.', { x: 0.6, y: 3.65, w: 8.8, h: 0.6, fontSize: 16, color: 'CBD5E1' });
-  T(s, 'Thank you. Questions?', { x: 0.6, y: 4.4, w: 5.5, h: 0.5, fontSize: 26, bold: true, color: HEX.white, objectName: 'Thank you' });
-  T(s, 'Palak Gupta  |  Enrollment No.: [enter enrollment number]', { x: 0.6, y: 4.95, w: 8.8, h: 0.3, fontSize: 13, color: 'CBD5E1', objectName: 'Closing author' });
+  T(s, 'Grounded evidence beats guessing: a complete API inventory makes a single-call generator measurably more complete at the same cost.', { x: 0.6, y: 3.6, w: 6.0, h: 0.75, fontSize: 15, color: 'CBD5E1', valign: 'top' });
+  T(s, 'Thank you. Questions?', { x: 0.6, y: 4.35, w: 5.5, h: 0.5, fontSize: 26, bold: true, color: HEX.white, objectName: 'Thank you' });
+  T(s, 'Palak Gupta  |  Enrollment No.: [enter enrollment number]', { x: 0.6, y: 4.93, w: 6.0, h: 0.3, fontSize: 13, color: 'CBD5E1', objectName: 'Closing author' });
   s.addNotes('Recap the three results, state the trade-off once more, and invite questions. If asked about the RepoDoc paper: we are inspired by it but are a lightweight alternative, not a reimplementation, and our numbers are not comparable to its.');
 
   await pres.writeFile({ fileName: OUT });

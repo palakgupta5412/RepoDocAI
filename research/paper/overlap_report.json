@@ -1,0 +1,172 @@
+[
+ {
+  "run": 11,
+  "source": "own report (pdf)",
+  "sentence": "Repositories, languages, model, kind of document and the definition of the gold set all differ; in addition, the reference system emits an entire multi-file documentation set for roughly 780 thousand tokens, whereas RepoDoc AI emits a single document for about six thousand."
+ },
+ {
+  "run": 10,
+  "source": "own report (pdf)",
+  "sentence": "For the Python repositories in that study, the reported per-repository cost is roughly 0.78 million tokens and 1,242 s for RepoDoc, 5.3 million tokens and 3,673 s for CodeWiki, and 4.7 million tokens and 18,629 s for RepoAgent."
+ },
+ {
+  "run": 9,
+  "source": "own report (pdf)",
+  "sentence": "The inventory for JavaScript comes from lexical patterns instead of a syntax tree and so finds fewer names; and axios and proshop_mern have very large gold sets (131 and 127 names) that must fit into a fixed share of the budget."
+ },
+ {
+  "run": 8,
+  "source": "own report (pdf)",
+  "sentence": "The gaps in readability and richness are distinguishable from zero, whereas the small advantage of the new documents in conciseness is not."
+ },
+ {
+  "run": 8,
+  "source": "own report (pdf)",
+  "sentence": "Groq charges the requested output length against a per-minute token allowance, so the layer spaces its calls: a request is sized as the prompt length divided by 3.2 plus the output cap, a key is held back for 60 times that size divided by the allowance, and each call goes to whichever key is released first."
+ },
+ {
+  "run": 8,
+  "source": "own report (pdf)",
+  "sentence": "For that reason the evaluation adds grounding checks, command checks and a judged comparison, and the claim is limited to completeness of mention rather than depth of understanding, a distinction that question-based evaluation  tackles head-on."
+ },
+ {
+  "run": 8,
+  "source": "own report (pdf)",
+  "sentence": "At 2, 4, 8 and 12 KB the README coverage is 47.2%, 65.5%, 68.5% and 66.7%, for mean inputs of 812, 1,304, 2,387 and 3,369 tokens; the baseline attains 22.6% on the same repositories."
+ },
+ {
+  "run": 7,
+  "source": "research/FINAL_PAPER_DRAFT.md",
+  "sentence": "Its prompt holds no more than 60 paths and the first 1,500 characters of up to five files picked because their names include *main*, *app*, *index*, *server*, *config* or *routes*, with the joined snippets cut to 2,000 characters."
+ },
+ {
+  "run": 7,
+  "source": "research/FINAL_PAPER_DRAFT.md",
+  "sentence": "Evaluated on eight pinned Python and JavaScript repositories with gpt-oss-120b, the new pipeline lifts the proportion of public symbols that a README mentions from 19.1% to 54.4% (+35.3 points, 95% CI 23.9\u201347.2, an improvement on every repository), and manuals mention all environment variables on average (31.9% to 100%), while a document still costs about one cent."
+ },
+ {
+  "run": 7,
+  "source": "own report (pdf)",
+  "sentence": "The sample is small, with eight repositories, a single generation per cell and one generator model; the intervals are therefore wide, especially for metrics defined on only some repositories."
+ },
+ {
+  "run": 7,
+  "source": "own report (pdf)",
+  "sentence": "RQ4 (readability): how does an independent judge compare the new documents with the baseline?"
+ },
+ {
+  "run": 7,
+  "source": "own report (pdf)",
+  "sentence": "README generation favours overview, interface, command, manifest and symbol units, in that order; the manual favours command, configuration, manifest, interface and overview units; the audit favours interface, symbol, source, configuration and manifest units."
+ },
+ {
+  "run": 7,
+  "source": "own report (pdf)",
+  "sentence": "No correction for multiple comparisons is applied; with only eight repositories the numbers should be read as an indication of direction and magnitude rather than as formal tests."
+ },
+ {
+  "run": 7,
+  "source": "own report (pdf)",
+  "sentence": "Its evidence stage is replaced by deterministic analysis, a compact inventory of public names and budgeted, mode-aware selection; a runtime check of the output is added; and the effect is measured on eight pinned repositories."
+ },
+ {
+  "run": 7,
+  "source": "own report (pdf)",
+  "sentence": "In the spirit of the pairwise quality score of , the judge grades the two documents of each pair from 0 to 10 for clarity, readability, conciseness, richness and structure; each pair is presented in both orders and the two grades are averaged so that position bias cancels ."
+ },
+ {
+  "run": 7,
+  "source": "own report (pdf)",
+  "sentence": "Fig. 3 plots README coverage for every repository. itsdangerous (45.5% to 100.0%), microblog (17.6% to 79.7%) and click (7.9% to 52.4%) gain most, while polka, axios and proshop_mern gain least."
+ },
+ {
+  "run": 7,
+  "source": "own report (pdf)",
+  "sentence": "Cost is derived from the token counts that the provider reports, priced at assumed list rates of $0.30 per million input tokens and $2.50 per million output tokens,"
+ },
+ {
+  "run": 7,
+  "source": "own report (pdf)",
+  "sentence": "Across eight repositories, README coverage grew from 19.1% to 54.4% and manuals named every environment variable; an independent judge, however, considered the new documents shorter and plainer."
+ },
+ {
+  "run": 6,
+  "source": "study guide",
+  "sentence": "This paper examines that lightweight end of the design space."
+ },
+ {
+  "run": 6,
+  "source": "study guide",
+  "sentence": "Public API inventory (path: symbols): src/itsdangerous/encoding.py: want_bytes,   base64_encode, base64_decode, int_to_bytes src/itsdangerous/exc.py: BadData,   BadSignature, BadTimeSignature,   SignatureExpired, BadHeader, BadPayload src/itsdangerous/signer.py: Signer(sign,   unsign, verify_signature), HMACAlgorithm src/itsdangerous/timed.py: TimestampSigner,   TimedSerializer(loads, loads_unsafe)"
+ },
+ {
+  "run": 6,
+  "source": "study guide",
+  "sentence": "For READMEs, the proportion of gold names that a document mentions rises from 19.1% to 54.4%, an average improvement of 35.3 points (interval 23.9 to 47.2) with the new system ahead on all eight repositories."
+ },
+ {
+  "run": 6,
+  "source": "study guide",
+  "sentence": "Even the smallest budget, with about the same input as the baseline, roughly doubles the baseline\u2019s coverage; the gain thus comes from what is shown and not from how much is shown."
+ },
+ {
+  "run": 6,
+  "source": "study guide",
+  "sentence": "Commits are pinned, and the baseline exists as a frozen copy of the original source with recorded file hashes, which prevents later fixes from changing it."
+ },
+ {
+  "run": 6,
+  "source": "research/FINAL_PAPER_DRAFT.md",
+  "sentence": "RepoDoc  obtains an average coverage of 53.13% on its benchmark, and our system obtains 54.4% for READMEs on ours."
+ },
+ {
+  "run": 6,
+  "source": "research/FINAL_PAPER_DRAFT.md",
+  "sentence": "Knowledge graphs, module clustering, diagrams and incremental updates are features of the reference system that this project lacks."
+ },
+ {
+  "run": 6,
+  "source": "research/FINAL_PAPER_DRAFT.md",
+  "sentence": "Grouped by language, Python improves from 23.3% to 71.9% and JavaScript from 15.0% to 36.9%."
+ },
+ {
+  "run": 6,
+  "source": "own report (pdf)",
+  "sentence": "Per file, the inventory names the public top-level functions and classes of Python sources (plus at most six public methods of each class) and up to 40 exports of each JavaScript file; it then adds up to 150 detected routes and the number of files in every top-level directory."
+ },
+ {
+  "run": 6,
+  "source": "own report (pdf)",
+  "sentence": "Pairing a compact inventory of public names with bounded, mode-aware evidence selection yields a single-call documentation generator that is much more complete and better grounded, while its price barely changes."
+ },
+ {
+  "run": 6,
+  "source": "own report (pdf)",
+  "sentence": "One is that long inputs are used unevenly: material in the middle of a long context is exploited less reliably than material at its edges , so adding more of the repository does not solve the problem."
+ },
+ {
+  "run": 6,
+  "source": "own report (pdf)",
+  "sentence": "On completeness the answer is yes: with the inventory and structured evidence, coverage improves by roughly 35 points for READMEs and 30 for manuals, and environment-variable recall by 51 and 68 points respectively, all with intervals away from zero."
+ },
+ {
+  "run": 6,
+  "source": "own report (pdf)",
+  "sentence": "In addition, README generation was repeated at budgets of 2, 4 and 8 KB on four of the repositories (itsdangerous, microblog, express and proshop_mern)."
+ },
+ {
+  "run": 6,
+  "source": "own report (pdf)",
+  "sentence": "Gold names are the public top-level functions and classes of non-test source (for JavaScript, exported or top-level declared names) with at least three characters; gold scripts are the script names listed in package manifests; gold environment variables are those named in example environment files or read by non-test code."
+ },
+ {
+  "run": 6,
+  "source": "own report (pdf)",
+  "sentence": "Dependency, build and cache directories, symbolic links, lock files, binary files and files over 128,000 bytes are skipped, and scanning ends after 2,000 files."
+ },
+ {
+  "run": 6,
+  "source": "own report (pdf)",
+  "sentence": "A rough truncation heuristic marks 62.5% of baseline manuals and none of the new ones, which is weak evidence since the longer baseline documents are more likely to reach the 3,500-token cap."
+ }
+]
