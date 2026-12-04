@@ -293,32 +293,6 @@ function App() {
               </div>
             </div>
 
-            {data.metrics && (
-              <div className="border border-slate-800 bg-slate-900/60 rounded-2xl p-4 text-xs text-slate-300" aria-label="Generation performance">
-                <div className="font-bold text-cyan-300 mb-3">Measured generation performance</div>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-3 font-mono">
-                  <span>Total: {(data.metrics.total_ms / 1000).toFixed(2)}s</span>
-                  <span>Model: {(data.metrics.generation_ms / 1000).toFixed(2)}s</span>
-                  <span>Input tokens: {data.metrics.input_tokens ?? 'Unavailable'}</span>
-                  <span>Output tokens: {data.metrics.output_tokens ?? 'Unavailable'}</span>
-                  <span>Evidence: {data.metrics.selected_units}/{data.metrics.available_units}</span>
-                  <span>Context: {data.metrics.context_bytes} bytes</span>
-                  <span>Analysis cache: {data.metrics.analysis_cache_hit ? 'Hit' : 'Miss'}</span>
-                  <span>Commit: {data.commit?.slice(0, 8)}</span>
-                </div>
-                {data.metrics.grounding && (
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3 font-mono mt-3 pt-3 border-t border-slate-800">
-                    <span>Path validity: {data.metrics.grounding.path_validity == null ? 'n/a' : `${(data.metrics.grounding.path_validity * 100).toFixed(0)}% (${data.metrics.grounding.paths_valid}/${data.metrics.grounding.path_mentions})`}</span>
-                    <span>Citations valid: {data.metrics.grounding.citation_validity == null ? 'n/a' : `${data.metrics.grounding.citations_valid}/${data.metrics.grounding.citations_total}`}</span>
-                    <span>API inventory: {data.metrics.index_bytes ?? 0} bytes</span>
-                    {data.metrics.grounding.unverified_paths?.length > 0 && <span className="text-amber-300 col-span-2 md:col-span-4">Unverified paths: {data.metrics.grounding.unverified_paths.join(', ')}</span>}
-                  </div>
-                )}
-                <p className="mt-3 text-slate-500">Path/citation checks verify that referenced files exist, not that statements are semantically correct. Semantic quality is measured offline by the benchmark.</p>
-                {data.warnings?.length > 0 && <p className="mt-2 text-amber-300">Analysis limits: {data.warnings.join('; ')}</p>}
-              </div>
-            )}
-
             {/* Wide Screen Markdown Viewer Window */}
             <div className="bg-slate-900/70 border border-slate-800 rounded-2xl p-8 max-h-[65vh] overflow-y-auto shadow-inner">
               <div className="prose prose-invert max-w-none text-slate-200 text-base leading-relaxed">
