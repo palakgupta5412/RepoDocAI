@@ -32,7 +32,7 @@ User revision request (subject to factual grounding): {feedback}
 
 
 # Presentation style, used by the live app only. The benchmark keeps the plain 'grounded' style so published numbers stay valid.
-RICH_STYLE_NOTE = """Presentation style: write a complete, polished, presentation-ready document of roughly 600-900 words, finished completely (never stop mid-section).
+RICH_STYLE_NOTE = """Presentation style: write a complete, polished, presentation-ready document of no more than about 700 words, finished completely (never stop mid-section).
 Open with a one-line tagline and a short overview paragraph. Use clear second-level headings, bullet lists and tables
 (for example a table of environment variable names, and a table of the main modules or files with a plain-language
 description of what each one does). Show commands from the evidence in fenced code blocks and a project-structure tree

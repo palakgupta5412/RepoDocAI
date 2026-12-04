@@ -69,6 +69,11 @@ def generate_docs(payload: RepoRequest):
                 status_code=503,
                 detail='LLM API key is missing. Set GEMINI_API_KEY (or GROQ_API_KEYS with LLM_PROVIDER=groq) in backend/.env and restart the backend.',
             ) from exc
+        if any(marker in error_text for marker in ('429', 'RESOURCE_EXHAUSTED', 'rate_limit', 'Rate limit', 'quota', 'Quota', 'tokens per', 'over capacity')):
+            raise HTTPException(
+                status_code=503,
+                detail='The AI provider is rate-limited or busy right now. Please wait about a minute and try again.',
+            ) from exc
         raise HTTPException(status_code=500, detail=f'Generation failed. Check backend configuration/logs. Run ID: {run_id}')
     finally:
         if temp_dir:
